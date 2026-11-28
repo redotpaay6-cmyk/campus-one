@@ -76,21 +76,31 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 }
 .message-audio{display:block;width:230px;max-width:100%;height:42px}
 
-/* مشغل صوت أفقي صغير - CAMPUS ONE */
+/* مشغل صوت مضغوط: زر التشغيل والتمويجات فقط */
+.message.media-message.audio-bubble{
+ padding:3px 4px;
+ min-width:0;
+ width:auto;
+ background:transparent;
+ border:0;
+ box-shadow:none;
+ border-radius:0;
+}
+
 .audio-message{
- width:270px;
+ width:190px;
  max-width:100%;
  min-width:0;
- min-height:73px;
+ min-height:42px;
  display:flex;
  align-items:center;
- gap:10px;
+ gap:8px;
  direction:ltr;
- padding:10px 12px;
- border-radius:17px;
- background:linear-gradient(135deg,#172033,#111827);
- border:1px solid #4b70a7;
- box-shadow:0 0 10px #2563eb25,inset 0 0 12px #2563eb0b;
+ padding:3px 5px;
+ border-radius:0;
+ background:transparent;
+ border:0;
+ box-shadow:none;
 }
 .audio-message audio{display:none}
 
@@ -112,17 +122,14 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  fill:white;
  stroke:none;
 }
-
 .audio-content{flex:1;min-width:0}
-
 .audio-top{
  display:flex;
  align-items:center;
- gap:7px;
+ width:100%;
 }
-
 .audio-wave{
- height:34px;
+ height:38px;
  flex:1;
  min-width:0;
  display:flex;
@@ -131,7 +138,6 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  gap:2px;
  overflow:hidden;
 }
-
 .audio-wave span{
  display:block;
  width:2px;
@@ -140,67 +146,12 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  border-radius:5px;
  background:linear-gradient(180deg,#38bdf8 0%,#2563eb 55%,#8b5cf6 100%);
  opacity:.9;
- transition:opacity .15s;
+ transition:opacity .15s,background .15s;
 }
-
 .audio-wave span.played{
  background:linear-gradient(180deg,#fff,#60a5fa);
+ opacity:1;
 }
-
-.audio-duration{
- color:#dbeafe;
- font-size:10px;
- white-space:nowrap;
- font-variant-numeric:tabular-nums;
-}
-
-.audio-bottom{
- display:flex;
- align-items:center;
- gap:7px;
- margin-top:7px;
-}
-
-.audio-progress{
- appearance:none;
- -webkit-appearance:none;
- flex:1;
- width:100%;
- height:3px;
- border-radius:10px;
- background:linear-gradient(to right,#3b82f6 0%,#30394b 0%);
- outline:none;
- cursor:pointer;
-}
-
-.audio-progress::-webkit-slider-thumb{
- appearance:none;
- -webkit-appearance:none;
- width:8px;
- height:8px;
- border-radius:50%;
- background:#60a5fa;
- box-shadow:0 0 5px #60a5fa;
-}
-
-.audio-progress::-moz-range-thumb{
- width:8px;
- height:8px;
- border:0;
- border-radius:50%;
- background:#60a5fa;
-}
-
-.audio-speed{
- border:0;
- background:#26334b;
- color:#bfdbfe;
- border-radius:7px;
- padding:3px 6px;
- font-size:10px;
- min-width:30px;
-}
-.audio-speed:hover{background:#344b70}
 
 .message-file-error{font-size:12px;color:#ffb4b4}
 .load-older{align-self:center;border:1px solid #344b70;background:#202b40;color:#bfdbfe;padding:9px 15px;border-radius:20px;font-size:12px;font-weight:bold;min-height:36px}
@@ -368,13 +319,19 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  .message{max-width:82%;font-size:14px}
  .message-image{max-width:235px;max-height:320px}
 
- /* حجم مشغل الصوت على الهاتف */
+ /* حجم المشغل المضغوط على الهاتف */
  .audio-message{
-  width:270px;
+  width:190px;
   max-width:100%;
   min-width:0;
-  min-height:73px;
-  padding:10px 12px;
+  min-height:40px;
+  padding:2px 4px;
+ }
+ .message.media-message.audio-bubble{
+  padding:2px 3px;
+  background:transparent;
+  border:0;
+  box-shadow:none;
  }
 
  .conversation-list{max-height:none}
@@ -588,7 +545,6 @@ let isRecording=false;
 let renderingToken=0;
 let signedUrlCache=new Map();
 
-/* متغيرات قائمة الرسائل */
 let selectedContextMessage=null;
 let longPressTimer=null;
 let longPressTriggered=false;
@@ -1044,6 +1000,7 @@ function waveformHTML(){
  return waveformHeights.map(height=>`<span style="height:${height}px"></span>`).join('');
 }
 
+/* المشغل يحتوي فقط على زر التشغيل والتمويجات */
 function audioPlayerHTML(url){
  return `<div class="audio-message">
   <audio class="audio-source" preload="metadata" src="${escapeHTML(url)}"></audio>
@@ -1053,11 +1010,6 @@ function audioPlayerHTML(url){
   <div class="audio-content">
    <div class="audio-top">
     <div class="audio-wave">${waveformHTML()}</div>
-    <span class="audio-duration">0:00</span>
-   </div>
-   <div class="audio-bottom">
-    <input class="audio-progress" type="range" min="0" max="100" value="0" aria-label="تقدم الصوت">
-    <button type="button" class="audio-speed">1x</button>
    </div>
   </div>
  </div>`;
@@ -1073,34 +1025,27 @@ function setAudioPlayIcon(button,playing){
  }
 }
 
+/* تقدم الصوت يظهر على التمويجات نفسها */
 function updateAudioPlayer(player){
  const audio=player.querySelector('.audio-source');
- const progress=player.querySelector('.audio-progress');
- const duration=player.querySelector('.audio-duration');
  const bars=[...player.querySelectorAll('.audio-wave span')];
 
- if(!audio||!progress||!duration)return;
+ if(!audio||!bars.length)return;
 
  const total=audio.duration||0;
  const current=audio.currentTime||0;
- const percent=total?current/total*100:0;
+ const percent=total?current/total:0;
+ const played=total?Math.floor(percent*bars.length):0;
 
- progress.value=percent;
- progress.style.background=`linear-gradient(to right,#3b82f6 ${percent}%,#30394b ${percent}%)`;
- duration.textContent=total
-  ?formatAudioTime(current)+' / '+formatAudioTime(total)
-  :formatAudioTime(current);
-
- const played=total?Math.floor(percent/100*bars.length):0;
- bars.forEach((bar,index)=>bar.classList.toggle('played',index<played));
+ bars.forEach((bar,index)=>{
+  bar.classList.toggle('played',index<played);
+ });
 }
 
 function setupAudioPlayers(){
  $('messagesArea').querySelectorAll('.audio-message').forEach(player=>{
   const audio=player.querySelector('.audio-source');
   const playButton=player.querySelector('.audio-play');
-  const progress=player.querySelector('.audio-progress');
-  const speedButton=player.querySelector('.audio-speed');
 
   if(!audio||player.dataset.ready==='yes')return;
   player.dataset.ready='yes';
@@ -1142,22 +1087,6 @@ function setupAudioPlayers(){
    }
   });
 
-  progress.addEventListener('input',()=>{
-   if(audio.duration){
-    audio.currentTime=(Number(progress.value)/100)*audio.duration;
-    updateAudioPlayer(player);
-   }
-  });
-
-  speedButton.addEventListener('click',()=>{
-   const speeds=[1,1.5,2];
-   const current=Number(speedButton.dataset.speed||1);
-   const next=speeds[(speeds.indexOf(current)+1)%speeds.length];
-   audio.playbackRate=next;
-   speedButton.dataset.speed=next;
-   speedButton.textContent=next+'x';
-  });
-
   updateAudioPlayer(player);
  });
 }
@@ -1196,7 +1125,6 @@ function openMessageContext(message,bubble){
  clone.removeAttribute('data-message-id');
  clone.removeAttribute('data-message-type');
 
- /* لا ننسخ مشغل الصوت نفسه إلى المعاينة */
  const audioMessage=clone.querySelector('.audio-message');
  if(audioMessage){
   audioMessage.replaceWith(Object.assign(document.createElement('div'),{
@@ -1396,14 +1324,15 @@ async function renderMessages(scrollToBottom=true){
    const side=mine?'mine':'theirs';
    const time=formatTime(m.created_at);
    let body='';
-   const isMedia=m.message_type==='image'||m.message_type==='audio';
+   const isAudio=m.message_type==='audio';
+   const isMedia=m.message_type==='image'||isAudio;
 
    if(m.message_type==='image'){
     const url=await getMediaUrl(mediaPathFromMessage(m));
     body=url
      ?`<img class="message-image" src="${escapeHTML(url)}" alt="صورة مرسلة" data-view-image="${escapeHTML(url)}">`
      :'<span class="message-file-error">تعذر تحميل الصورة</span>';
-   }else if(m.message_type==='audio'){
+   }else if(isAudio){
     const url=await getMediaUrl(mediaPathFromMessage(m));
     body=url
      ?audioPlayerHTML(url)
@@ -1413,9 +1342,11 @@ async function renderMessages(scrollToBottom=true){
    }
 
    const avatar=mine?'':`<div class="message-avatar">${escapeHTML(initials(currentPartner?.full_name))}</div>`;
+   const audioClass=isAudio?' audio-bubble':'';
+
    return `<div class="message-row ${side}">
     ${avatar}
-    <div class="message ${side} ${isMedia?'media-message':''}"
+    <div class="message ${side} ${isMedia?'media-message':''}${audioClass}"
      data-message-id="${escapeHTML(m.id)}"
      data-message-type="${escapeHTML(m.message_type||'text')}">${body}<span class="message-time">${time}</span></div>
    </div>`;
