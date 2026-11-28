@@ -76,27 +76,28 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 }
 .message-audio{display:block;width:230px;max-width:100%;height:42px}
 
-/* مشغل صوت صغير */
+/* مشغل صوت أفقي صغير - CAMPUS ONE */
 .audio-message{
- width:190px;
+ width:270px;
  max-width:100%;
  min-width:0;
+ min-height:73px;
  display:flex;
  align-items:center;
- gap:7px;
+ gap:10px;
  direction:ltr;
- padding:7px 8px;
- border-radius:15px;
+ padding:10px 12px;
+ border-radius:17px;
  background:linear-gradient(135deg,#172033,#111827);
  border:1px solid #4b70a7;
- box-shadow:0 0 9px #2563eb25,inset 0 0 12px #2563eb0b;
+ box-shadow:0 0 10px #2563eb25,inset 0 0 12px #2563eb0b;
 }
 .audio-message audio{display:none}
 
 .audio-play{
- width:31px;
- height:31px;
- min-width:31px;
+ width:34px;
+ height:34px;
+ min-width:34px;
  border:0;
  border-radius:50%;
  display:grid;
@@ -105,18 +106,23 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  background:linear-gradient(135deg,#2563eb,#38bdf8);
  box-shadow:0 0 9px #2563eb65;
 }
-.audio-play svg{width:15px;height:15px;fill:white;stroke:none}
+.audio-play svg{
+ width:16px;
+ height:16px;
+ fill:white;
+ stroke:none;
+}
 
 .audio-content{flex:1;min-width:0}
 
 .audio-top{
  display:flex;
  align-items:center;
- gap:5px;
+ gap:7px;
 }
 
 .audio-wave{
- height:25px;
+ height:34px;
  flex:1;
  min-width:0;
  display:flex;
@@ -130,7 +136,7 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  display:block;
  width:2px;
  min-width:2px;
- max-height:23px;
+ max-height:30px;
  border-radius:5px;
  background:linear-gradient(180deg,#38bdf8 0%,#2563eb 55%,#8b5cf6 100%);
  opacity:.9;
@@ -143,7 +149,7 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 
 .audio-duration{
  color:#dbeafe;
- font-size:9px;
+ font-size:10px;
  white-space:nowrap;
  font-variant-numeric:tabular-nums;
 }
@@ -151,8 +157,8 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 .audio-bottom{
  display:flex;
  align-items:center;
- gap:5px;
- margin-top:4px;
+ gap:7px;
+ margin-top:7px;
 }
 
 .audio-progress{
@@ -170,16 +176,16 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 .audio-progress::-webkit-slider-thumb{
  appearance:none;
  -webkit-appearance:none;
- width:7px;
- height:7px;
+ width:8px;
+ height:8px;
  border-radius:50%;
  background:#60a5fa;
  box-shadow:0 0 5px #60a5fa;
 }
 
 .audio-progress::-moz-range-thumb{
- width:7px;
- height:7px;
+ width:8px;
+ height:8px;
  border:0;
  border-radius:50%;
  background:#60a5fa;
@@ -189,12 +195,11 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  border:0;
  background:#26334b;
  color:#bfdbfe;
- border-radius:6px;
- padding:3px 5px;
- font-size:9px;
- min-width:27px;
+ border-radius:7px;
+ padding:3px 6px;
+ font-size:10px;
+ min-width:30px;
 }
-
 .audio-speed:hover{background:#344b70}
 
 .message-file-error{font-size:12px;color:#ffb4b4}
@@ -362,12 +367,16 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  .chat-form{padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
  .message{max-width:82%;font-size:14px}
  .message-image{max-width:235px;max-height:320px}
+
+ /* حجم مشغل الصوت على الهاتف */
  .audio-message{
-  width:190px;
-  min-width:0;
+  width:270px;
   max-width:100%;
-  padding:7px 8px;
+  min-width:0;
+  min-height:73px;
+  padding:10px 12px;
  }
+
  .conversation-list{max-height:none}
  .conversation-item{padding:13px}
  .message-context-content{width:min(100%,360px)}
