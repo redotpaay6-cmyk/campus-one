@@ -63,7 +63,7 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 .message-row.mine{justify-content:flex-start}
 .message-row.theirs{justify-content:flex-end}
 .message-avatar{width:29px;height:29px;min-width:29px;border-radius:50%;background:linear-gradient(135deg,#102b46,#2563eb);color:white;border:1px solid #60a5fa;box-shadow:0 0 9px #2563eb70;display:grid;place-items:center;font-size:11px;font-weight:bold}
-.message{max-width:min(78%,390px);min-width:55px;padding:10px 13px;border-radius:19px;font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;position:relative}
+.message{max-width:min(78%,390px);min-width:55px;padding:10px 13px;border-radius:19px;font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;position:relative;user-select:text;-webkit-user-select:text;touch-action:pan-y}
 .message.mine{background:var(--outgoing);color:white;border-bottom-left-radius:6px}
 .message.theirs{background:var(--incoming);color:#f7f7fa;border-bottom-right-radius:6px}
 .message-time{display:block;font-size:10px;margin-top:5px;opacity:.65;text-align:left;line-height:1.2}
@@ -186,6 +186,90 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 .media-send{background:#2563eb;color:white}
 .media-cancel{background:#edf1f7;color:#34445d}
 .online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a34a;margin-left:5px}
+
+/* قائمة الرسالة بأسلوب Instagram */
+.message-context-overlay{
+ position:fixed;inset:0;z-index:400;
+ background:rgba(0,0,0,.72);
+ backdrop-filter:blur(6px);
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;opacity:0;visibility:hidden;
+ transition:opacity .2s ease,visibility .2s ease;
+}
+.message-context-overlay.active{opacity:1;visibility:visible}
+.message-context-content{
+ width:min(100%,390px);display:flex;flex-direction:column;
+ gap:12px;transform:translateY(18px) scale(.97);
+ transition:transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.message-context-overlay.active .message-context-content{
+ transform:translateY(0) scale(1);
+}
+.message-context-preview{
+ display:flex;justify-content:center;align-items:center;
+ padding:12px 0;pointer-events:none;min-height:60px;
+}
+.message-context-preview .message{
+ max-width:85%;box-shadow:0 12px 35px #0008;
+ outline:1px solid #ffffff30;max-height:45vh;overflow:hidden;
+}
+.message-context-preview .message-image{
+ max-width:240px;max-height:35vh;object-fit:contain;
+}
+.context-audio-preview{
+ background:#202b40;color:#dbeafe;border:1px solid #49648d;
+ padding:15px 20px;border-radius:16px;font-size:14px;
+}
+.message-reactions{
+ display:flex;align-items:center;justify-content:space-around;
+ gap:5px;padding:12px 9px;border:1px solid #ffffff16;
+ border-radius:25px;background:#25262c;box-shadow:0 10px 35px #0005;
+ direction:ltr;
+}
+.message-reactions button{
+ width:42px;height:42px;border:0;border-radius:50%;
+ background:transparent;font-size:25px;display:grid;place-items:center;
+ transition:transform .15s,background .15s;
+}
+.message-reactions button:active{transform:scale(1.2);background:#ffffff18}
+.message-actions-sheet{
+ background:#202127;border:1px solid #ffffff15;
+ border-radius:20px;padding:7px;box-shadow:0 15px 45px #0007;overflow:hidden;
+}
+.message-action{
+ width:100%;min-height:51px;padding:0 15px;border:0;
+ border-radius:12px;background:transparent;color:#f4f5f8;
+ display:flex;align-items:center;gap:13px;text-align:right;
+ font-size:14px;font-weight:600;
+}
+.message-action:active{background:#ffffff12}
+.message-action-icon{
+ width:32px;height:32px;display:grid;place-items:center;
+ border-radius:10px;background:#ffffff0d;font-size:17px;
+}
+.message-action.danger{color:#ff6b78}
+.message-action.danger .message-action-icon{background:#ff45551c}
+.message-action-divider{height:1px;background:#ffffff13;margin:5px 8px}
+.message-context-close{
+ width:100%;height:48px;border:1px solid #ffffff16;
+ border-radius:15px;background:#292a30;color:#e5e7eb;
+ font-size:14px;font-weight:700;
+}
+.message-context-close:active{background:#383941}
+.context-hint{
+ color:#aeb5c4;text-align:center;font-size:10px;
+ margin-top:-5px;
+}
+.message-context-toast{
+ position:fixed;z-index:500;bottom:100px;left:50%;
+ transform:translateX(-50%) translateY(15px);
+ background:#292a30;color:white;border:1px solid #ffffff20;
+ border-radius:25px;padding:11px 18px;font-size:12px;
+ box-shadow:0 8px 25px #0005;opacity:0;visibility:hidden;
+ transition:.2s;white-space:nowrap;pointer-events:none;
+}
+.message-context-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;align-items:center;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -5px 25px #102b4608}
 .nav-item{position:relative;color:#8995a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;text-decoration:none;flex:1;min-width:0;padding:6px 1px;border-radius:13px}
 .nav-icon{width:25px;height:25px;display:grid;place-items:center}
@@ -212,6 +296,8 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  .audio-wave{gap:2px}
  .conversation-list{max-height:none}
  .conversation-item{padding:13px}
+ .message-context-content{width:min(100%,360px)}
+ .message-reactions button{width:39px;height:39px;font-size:23px}
 }
 @media(min-width:701px){
  .bottom-nav{max-width:650px;left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:calc(100% - 30px);border:1px solid var(--border);border-radius:20px;padding:9px;box-shadow:0 8px 35px #102b4620}
@@ -335,6 +421,39 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  <img id="viewerImage" alt="الصورة" style="max-width:100%;max-height:90vh;object-fit:contain;border-radius:12px">
 </div>
 
+<!-- قائمة خيارات الرسالة -->
+<div id="messageContextOverlay" class="message-context-overlay" aria-hidden="true">
+ <div class="message-context-content">
+  <div id="messageContextPreview" class="message-context-preview"></div>
+
+  <div class="message-reactions">
+   <button type="button" data-reaction="❤️" aria-label="قلب">❤️</button>
+   <button type="button" data-reaction="😂" aria-label="ضحك">😂</button>
+   <button type="button" data-reaction="😮" aria-label="اندهاش">😮</button>
+   <button type="button" data-reaction="😢" aria-label="حزن">😢</button>
+   <button type="button" data-reaction="👍" aria-label="إعجاب">👍</button>
+   <button type="button" data-reaction="🔥" aria-label="نار">🔥</button>
+  </div>
+
+  <div class="message-actions-sheet">
+   <button type="button" class="message-action" id="contextCopy">
+    <span class="message-action-icon">📋</span>
+    <span>نسخ الرسالة</span>
+   </button>
+   <div class="message-action-divider"></div>
+   <button type="button" class="message-action danger" id="contextDelete">
+    <span class="message-action-icon">🗑️</span>
+    <span id="contextDeleteLabel">حذف الرسالة</span>
+   </button>
+  </div>
+
+  <div class="context-hint">اضغط على أحد الخيارات لتنفيذه</div>
+  <button type="button" id="contextClose" class="message-context-close">إلغاء</button>
+ </div>
+</div>
+
+<div id="messageContextToast" class="message-context-toast"></div>
+
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
  <a class="nav-item" href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span class="nav-label">الرئيسية</span></a>
  <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-label">المجتمع</span></a>
@@ -386,6 +505,12 @@ let isRecording=false;
 let renderingToken=0;
 let signedUrlCache=new Map();
 
+/* متغيرات قائمة الرسائل */
+let selectedContextMessage=null;
+let longPressTimer=null;
+let longPressTriggered=false;
+let contextToastTimer=null;
+
 function escapeHTML(value){
  return String(value??'').replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -406,11 +531,6 @@ function formatAudioTime(seconds){
  const minutes=Math.floor(seconds/60);
  const remaining=Math.floor(seconds%60);
  return minutes+':'+String(remaining).padStart(2,'0');
-}
-
-function getPartner(conversation){
- const id=conversation.user_one===currentUser.id?conversation.user_two:conversation.user_one;
- return profilesMap.get(id)||{id,full_name:'طالب CAMPUS ONE',username:''};
 }
 
 /* تحميل بيانات الطلبة */
@@ -584,6 +704,11 @@ function updateChatPresence(){
 }
 
 /* المحادثات */
+function getPartner(conversation){
+ const id=conversation.user_one===currentUser.id?conversation.user_two:conversation.user_one;
+ return profilesMap.get(id)||{id,full_name:'طالب CAMPUS ONE',username:''};
+}
+
 async function loadConversations(){
  $('conversationList').innerHTML='<div class="empty">جارٍ تحميل المحادثات...</div>';
 
@@ -675,6 +800,8 @@ async function startConversation(partner){
 
 /* فتح المحادثة */
 async function openConversation(conversation){
+ closeMessageContext();
+
  if(messageChannel){
   await supabase.removeChannel(messageChannel);
   messageChannel=null;
@@ -952,6 +1079,220 @@ function setupAudioPlayers(){
  });
 }
 
+/* إظهار رسالة التنبيه الصغيرة */
+function showContextToast(message){
+ const toast=$('messageContextToast');
+ toast.textContent=message;
+ toast.classList.add('show');
+ clearTimeout(contextToastTimer);
+ contextToastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+}
+
+/* إغلاق قائمة الرسالة */
+function closeMessageContext(){
+ clearTimeout(longPressTimer);
+ longPressTimer=null;
+ selectedContextMessage=null;
+
+ const overlay=$('messageContextOverlay');
+ overlay.classList.remove('active');
+ overlay.setAttribute('aria-hidden','true');
+ $('messageContextPreview').innerHTML='';
+}
+
+/* فتح قائمة الرسالة */
+function openMessageContext(message,bubble){
+ if(!message||!bubble)return;
+
+ selectedContextMessage=message;
+
+ const preview=$('messageContextPreview');
+ preview.innerHTML='';
+
+ const clone=bubble.cloneNode(true);
+ clone.removeAttribute('data-message-id');
+ clone.removeAttribute('data-message-type');
+
+ /* لا ننسخ مشغل الصوت نفسه إلى المعاينة */
+ const audioMessage=clone.querySelector('.audio-message');
+ if(audioMessage){
+  audioMessage.replaceWith(Object.assign(document.createElement('div'),{
+   className:'context-audio-preview',
+   textContent:'🎤 رسالة صوتية'
+  }));
+ }
+
+ clone.querySelectorAll('button,input,audio').forEach(el=>el.remove());
+ clone.querySelectorAll('[data-view-image]').forEach(img=>{
+  img.removeAttribute('data-view-image');
+ });
+ preview.appendChild(clone);
+
+ const copyButton=$('contextCopy');
+ copyButton.disabled=message.message_type!=='text';
+ copyButton.style.opacity=message.message_type==='text'?'1':'.4';
+ copyButton.title=message.message_type==='text'?'نسخ الرسالة':'النسخ متاح للرسائل النصية فقط';
+
+ $('contextDeleteLabel').textContent=
+  message.sender_id===currentUser.id
+   ?'حذف لدى الجميع'
+   :'إزالة من محادثتي';
+
+ const overlay=$('messageContextOverlay');
+ overlay.classList.add('active');
+ overlay.setAttribute('aria-hidden','false');
+}
+
+/* نسخ نص الرسالة */
+async function copySelectedMessage(){
+ const message=selectedContextMessage;
+ if(!message||message.message_type!=='text')return;
+
+ const text=String(message.content||'');
+ if(!text)return;
+
+ try{
+  if(navigator.clipboard&&window.isSecureContext){
+   await navigator.clipboard.writeText(text);
+  }else{
+   const textarea=document.createElement('textarea');
+   textarea.value=text;
+   textarea.style.position='fixed';
+   textarea.style.opacity='0';
+   document.body.appendChild(textarea);
+   textarea.select();
+   const copied=document.execCommand('copy');
+   textarea.remove();
+   if(!copied)throw new Error('تعذر النسخ');
+  }
+
+  closeMessageContext();
+  showContextToast('تم نسخ الرسالة');
+ }catch(error){
+  console.error('Copy error:',error);
+  alert('تعذر نسخ الرسالة. حاول مرة أخرى.');
+ }
+}
+
+/* حذف الرسالة من خلال RPC */
+async function deleteSelectedMessage(){
+ const message=selectedContextMessage;
+ if(!message||!currentUser)return;
+
+ const isMine=message.sender_id===currentUser.id;
+ const question=isMine
+  ?'هل تريد حذف هذه الرسالة لدى الطرفين؟ لن يتمكن أي منكما من رؤيتها بعد الحذف.'
+  :'هل تريد إزالة هذه الرسالة من محادثتك فقط؟ ستبقى ظاهرة لدى المرسل.';
+
+ if(!confirm(question))return;
+
+ const messageId=message.id;
+ const conversationId=message.conversation_id;
+ const deleteButton=$('contextDelete');
+
+ deleteButton.disabled=true;
+ deleteButton.style.opacity='.5';
+
+ try{
+  const {data,error}=await supabase.rpc('delete_message',{
+   p_message_id:messageId
+  });
+
+  if(error)throw error;
+
+  if(data!=='deleted_for_everyone'&&data!=='hidden_for_me'){
+   throw new Error('استجابة غير متوقعة من عملية الحذف.');
+  }
+
+  closeMessageContext();
+
+  if(currentConversation?.id===conversationId){
+   loadedMessages=loadedMessages.filter(item=>item.id!==messageId);
+   await renderMessages(false);
+  }
+
+  await loadConversations();
+
+  showContextToast(
+   data==='deleted_for_everyone'
+    ?'تم حذف الرسالة لدى الطرفين'
+    :'تمت إزالة الرسالة من محادثتك'
+  );
+ }catch(error){
+  console.error('Delete message error:',error);
+  alert('تعذر حذف الرسالة:\n'+(error.message||'خطأ غير معروف')+'\nCode: '+(error.code||'غير متوفر'));
+ }finally{
+  deleteButton.disabled=false;
+  deleteButton.style.opacity='1';
+ }
+}
+
+/* الضغط المطوّل على الرسالة */
+function bindMessageContextMenu(){
+ const area=$('messagesArea');
+
+ area.querySelectorAll('.message[data-message-id]').forEach(bubble=>{
+  const message=loadedMessages.find(item=>item.id===bubble.dataset.messageId);
+  if(!message)return;
+
+  let pointerStarted=false;
+
+  bubble.addEventListener('pointerdown',event=>{
+   if(event.target.closest('button,input,.audio-message'))return;
+   if(event.pointerType==='mouse')return;
+
+   pointerStarted=true;
+   longPressTriggered=false;
+   clearTimeout(longPressTimer);
+
+   longPressTimer=setTimeout(()=>{
+    if(!pointerStarted)return;
+    longPressTriggered=true;
+    openMessageContext(message,bubble);
+   },520);
+  });
+
+  const cancelLongPress=()=>{
+   pointerStarted=false;
+   clearTimeout(longPressTimer);
+  };
+
+  bubble.addEventListener('pointerup',cancelLongPress);
+  bubble.addEventListener('pointercancel',cancelLongPress);
+  bubble.addEventListener('pointerleave',cancelLongPress);
+
+  bubble.addEventListener('contextmenu',event=>{
+   event.preventDefault();
+   if(event.target.closest('button,input,.audio-message'))return;
+   openMessageContext(message,bubble);
+  });
+ });
+}
+
+/* التفاعلات - واجهة مؤقتة حتى ربطها بقاعدة البيانات */
+document.querySelectorAll('.message-reactions button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const reaction=button.dataset.reaction;
+  if(!selectedContextMessage)return;
+  closeMessageContext();
+  showContextToast('التفاعل '+reaction+' سيُفعّل في المرحلة القادمة');
+ });
+});
+
+$('contextCopy').addEventListener('click',copySelectedMessage);
+$('contextDelete').addEventListener('click',deleteSelectedMessage);
+$('contextClose').addEventListener('click',closeMessageContext);
+
+$('messageContextOverlay').addEventListener('click',event=>{
+ if(event.target===$('messageContextOverlay'))closeMessageContext();
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&$('messageContextOverlay').classList.contains('active')){
+  closeMessageContext();
+ }
+});
+
 /* بناء الرسائل */
 async function renderMessages(scrollToBottom=true){
  const area=$('messagesArea');
@@ -991,7 +1332,9 @@ async function renderMessages(scrollToBottom=true){
    const avatar=mine?'':`<div class="message-avatar">${escapeHTML(initials(currentPartner?.full_name))}</div>`;
    return `<div class="message-row ${side}">
     ${avatar}
-    <div class="message ${side} ${isMedia?'media-message':''}">${body}<span class="message-time">${time}</span></div>
+    <div class="message ${side} ${isMedia?'media-message':''}"
+     data-message-id="${escapeHTML(m.id)}"
+     data-message-type="${escapeHTML(m.message_type||'text')}">${body}<span class="message-time">${time}</span></div>
    </div>`;
   }));
 
@@ -1013,6 +1356,7 @@ async function renderMessages(scrollToBottom=true){
  });
 
  setupAudioPlayers();
+ bindMessageContextMenu();
 
  if(scrollToBottom){
   area.scrollTop=area.scrollHeight;
@@ -1377,6 +1721,7 @@ $('backButton').addEventListener('click',()=>{
  clearTimeout(typingTimer);
  clearTimeout(remoteTypingTimer);
  sendTypingStatus(false);
+ closeMessageContext();
  $('layout').classList.remove('chat-open');
 });
 
