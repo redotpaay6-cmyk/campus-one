@@ -75,58 +75,128 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  box-shadow:0 0 0 2px #2563eb22,0 5px 18px #0006;
 }
 .message-audio{display:block;width:230px;max-width:100%;height:42px}
+
+/* مشغل صوت صغير */
 .audio-message{
- width:260px;max-width:100%;min-width:220px;
- display:flex;align-items:center;gap:11px;
- direction:ltr;padding:11px 12px;border-radius:19px;
+ width:190px;
+ max-width:100%;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ gap:7px;
+ direction:ltr;
+ padding:7px 8px;
+ border-radius:15px;
  background:linear-gradient(135deg,#172033,#111827);
  border:1px solid #4b70a7;
- box-shadow:0 0 12px #2563eb30,inset 0 0 15px #2563eb0b;
+ box-shadow:0 0 9px #2563eb25,inset 0 0 12px #2563eb0b;
 }
 .audio-message audio{display:none}
+
 .audio-play{
- width:39px;height:39px;min-width:39px;border:0;border-radius:50%;
- display:grid;place-items:center;color:white;
+ width:31px;
+ height:31px;
+ min-width:31px;
+ border:0;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ color:white;
  background:linear-gradient(135deg,#2563eb,#38bdf8);
- box-shadow:0 0 13px #2563eb75;
+ box-shadow:0 0 9px #2563eb65;
 }
-.audio-play svg{width:19px;height:19px;fill:white;stroke:none}
+.audio-play svg{width:15px;height:15px;fill:white;stroke:none}
+
 .audio-content{flex:1;min-width:0}
-.audio-top{display:flex;align-items:center;gap:8px}
+
+.audio-top{
+ display:flex;
+ align-items:center;
+ gap:5px;
+}
+
 .audio-wave{
- height:37px;flex:1;display:flex;align-items:center;
- justify-content:center;gap:3px;overflow:hidden;
+ height:25px;
+ flex:1;
+ min-width:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+ overflow:hidden;
 }
+
 .audio-wave span{
- display:block;width:3px;min-width:2px;border-radius:5px;
+ display:block;
+ width:2px;
+ min-width:2px;
+ max-height:23px;
+ border-radius:5px;
  background:linear-gradient(180deg,#38bdf8 0%,#2563eb 55%,#8b5cf6 100%);
- opacity:.9;transition:opacity .15s;
+ opacity:.9;
+ transition:opacity .15s;
 }
-.audio-wave span.played{background:linear-gradient(180deg,#fff,#60a5fa)}
+
+.audio-wave span.played{
+ background:linear-gradient(180deg,#fff,#60a5fa);
+}
+
 .audio-duration{
- color:#dbeafe;font-size:11px;white-space:nowrap;
+ color:#dbeafe;
+ font-size:9px;
+ white-space:nowrap;
  font-variant-numeric:tabular-nums;
 }
-.audio-bottom{display:flex;align-items:center;gap:8px;margin-top:8px}
+
+.audio-bottom{
+ display:flex;
+ align-items:center;
+ gap:5px;
+ margin-top:4px;
+}
+
 .audio-progress{
- appearance:none;-webkit-appearance:none;
- flex:1;width:100%;height:4px;border-radius:10px;
+ appearance:none;
+ -webkit-appearance:none;
+ flex:1;
+ width:100%;
+ height:3px;
+ border-radius:10px;
  background:linear-gradient(to right,#3b82f6 0%,#30394b 0%);
- outline:none;cursor:pointer;
+ outline:none;
+ cursor:pointer;
 }
+
 .audio-progress::-webkit-slider-thumb{
- appearance:none;-webkit-appearance:none;width:9px;height:9px;
- border-radius:50%;background:#60a5fa;box-shadow:0 0 7px #60a5fa;
+ appearance:none;
+ -webkit-appearance:none;
+ width:7px;
+ height:7px;
+ border-radius:50%;
+ background:#60a5fa;
+ box-shadow:0 0 5px #60a5fa;
 }
+
 .audio-progress::-moz-range-thumb{
- width:9px;height:9px;border:0;border-radius:50%;background:#60a5fa;
+ width:7px;
+ height:7px;
+ border:0;
+ border-radius:50%;
+ background:#60a5fa;
 }
+
 .audio-speed{
- border:0;background:#26334b;color:#bfdbfe;
- border-radius:8px;padding:4px 7px;font-size:10px;
- min-width:31px;
+ border:0;
+ background:#26334b;
+ color:#bfdbfe;
+ border-radius:6px;
+ padding:3px 5px;
+ font-size:9px;
+ min-width:27px;
 }
+
 .audio-speed:hover{background:#344b70}
+
 .message-file-error{font-size:12px;color:#ffb4b4}
 .load-older{align-self:center;border:1px solid #344b70;background:#202b40;color:#bfdbfe;padding:9px 15px;border-radius:20px;font-size:12px;font-weight:bold;min-height:36px}
 .load-older:disabled{opacity:.5}
@@ -292,8 +362,12 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  .chat-form{padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
  .message{max-width:82%;font-size:14px}
  .message-image{max-width:235px;max-height:320px}
- .audio-message{width:245px;min-width:205px;padding:9px}
- .audio-wave{gap:2px}
+ .audio-message{
+  width:190px;
+  min-width:0;
+  max-width:100%;
+  padding:7px 8px;
+ }
  .conversation-list{max-height:none}
  .conversation-item{padding:13px}
  .message-context-content{width:min(100%,360px)}
