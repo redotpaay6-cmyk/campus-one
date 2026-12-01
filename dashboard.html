@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -463,6 +462,7 @@ let storyFlatList = [];
 let currentStoryIndex = 0;
 let storyType = 'text';
 let storyImageSignedUrls = new Map();
+let storyViewsInProgress = new Set();
 
 const iconPaths = {
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -619,10 +619,12 @@ async function publishStory(){
   if(storyType==='image'){
    const extension = file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
    const fileName = `${currentUserId}/${crypto.randomUUID()}.${extension}`;
+
    const {error:uploadError} = await supabase.storage
-    .from('campus-stories').upload(fileName,file,{
+    .from('stories-media').upload(fileName,file,{
      contentType:file.type,upsert:false
     });
+
    if(uploadError)throw uploadError;
    imagePath = fileName;
   }
@@ -630,13 +632,15 @@ async function publishStory(){
   const payload = {
    user_id:currentUserId,
    content:storyType==='text'?text:null,
-   image_path:imagePath
+   image_path:imagePath,
+   expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
   };
 
   const {error:insertError} = await supabase.from('stories').insert(payload);
+
   if(insertError){
    if(imagePath){
-    await supabase.storage.from('campus-stories').remove([imagePath]);
+    await supabase.storage.from('stories-media').remove([imagePath]);
    }
    throw insertError;
   }
@@ -760,6 +764,7 @@ async function renderStories(){
   const profile = publicProfiles.get(group.user.id);
   const avatar = await getAvatarHTML(profile);
   const ringClass = group.hasUnseen?'':'seen';
+
   html += `
    <button class="story-item" type="button" data-story-user="${escapeHTML(group.user.id)}">
     <span class="story-ring ${ringClass}">
@@ -807,6 +812,7 @@ async function showCurrentStory(){
 
  document.getElementById('storyViewerAvatar').innerHTML =
   avatarHTML.startsWith('<img')?avatarHTML:`<span style="display:grid;place-items:center;width:100%;height:100%;color:white">${avatarHTML}</span>`;
+
  document.getElementById('storyViewerName').textContent = story.owner.name;
  document.getElementById('storyViewerTime').textContent = timeAgo(story.created_at);
 
@@ -815,9 +821,11 @@ async function showCurrentStory(){
 
  if(story.image_path){
   let signedUrl = storyImageSignedUrls.get(story.id);
+
   if(!signedUrl){
-   const {data,error} = await supabase.storage.from('campus-stories')
+   const {data,error} = await supabase.storage.from('stories-media')
     .createSignedUrl(story.image_path,3600);
+
    if(error || !data?.signedUrl){
     content.innerHTML='<div class="story-viewer-text">تعذر عرض صورة القصة.</div>';
    }else{
@@ -825,6 +833,7 @@ async function showCurrentStory(){
     storyImageSignedUrls.set(story.id,signedUrl);
    }
   }
+
   if(signedUrl){
    const img=document.createElement('img');
    img.src=signedUrl;
@@ -858,26 +867,50 @@ async function showCurrentStory(){
 function renderStoryProgress(story){
  const group = storiesGroups.find(item=>item.user.id===story.user_id);
  if(!group)return;
+
  const progress = group.stories.map(item=>{
   const active = item.id===story.id;
   const before = group.stories.indexOf(item)<group.stories.indexOf(story);
+
   return `<div class="story-progress-part"><span style="width:${before?'100%':active?'100%':'0'}"></span></div>`;
  }).join('');
+
  document.getElementById('storyProgress').innerHTML=progress;
 }
 
+/* تسجيل مشاهدة القصة دون افتراض وجود UNIQUE */
 async function recordStoryView(story){
  if(story.user_id===currentUserId || story.seenByMe)return;
 
- const {error} = await supabase.from('story_views').upsert({
-  story_id:story.id,
-  viewer_id:currentUserId
- },{onConflict:'story_id,viewer_id',ignoreDuplicates:true});
+ const storyKey=String(story.id);
+ if(storyViewsInProgress.has(storyKey))return;
 
- if(error){
-  console.error('Record story view:',error);
- }else{
+ storyViewsInProgress.add(storyKey);
+
+ try{
+  const {data:existing,error:findError}=await supabase.from('story_views')
+   .select('story_id')
+   .eq('story_id',story.id)
+   .eq('viewer_id',currentUserId)
+   .maybeSingle();
+
+  if(findError)throw findError;
+
+  if(!existing){
+   const {error:insertError}=await supabase.from('story_views').insert({
+    story_id:story.id,
+    viewer_id:currentUserId
+   });
+
+   if(insertError)throw insertError;
+  }
+
   story.seenByMe=true;
+
+ }catch(error){
+  console.error('Record story view:',error);
+ }finally{
+  storyViewsInProgress.delete(storyKey);
  }
 }
 
@@ -899,6 +932,7 @@ async function loadStoryViewers(story){
 
  const rows=views||[];
  countElement.textContent=`${rows.length} مشاهدة`;
+
  const people=rows.map(row=>{
   const profile=publicProfiles.get(row.viewer_id);
   return {
@@ -908,34 +942,41 @@ async function loadStoryViewers(story){
  });
 
  let html='<div class="story-viewers-title">الأشخاص الذين شاهدوا قصتك</div>';
+
  if(!people.length){
   html+='<div style="font-size:12px;color:#718096;padding:10px 0">لم يشاهد أحد هذه القصة بعد.</div>';
  }else{
   for(const person of people){
    let avatar=getInitial(person.name);
+
    if(person.avatar){
     const {data}=await supabase.storage.from('community-media').createSignedUrl(person.avatar,3600);
     if(data?.signedUrl)avatar=`<img src="${escapeHTML(data.signedUrl)}" alt="">`;
    }
+
    html+=`<div class="story-viewer-person">
     ${avatar.startsWith('<img')?avatar:`<span class="story-viewer-person-initial">${avatar}</span>`}
     <span>${escapeHTML(person.name)}</span>
    </div>`;
   }
  }
+
  list.innerHTML=html;
 }
 
 function moveStory(direction){
  const nextIndex=currentStoryIndex+direction;
+
  if(nextIndex<0){
   closeStoryViewer();
   return;
  }
+
  if(nextIndex>=storyFlatList.length){
   closeStoryViewer();
   return;
  }
+
  currentStoryIndex=nextIndex;
  showCurrentStory();
 }
@@ -949,6 +990,7 @@ function closeStoryViewer(){
 
 async function deleteCurrentStory(){
  const story=storyFlatList[currentStoryIndex];
+
  if(!story || story.user_id!==currentUserId)return;
  if(!confirm('هل تريد حذف هذه القصة نهائيًا؟'))return;
 
@@ -958,18 +1000,23 @@ async function deleteCurrentStory(){
  try{
   const {error:deleteError}=await supabase.from('stories')
    .delete().eq('id',story.id).eq('user_id',currentUserId);
+
   if(deleteError)throw deleteError;
 
   if(story.image_path){
    const {error:storageError}=await supabase.storage
-    .from('campus-stories').remove([story.image_path]);
+    .from('stories-media').remove([story.image_path]);
+
    if(storageError)console.warn('Story image cleanup:',storageError);
   }
 
+  storyImageSignedUrls.delete(story.id);
   storyFlatList.splice(currentStoryIndex,1);
+
   storiesGroups.forEach(group=>{
    group.stories=group.stories.filter(item=>item.id!==story.id);
   });
+
   storiesGroups=storiesGroups.filter(group=>group.stories.length>0);
 
   if(storyFlatList.length){
@@ -994,12 +1041,14 @@ async function deleteCurrentStory(){
 async function loadPosts(){
  const feed=document.getElementById('postsFeed');
  if(!feed)return;
+
  feed.innerHTML='<div class="loading">جارٍ تحميل المنشورات...</div>';
 
  try{
   const {data:posts,error}=await supabase.from('posts')
    .select('id,author_id,content,image_path,created_at,space_id')
    .order('created_at',{ascending:false}).limit(30);
+
   if(error)throw error;
 
   if(!posts || posts.length===0){
@@ -1009,7 +1058,9 @@ async function loadPosts(){
 
   const postIds=posts.map(p=>p.id);
   const {data:profiles,error:profilesError}=await supabase.rpc('get_public_profiles');
+
   if(profilesError)console.error('Profiles:',profilesError);
+
   publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
 
   const spaceIds=[...new Set(posts.map(p=>p.space_id).filter(Boolean))];
@@ -1018,6 +1069,7 @@ async function loadPosts(){
   if(spaceIds.length){
    const {data:spaces,error:spacesError}=await supabase.from('community_spaces')
     .select('id,name').in('id',spaceIds);
+
    if(spacesError)console.error('Spaces:',spacesError);
    spaceMap=new Map((spaces||[]).map(s=>[s.id,s.name]));
   }
@@ -1035,6 +1087,7 @@ async function loadPosts(){
   const likes=likesResult.data||[];
   const comments=commentsResult.data||[];
   const reposts=repostsResult.data||[];
+
   const likeCounts=new Map(),commentCounts=new Map(),repostCounts=new Map();
   const myLikes=new Set(),myReposts=new Set();
 
@@ -1042,7 +1095,11 @@ async function loadPosts(){
    likeCounts.set(item.post_id,(likeCounts.get(item.post_id)||0)+1);
    if(item.user_id===currentUserId)myLikes.add(item.post_id);
   });
-  comments.forEach(item=>commentCounts.set(item.post_id,(commentCounts.get(item.post_id)||0)+1));
+
+  comments.forEach(item=>{
+   commentCounts.set(item.post_id,(commentCounts.get(item.post_id)||0)+1);
+  });
+
   reposts.forEach(item=>{
    repostCounts.set(item.post_id,(repostCounts.get(item.post_id)||0)+1);
    if(item.author_id===currentUserId)myReposts.add(item.post_id);
@@ -1055,19 +1112,23 @@ async function loadPosts(){
    const authorName=profile?.full_name||'طالب CAMPUS ONE';
    const avatarPath=profile?.profile_avatar_path||'';
    const spaceName=post.space_id?(spaceMap.get(post.space_id)||'مساحة جامعية'):null;
+
    let avatarHTML=escapeHTML(authorName.trim().charAt(0)||'ط');
 
    if(avatarPath){
     const {data:avatarData,error:avatarError}=await supabase.storage
      .from('community-media').createSignedUrl(avatarPath,3600);
+
     if(!avatarError && avatarData?.signedUrl)
      avatarHTML=`<img src="${escapeHTML(avatarData.signedUrl)}" alt="">`;
    }
 
    let imageHTML='';
+
    if(post.image_path){
     const {data:imageData,error:imageError}=await supabase.storage
      .from('community-media').createSignedUrl(post.image_path,3600);
+
     if(!imageError && imageData?.signedUrl)
      imageHTML=`<img class="post-image" src="${escapeHTML(imageData.signedUrl)}" alt="صورة المنشور" loading="lazy">`;
    }
@@ -1119,6 +1180,7 @@ async function loadPosts(){
   }));
 
   feed.innerHTML=cards.join('');
+
  }catch(error){
   console.error('Posts loading error:',error);
   feed.innerHTML='<div class="feed-error">تعذر تحميل المنشورات حاليًا. تحقق من الاتصال ثم حاول تحديث القائمة.</div>';
@@ -1133,56 +1195,83 @@ function changeCount(button,amount){
 
 async function toggleLike(postId,button){
  button.disabled=true;
+
  try{
   const {data:existing,error:findError}=await supabase.from('post_likes')
    .select('id').eq('post_id',postId).eq('user_id',currentUserId).maybeSingle();
+
   if(findError)throw findError;
 
   if(existing){
    const {error}=await supabase.from('post_likes').delete()
     .eq('post_id',postId).eq('user_id',currentUserId);
+
    if(error)throw error;
+
    button.classList.remove('active','liked');
    button.querySelector('.action-icon').innerHTML=svgIcon('heart');
    changeCount(button,-1);
+
   }else{
-   const {error}=await supabase.from('post_likes').insert({post_id:postId,user_id:currentUserId});
+   const {error}=await supabase.from('post_likes').insert({
+    post_id:postId,user_id:currentUserId
+   });
+
    if(error)throw error;
+
    button.classList.add('active','liked');
    button.querySelector('.action-icon').innerHTML=svgIcon('heart');
    changeCount(button,1);
   }
+
  }catch(error){
   console.error('Like error:',error);
   alert('تعذر تنفيذ الإعجاب. تحقق من صلاحيات الحساب ثم حاول مجددًا.');
- }finally{button.disabled=false;}
+ }finally{
+  button.disabled=false;
+ }
 }
 
 async function toggleRepost(postId,button){
  button.disabled=true;
+
  try{
   const {data:existing,error:findError}=await supabase.from('reposts')
    .select('post_id').eq('post_id',postId).eq('author_id',currentUserId).maybeSingle();
+
   if(findError)throw findError;
 
   if(existing){
    const {error}=await supabase.from('reposts').delete()
     .eq('post_id',postId).eq('author_id',currentUserId);
+
    if(error)throw error;
-   button.classList.remove('active');changeCount(button,-1);
+
+   button.classList.remove('active');
+   changeCount(button,-1);
+
   }else{
-   const {error}=await supabase.from('reposts').insert({post_id:postId,author_id:currentUserId});
+   const {error}=await supabase.from('reposts').insert({
+    post_id:postId,author_id:currentUserId
+   });
+
    if(error)throw error;
-   button.classList.add('active');changeCount(button,1);
+
+   button.classList.add('active');
+   changeCount(button,1);
   }
+
  }catch(error){
   console.error('Repost error:',error);
   alert('تعذرت إعادة نشر هذا المنشور. حاول مجددًا.');
- }finally{button.disabled=false;}
+ }finally{
+  button.disabled=false;
+ }
 }
 
 async function toggleSave(postId,button){
  button.disabled=true;
+
  const id=String(postId);
  const wasSaved=savedPostIds.has(id);
 
@@ -1190,36 +1279,46 @@ async function toggleSave(postId,button){
   if(wasSaved){
    const {error}=await supabase.from('saved_posts').delete()
     .eq('user_id',currentUserId).eq('post_id',postId);
+
    if(error)throw error;
+
    savedPostIds.delete(id);
    button.classList.remove('active');
    button.querySelector('span:nth-child(2)').textContent='حفظ';
    alert('تمت إزالة المنشور من المحفوظات.');
+
   }else{
    const {error}=await supabase.from('saved_posts').insert({
     user_id:currentUserId,post_id:postId
    });
+
    if(error)throw error;
+
    savedPostIds.add(id);
    button.classList.add('active');
    button.querySelector('span:nth-child(2)').textContent='محفوظ';
    alert('تم حفظ المنشور في حسابك بنجاح ✓');
   }
+
  }catch(error){
   console.error('Save post error:',error);
   alert('تعذر حفظ المنشور. تحقق من اتصالك وصلاحيات جدول المحفوظات.');
- }finally{button.disabled=false;}
+ }finally{
+  button.disabled=false;
+ }
 }
 
 async function loadComments(postId,card){
  const list=card.querySelector('[data-comments-list]');
  if(!list)return;
+
  list.innerHTML='<div class="comments-empty">جارٍ تحميل التعليقات...</div>';
 
  try{
   const {data:comments,error}=await supabase.from('comments')
    .select('id,post_id,author_id,content,created_at')
    .eq('post_id',postId).order('created_at',{ascending:true}).limit(50);
+
   if(error)throw error;
 
   if(!comments || comments.length===0){
@@ -1231,6 +1330,7 @@ async function loadComments(postId,card){
    const profile=publicProfiles.get(comment.author_id);
    const name=profile?.full_name||'طالب CAMPUS ONE';
    const avatarPath=profile?.profile_avatar_path||'';
+
    let avatar=escapeHTML(name.trim().charAt(0)||'ط');
 
    if(avatarPath){
@@ -1239,6 +1339,7 @@ async function loadComments(postId,card){
    }
 
    const date=comment.created_at?new Date(comment.created_at).toLocaleString('ar-DZ',{dateStyle:'short',timeStyle:'short'}):'';
+
    return `<div class="comment-item">
     <div class="comment-avatar">${avatar}</div>
     <div class="comment-body">
@@ -1248,7 +1349,9 @@ async function loadComments(postId,card){
     </div>
    </div>`;
   }));
+
   list.innerHTML=commentHTML.join('');
+
  }catch(error){
   console.error('Load comments error:',error);
   list.innerHTML='<div class="comments-empty">تعذر تحميل التعليقات.</div>';
@@ -1259,29 +1362,41 @@ async function addComment(postId,form){
  const input=form.querySelector('input[name="content"]');
  const button=form.querySelector('button[type="submit"]');
  const content=input.value.trim();
+
  if(!content)return;
- button.disabled=true;button.textContent='...';
+
+ button.disabled=true;
+ button.textContent='...';
 
  try{
   const {error}=await supabase.from('comments').insert({
    post_id:postId,author_id:currentUserId,content:content
   });
+
   if(error)throw error;
+
   input.value='';
+
   const card=form.closest('.post-card');
   await loadComments(postId,card);
   changeCount(card.querySelector('[data-action="comment"]'),1);
+
  }catch(error){
   console.error('Add comment error:',error);
   alert('تعذر إرسال التعليق. حاول مجددًا.');
- }finally{button.disabled=false;button.textContent='إرسال';}
+ }finally{
+  button.disabled=false;
+  button.textContent='إرسال';
+ }
 }
 
 async function sharePost(postId){
  const post=postsCache.get(String(postId));
  if(!post)return;
+
  const url=new URL('community.html',window.location.href);
  if(post.space_id)url.searchParams.set('space',post.space_id);
+
  const shareData={
   title:'CAMPUS ONE',
   text:post.content||'منشور من CAMPUS ONE',
@@ -1293,7 +1408,10 @@ async function sharePost(postId){
   else if(navigator.clipboard){
    await navigator.clipboard.writeText(url.href);
    alert('تم نسخ رابط المنشور.');
-  }else prompt('انسخ رابط المنشور:',url.href);
+  }else{
+   prompt('انسخ رابط المنشور:',url.href);
+  }
+
  }catch(error){
   if(error.name!=='AbortError'){
    console.error('Share error:',error);
@@ -1305,26 +1423,32 @@ async function sharePost(postId){
 function setupFeedInteractions(){
  const feed=document.getElementById('postsFeed');
  if(!feed || feed.dataset.eventsReady==='true')return;
+
  feed.dataset.eventsReady='true';
 
  feed.addEventListener('click',async event=>{
   const button=event.target.closest('[data-action]');
   if(!button)return;
+
   const card=button.closest('.post-card');
   if(!card)return;
+
   const postId=card.dataset.postId;
   const action=button.dataset.action;
 
   if(action==='like')await toggleLike(postId,button);
   if(action==='repost')await toggleRepost(postId,button);
+
   if(action==='comment'){
    const area=card.querySelector('[data-comments-area]');
    const isOpen=area.classList.toggle('open');
+
    if(isOpen && area.dataset.loaded!=='true'){
     await loadComments(postId,card);
     area.dataset.loaded='true';
    }
   }
+
   if(action==='share')await sharePost(postId);
   if(action==='save')await toggleSave(postId,button);
  });
@@ -1332,7 +1456,9 @@ function setupFeedInteractions(){
  feed.addEventListener('submit',async event=>{
   const form=event.target.closest('[data-comment-form]');
   if(!form)return;
+
   event.preventDefault();
+
   const card=form.closest('.post-card');
   if(card)await addComment(card.dataset.postId,form);
  });
@@ -1345,7 +1471,12 @@ function setupFeedInteractions(){
 async function loadDashboard(){
  try{
   const {data:{user},error:userError}=await supabase.auth.getUser();
-  if(userError || !user){location.replace('auth.html');return;}
+
+  if(userError || !user){
+   location.replace('auth.html');
+   return;
+  }
+
   currentUserId=user.id;
 
   const {data:profile,error:profileError}=await supabase.from('profiles')
@@ -1428,7 +1559,12 @@ async function loadDashboard(){
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
    const {error}=await supabase.auth.signOut();
-   if(error){alert('تعذر تسجيل الخروج. حاول مجددًا.');return;}
+
+   if(error){
+    alert('تعذر تسجيل الخروج. حاول مجددًا.');
+    return;
+   }
+
    location.replace('auth.html');
   });
 
@@ -1481,6 +1617,7 @@ document.addEventListener('keydown',event=>{
   closeStoryComposer();
   closeStoryViewer();
  }
+
  if(document.getElementById('storyViewer').classList.contains('show')){
   if(event.key==='ArrowLeft')moveStory(1);
   if(event.key==='ArrowRight')moveStory(-1);
