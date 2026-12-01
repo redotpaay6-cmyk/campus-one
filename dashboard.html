@@ -15,6 +15,7 @@
  --border:#e7edf5;--red:#ef4444;
 }
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:85px}
+body.modal-open{overflow:hidden}
 header{
  background:var(--navy);color:white;padding:16px 5%;
  display:flex;align-items:center;justify-content:space-between;
@@ -79,6 +80,164 @@ header{
  border:1px solid var(--border);background:white;color:var(--blue);
  padding:8px 12px;border-radius:10px;font-weight:bold;cursor:pointer;
 }
+
+/* STORIES */
+.stories-section{
+ background:white;border:1px solid var(--border);border-radius:18px;
+ padding:15px 12px;margin:0 0 23px;box-shadow:0 4px 15px #102b4608;
+}
+.stories-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.stories-heading h2{font-size:16px;font-weight:800}
+.stories-heading span{font-size:11px;color:var(--muted)}
+.stories-list{
+ display:flex;gap:15px;overflow-x:auto;overscroll-behavior-x:contain;
+ padding:3px 2px 8px;scrollbar-width:none;
+}
+.stories-list::-webkit-scrollbar{display:none}
+.story-item{
+ border:0;background:transparent;display:flex;flex-direction:column;
+ align-items:center;gap:7px;min-width:67px;max-width:67px;
+ cursor:pointer;color:var(--text);font-family:inherit;
+}
+.story-ring{
+ width:65px;height:65px;border-radius:50%;padding:3px;
+ background:linear-gradient(135deg,#2563eb,#7652f5,#0ea5e9);
+ display:grid;place-items:center;flex-shrink:0;
+}
+.story-ring.seen{background:#cbd5e1}
+.story-ring.own{background:#dbeafe}
+.story-avatar{
+ width:100%;height:100%;border:3px solid white;border-radius:50%;
+ overflow:hidden;background:#eff6ff;color:var(--blue);
+ display:grid;place-items:center;font-size:21px;font-weight:bold;
+}
+.story-avatar img{width:100%;height:100%;object-fit:cover}
+.story-name{
+ width:70px;text-align:center;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;font-size:11px;font-weight:600;
+}
+.story-add{
+ width:65px;height:65px;border-radius:50%;background:#eff6ff;
+ border:2px dashed #93c5fd;color:var(--blue);
+ display:grid;place-items:center;position:relative;
+}
+.story-add svg{width:27px;height:27px}
+.story-add-plus{
+ position:absolute;bottom:-1px;right:-2px;width:23px;height:23px;
+ border-radius:50%;background:var(--blue);color:white;
+ border:2px solid white;display:grid;place-items:center;
+ font-size:17px;font-weight:bold;
+}
+.story-empty{font-size:12px;color:var(--muted);padding:8px 3px}
+
+/* Story composer */
+.story-modal,.story-viewer{
+ display:none;position:fixed;inset:0;z-index:300;
+ align-items:center;justify-content:center;padding:16px;
+}
+.story-modal.show,.story-viewer.show{display:flex}
+.story-modal-backdrop,.story-viewer-backdrop{
+ position:absolute;inset:0;background:#071426c9;backdrop-filter:blur(5px);
+}
+.story-compose{
+ position:relative;z-index:1;background:white;width:100%;max-width:430px;
+ border-radius:20px;padding:20px;box-shadow:0 20px 60px #0004;
+}
+.story-compose-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.story-compose-head h3{font-size:18px}
+.story-close{
+ width:34px;height:34px;border:0;border-radius:50%;
+ background:#f1f5f9;color:#334155;font-size:21px;cursor:pointer;
+}
+.story-type-tabs{display:flex;gap:8px;margin-bottom:14px}
+.story-type-btn{
+ flex:1;border:1px solid var(--border);border-radius:11px;
+ padding:10px;background:white;color:var(--muted);
+ font-family:inherit;font-weight:bold;cursor:pointer;
+}
+.story-type-btn.active{background:#eff6ff;color:var(--blue);border-color:#93c5fd}
+.story-text-input{
+ width:100%;min-height:145px;resize:vertical;border:1px solid var(--border);
+ border-radius:13px;padding:13px;font:15px Arial,sans-serif;outline:none;
+ line-height:1.8;background:#f8fafc;
+}
+.story-text-input:focus{border-color:var(--blue);background:white}
+.story-file-label{
+ display:flex;align-items:center;justify-content:center;gap:9px;
+ min-height:135px;border:2px dashed #bfdbfe;border-radius:14px;
+ background:#f8fbff;color:var(--blue);font-size:13px;font-weight:bold;
+ cursor:pointer;padding:15px;text-align:center;
+}
+.story-file-label svg{width:27px;height:27px}
+.story-file-input{display:none}
+.story-file-name{font-size:12px;color:var(--muted);margin-top:9px;overflow-wrap:anywhere}
+.story-submit{
+ width:100%;border:0;border-radius:12px;background:var(--blue);
+ color:white;padding:13px;margin-top:16px;font-weight:bold;
+ font-size:14px;cursor:pointer;font-family:inherit;
+}
+.story-submit:disabled{opacity:.55;cursor:wait}
+.story-hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px}
+
+/* Story viewer */
+.story-viewer{padding:0}
+.story-viewer-backdrop{background:#050b16}
+.story-viewer-panel{
+ position:relative;z-index:1;width:min(100%,440px);height:min(88dvh,780px);
+ min-height:480px;background:#111827;border-radius:17px;overflow:hidden;
+ display:flex;flex-direction:column;color:white;box-shadow:0 20px 70px #0008;
+}
+.story-progress{display:flex;gap:4px;padding:12px 10px 7px;position:absolute;top:0;left:0;right:0;z-index:5}
+.story-progress-part{height:3px;flex:1;background:#ffffff55;border-radius:10px;overflow:hidden}
+.story-progress-part span{display:block;height:100%;width:0;background:white}
+.story-viewer-top{
+ position:absolute;top:23px;left:12px;right:12px;z-index:6;
+ display:flex;align-items:center;gap:9px;
+}
+.story-viewer-avatar{width:37px;height:37px;border:2px solid white;border-radius:50%;overflow:hidden;background:#334155;flex-shrink:0}
+.story-viewer-avatar img{width:100%;height:100%;object-fit:cover}
+.story-viewer-user{min-width:0;flex:1}
+.story-viewer-name{font-size:13px;font-weight:bold}
+.story-viewer-time{font-size:10px;color:#e2e8f0;margin-top:4px}
+.story-viewer-close{
+ border:0;background:#ffffff22;color:white;width:35px;height:35px;
+ border-radius:50%;font-size:22px;cursor:pointer;
+}
+.story-viewer-content{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(145deg,#102b46,#334155);overflow:hidden;
+}
+.story-viewer-content img{width:100%;height:100%;object-fit:contain}
+.story-viewer-text{
+ padding:35px 25px;text-align:center;font-size:25px;line-height:1.8;
+ white-space:pre-wrap;overflow-wrap:anywhere;color:white;font-weight:bold;
+}
+.story-nav-area{position:absolute;inset:75px 0 75px;z-index:4;display:flex}
+.story-nav-side{width:50%;height:100%;border:0;background:transparent;cursor:pointer}
+.story-viewer-bottom{
+ position:absolute;bottom:0;left:0;right:0;z-index:6;
+ min-height:65px;padding:10px 13px;display:flex;align-items:center;
+ justify-content:space-between;gap:10px;background:linear-gradient(transparent,#0008);
+}
+.story-viewers-btn,.story-delete-btn{
+ border:1px solid #ffffff55;background:#ffffff18;color:white;
+ border-radius:20px;padding:9px 12px;font-size:11px;font-weight:bold;
+ cursor:pointer;font-family:inherit;
+}
+.story-delete-btn{border-color:#fca5a5;color:#fecaca}
+.story-viewers-list{
+ display:none;position:absolute;z-index:8;bottom:65px;left:10px;right:10px;
+ max-height:45%;overflow:auto;background:white;color:var(--text);
+ border-radius:14px;padding:13px;
+}
+.story-viewers-list.show{display:block}
+.story-viewers-title{font-size:13px;font-weight:bold;margin-bottom:10px}
+.story-viewer-person{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px}
+.story-viewer-person:last-child{border-bottom:0}
+.story-viewer-person img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.story-viewer-person-initial{width:30px;height:30px;border-radius:50%;background:#dbeafe;color:var(--blue);display:grid;place-items:center;font-weight:bold}
+.story-viewer-count{font-size:11px;color:#e2e8f0}
+
 .post-card{
  background:white;border:1px solid var(--border);border-radius:17px;
  padding:16px;margin-bottom:13px;box-shadow:0 4px 15px #102b4608;
@@ -170,6 +329,10 @@ header{
  .welcome{padding:35px}
  .welcome h1{font-size:28px}
 }
+@media(max-width:420px){
+ .story-viewer-panel{height:100dvh;min-height:0;width:100%;border-radius:0}
+ .story-modal{padding:10px}
+}
 </style>
 </head>
 
@@ -194,6 +357,65 @@ header{
 <main class="container" id="mainContent">
  <div class="loading">جارٍ تحميل حسابك...</div>
 </main>
+
+<!-- نافذة إنشاء قصة -->
+<div class="story-modal" id="storyComposeModal">
+ <div class="story-modal-backdrop" data-close-compose></div>
+ <section class="story-compose">
+  <div class="story-compose-head">
+   <h3>إضافة قصة جديدة</h3>
+   <button class="story-close" type="button" data-close-compose>×</button>
+  </div>
+  <div class="story-type-tabs">
+   <button class="story-type-btn active" type="button" data-story-type="text">قصة نصية</button>
+   <button class="story-type-btn" type="button" data-story-type="image">قصة بصورة</button>
+  </div>
+  <div id="storyTextPanel">
+   <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="ماذا تريد أن تشارك مع الطلبة؟"></textarea>
+  </div>
+  <div id="storyImagePanel" hidden>
+   <label class="story-file-label" for="storyImageInput">
+    <span>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+     </svg>
+     <div>اضغط لاختيار صورة للقصة</div>
+    </span>
+   </label>
+   <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
+   <div class="story-file-name" id="storyFileName">لم يتم اختيار صورة</div>
+  </div>
+  <button class="story-submit" id="publishStoryBtn" type="button">نشر القصة</button>
+  <p class="story-hint">ستبقى القصة متاحة لمدة 24 ساعة، ويمكنك حذفها في أي وقت.</p>
+ </section>
+</div>
+
+<!-- عارض القصص -->
+<div class="story-viewer" id="storyViewer">
+ <div class="story-viewer-backdrop" data-close-viewer></div>
+ <section class="story-viewer-panel">
+  <div class="story-progress" id="storyProgress"></div>
+  <div class="story-viewer-top">
+   <div class="story-viewer-avatar" id="storyViewerAvatar"></div>
+   <div class="story-viewer-user">
+    <div class="story-viewer-name" id="storyViewerName"></div>
+    <div class="story-viewer-time" id="storyViewerTime"></div>
+   </div>
+   <button class="story-viewer-close" type="button" data-close-viewer>×</button>
+  </div>
+  <div class="story-viewer-content" id="storyViewerContent"></div>
+  <div class="story-nav-area">
+   <button class="story-nav-side" type="button" id="storyPrev" aria-label="القصة السابقة"></button>
+   <button class="story-nav-side" type="button" id="storyNext" aria-label="القصة التالية"></button>
+  </div>
+  <div class="story-viewers-list" id="storyViewersList"></div>
+  <div class="story-viewer-bottom">
+   <button class="story-viewers-btn" id="storyViewersBtn" type="button" hidden>المشاهدات</button>
+   <span class="story-viewer-count" id="storyViewerCount"></span>
+   <button class="story-delete-btn" id="storyDeleteBtn" type="button" hidden>حذف القصة</button>
+  </div>
+ </section>
+</div>
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
  <a class="active" href="dashboard.html" data-page="dashboard">
@@ -235,6 +457,13 @@ let publicProfiles = new Map();
 let postsCache = new Map();
 let savedPostIds = new Set();
 
+/* متغيرات القصص */
+let storiesGroups = [];
+let storyFlatList = [];
+let currentStoryIndex = 0;
+let storyType = 'text';
+let storyImageSignedUrls = new Map();
+
 const iconPaths = {
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
  posts:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',
@@ -260,33 +489,55 @@ function escapeHTML(value){
  }[char]));
 }
 
+function getInitial(name){
+ return escapeHTML(String(name||'ط').trim().charAt(0)||'ط');
+}
+
+function formatStoryTime(value){
+ if(!value)return '';
+ const date = new Date(value);
+ if(Number.isNaN(date.getTime()))return '';
+ return date.toLocaleString('ar-DZ',{hour:'2-digit',minute:'2-digit'});
+}
+
+function timeAgo(value){
+ const diff = Math.max(0,Date.now()-new Date(value).getTime());
+ const minutes = Math.floor(diff/60000);
+ if(minutes<1)return 'الآن';
+ if(minutes<60)return `قبل ${minutes} د`;
+ const hours = Math.floor(minutes/60);
+ if(hours<24)return `قبل ${hours} س`;
+ return 'قبل يوم';
+}
+
+async function getAvatarHTML(profile,size=40){
+ const name = profile?.full_name || 'طالب CAMPUS ONE';
+ const path = profile?.profile_avatar_path;
+ if(path){
+  const {data,error} = await supabase.storage.from('community-media').createSignedUrl(path,3600);
+  if(!error && data?.signedUrl)
+   return `<img src="${escapeHTML(data.signedUrl)}" alt="">`;
+ }
+ return getInitial(name);
+}
+
 /* تحميل المحفوظات من Supabase */
 async function loadSavedPostIds(){
  savedPostIds = new Set();
-
- const {data,error} = await supabase
-  .from('saved_posts')
-  .select('post_id')
-  .eq('user_id',currentUserId);
-
- if(error){
-  console.error('Saved posts loading error:',error);
-  throw error;
- }
-
+ const {data,error} = await supabase.from('saved_posts')
+  .select('post_id').eq('user_id',currentUserId);
+ if(error){console.error('Saved posts loading error:',error);throw error;}
  (data||[]).forEach(row=>savedPostIds.add(String(row.post_id)));
 }
 
 async function updateNotificationCount(){
  if(!currentUserId)return;
- const {count,error} = await supabase
-  .from('notifications').select('id',{count:'exact',head:true})
+ const {count,error} = await supabase.from('notifications')
+  .select('id',{count:'exact',head:true})
   .eq('recipient_id',currentUserId).eq('is_read',false);
-
  if(error){console.error('Notification count error:',error);return;}
  const total = count || 0;
  const label = total > 99 ? '99+' : total;
-
  if(total > 0){
   notificationCount.textContent = label;
   notificationCount.classList.remove('hidden');
@@ -300,47 +551,478 @@ async function updateNotificationCount(){
 
 function subscribeToNotifications(){
  if(notificationChannel)supabase.removeChannel(notificationChannel);
- notificationChannel = supabase
-  .channel('dashboard-notifications-' + currentUserId)
+ notificationChannel = supabase.channel('dashboard-notifications-' + currentUserId)
   .on('postgres_changes',{
    event:'INSERT',schema:'public',table:'notifications',
    filter:'recipient_id=eq.' + currentUserId
-  },()=>updateNotificationCount())
-  .subscribe();
+  },()=>updateNotificationCount()).subscribe();
 }
 
-async function loadPosts(){
- const feed = document.getElementById('postsFeed');
- if(!feed)return;
- feed.innerHTML = '<div class="loading">جارٍ تحميل المنشورات...</div>';
+/* =========================
+   STORIES: تحميل وعرض القصص
+========================= */
+
+function openStoryComposer(){
+ document.getElementById('storyComposeModal').classList.add('show');
+ document.body.classList.add('modal-open');
+ document.getElementById('storyTextInput').value='';
+ document.getElementById('storyImageInput').value='';
+ document.getElementById('storyFileName').textContent='لم يتم اختيار صورة';
+ setStoryType('text');
+}
+
+function closeStoryComposer(){
+ document.getElementById('storyComposeModal').classList.remove('show');
+ document.body.classList.remove('modal-open');
+}
+
+function setStoryType(type){
+ storyType = type;
+ document.querySelectorAll('[data-story-type]').forEach(button=>{
+  button.classList.toggle('active',button.dataset.storyType===type);
+ });
+ document.getElementById('storyTextPanel').hidden = type!=='text';
+ document.getElementById('storyImagePanel').hidden = type!=='image';
+}
+
+async function publishStory(){
+ const button = document.getElementById('publishStoryBtn');
+ const text = document.getElementById('storyTextInput').value.trim();
+ const file = document.getElementById('storyImageInput').files[0];
+
+ if(storyType==='text' && !text){
+  alert('اكتب نص القصة أولاً.');
+  return;
+ }
+ if(storyType==='image' && !file){
+  alert('اختر صورة أولاً.');
+  return;
+ }
+ if(file){
+  const allowed = ['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type)){
+   alert('نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.');
+   return;
+  }
+  if(file.size>5*1024*1024){
+   alert('حجم الصورة أكبر من 5 MB.');
+   return;
+  }
+ }
+
+ button.disabled = true;
+ button.textContent = 'جارٍ النشر...';
+
+ let imagePath = null;
 
  try{
-  const {data:posts,error} = await supabase.from('posts')
+  if(storyType==='image'){
+   const extension = file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const fileName = `${currentUserId}/${crypto.randomUUID()}.${extension}`;
+   const {error:uploadError} = await supabase.storage
+    .from('campus-stories').upload(fileName,file,{
+     contentType:file.type,upsert:false
+    });
+   if(uploadError)throw uploadError;
+   imagePath = fileName;
+  }
+
+  const payload = {
+   user_id:currentUserId,
+   content:storyType==='text'?text:null,
+   image_path:imagePath
+  };
+
+  const {error:insertError} = await supabase.from('stories').insert(payload);
+  if(insertError){
+   if(imagePath){
+    await supabase.storage.from('campus-stories').remove([imagePath]);
+   }
+   throw insertError;
+  }
+
+  closeStoryComposer();
+  await loadStories();
+  alert('تم نشر قصتك بنجاح ✓');
+
+ }catch(error){
+  console.error('Publish story error:',error);
+  alert('تعذر نشر القصة. تحقق من صلاحيات القصص والتخزين ثم حاول مجددًا.');
+ }finally{
+  button.disabled = false;
+  button.textContent = 'نشر القصة';
+ }
+}
+
+async function loadStories(){
+ const container = document.getElementById('storiesList');
+ if(!container)return;
+
+ container.innerHTML='<div class="story-empty">جارٍ تحميل القصص...</div>';
+
+ try{
+  const {data:stories,error} = await supabase.from('stories')
+   .select('id,user_id,content,image_path,created_at,expires_at')
+   .gt('expires_at',new Date().toISOString())
+   .order('created_at',{ascending:true});
+
+  if(error)throw error;
+
+  if(!stories || stories.length===0){
+   storiesGroups=[];
+   storyFlatList=[];
+   renderStories();
+   return;
+  }
+
+  const profilesResult = await supabase.rpc('get_public_profiles');
+  if(profilesResult.error)console.error('Story profiles:',profilesResult.error);
+
+  const profiles = profilesResult.data || [];
+  profiles.forEach(profile=>publicProfiles.set(profile.id,profile));
+
+  const storyIds = stories.map(story=>story.id);
+  const {data:viewRows,error:viewError} = await supabase.from('story_views')
+   .select('story_id,viewer_id')
+   .in('story_id',storyIds);
+
+  if(viewError)console.error('Story views loading:',viewError);
+
+  const viewedByMe = new Set(
+   (viewRows||[]).filter(row=>row.viewer_id===currentUserId).map(row=>String(row.story_id))
+  );
+
+  const groupsMap = new Map();
+
+  for(const story of stories){
+   const profile = publicProfiles.get(story.user_id);
+   const owner = {
+    id:story.user_id,
+    name:profile?.full_name || 'طالب CAMPUS ONE',
+    avatarPath:profile?.profile_avatar_path || ''
+   };
+
+   if(!groupsMap.has(story.user_id)){
+    groupsMap.set(story.user_id,{
+     user:owner,
+     stories:[],
+     hasUnseen:false
+    });
+   }
+
+   const group = groupsMap.get(story.user_id);
+   story.owner = owner;
+   story.seenByMe = viewedByMe.has(String(story.id));
+   group.stories.push(story);
+   if(!story.seenByMe)group.hasUnseen=true;
+  }
+
+  storiesGroups = Array.from(groupsMap.values())
+   .sort((a,b)=>{
+    if(a.user.id===currentUserId)return -1;
+    if(b.user.id===currentUserId)return 1;
+    const aLast = new Date(a.stories[a.stories.length-1].created_at).getTime();
+    const bLast = new Date(b.stories[b.stories.length-1].created_at).getTime();
+    return bLast-aLast;
+   });
+
+  storyFlatList = [];
+  storiesGroups.forEach(group=>{
+   group.stories.forEach(story=>storyFlatList.push(story));
+  });
+
+  renderStories();
+
+ }catch(error){
+  console.error('Load stories error:',error);
+  container.innerHTML='<div class="story-empty">تعذر تحميل القصص حاليًا.</div>';
+ }
+}
+
+async function renderStories(){
+ const container = document.getElementById('storiesList');
+ if(!container)return;
+
+ let html = `
+  <button class="story-item" type="button" id="addStoryButton">
+   <span class="story-add">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+     <rect x="3" y="3" width="18" height="18" rx="5"/>
+     <circle cx="12" cy="12" r="4"/>
+     <path d="M18 6h.01"/>
+    </svg>
+    <span class="story-add-plus">+</span>
+   </span>
+   <span class="story-name">قصتك</span>
+  </button>`;
+
+ for(const group of storiesGroups){
+  const profile = publicProfiles.get(group.user.id);
+  const avatar = await getAvatarHTML(profile);
+  const ringClass = group.hasUnseen?'':'seen';
+  html += `
+   <button class="story-item" type="button" data-story-user="${escapeHTML(group.user.id)}">
+    <span class="story-ring ${ringClass}">
+     <span class="story-avatar">${avatar}</span>
+    </span>
+    <span class="story-name">${escapeHTML(group.user.name)}</span>
+   </button>`;
+ }
+
+ if(storiesGroups.length===0){
+  html += '<div class="story-empty">لا توجد قصص بعد. كن أول من يشارك قصة!</div>';
+ }
+
+ container.innerHTML=html;
+
+ document.getElementById('addStoryButton')?.addEventListener('click',openStoryComposer);
+ container.querySelectorAll('[data-story-user]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   openUserStories(button.dataset.storyUser);
+  });
+ });
+}
+
+function openUserStories(userId){
+ const group = storiesGroups.find(item=>item.user.id===userId);
+ if(!group || !group.stories.length)return;
+
+ currentStoryIndex = storyFlatList.findIndex(story=>story.id===group.stories[0].id);
+ if(currentStoryIndex<0)return;
+
+ document.getElementById('storyViewer').classList.add('show');
+ document.body.classList.add('modal-open');
+ showCurrentStory();
+}
+
+async function showCurrentStory(){
+ const story = storyFlatList[currentStoryIndex];
+ if(!story){
+  closeStoryViewer();
+  return;
+ }
+
+ const profile = publicProfiles.get(story.user_id);
+ const avatarHTML = await getAvatarHTML(profile);
+
+ document.getElementById('storyViewerAvatar').innerHTML =
+  avatarHTML.startsWith('<img')?avatarHTML:`<span style="display:grid;place-items:center;width:100%;height:100%;color:white">${avatarHTML}</span>`;
+ document.getElementById('storyViewerName').textContent = story.owner.name;
+ document.getElementById('storyViewerTime').textContent = timeAgo(story.created_at);
+
+ const content = document.getElementById('storyViewerContent');
+ content.innerHTML='';
+
+ if(story.image_path){
+  let signedUrl = storyImageSignedUrls.get(story.id);
+  if(!signedUrl){
+   const {data,error} = await supabase.storage.from('campus-stories')
+    .createSignedUrl(story.image_path,3600);
+   if(error || !data?.signedUrl){
+    content.innerHTML='<div class="story-viewer-text">تعذر عرض صورة القصة.</div>';
+   }else{
+    signedUrl=data.signedUrl;
+    storyImageSignedUrls.set(story.id,signedUrl);
+   }
+  }
+  if(signedUrl){
+   const img=document.createElement('img');
+   img.src=signedUrl;
+   img.alt='صورة القصة';
+   content.appendChild(img);
+  }
+ }else{
+  const text=document.createElement('div');
+  text.className='story-viewer-text';
+  text.textContent=story.content || '';
+  content.appendChild(text);
+ }
+
+ renderStoryProgress(story);
+ document.getElementById('storyViewersList').classList.remove('show');
+
+ const isMine = story.user_id===currentUserId;
+ document.getElementById('storyDeleteBtn').hidden=!isMine;
+ document.getElementById('storyViewersBtn').hidden=!isMine;
+ document.getElementById('storyViewersBtn').textContent='المشاهدات';
+
+ if(isMine){
+  await loadStoryViewers(story);
+ }else{
+  document.getElementById('storyViewerCount').textContent='';
+  document.getElementById('storyViewersList').innerHTML='';
+  await recordStoryView(story);
+ }
+}
+
+function renderStoryProgress(story){
+ const group = storiesGroups.find(item=>item.user.id===story.user_id);
+ if(!group)return;
+ const progress = group.stories.map(item=>{
+  const active = item.id===story.id;
+  const before = group.stories.indexOf(item)<group.stories.indexOf(story);
+  return `<div class="story-progress-part"><span style="width:${before?'100%':active?'100%':'0'}"></span></div>`;
+ }).join('');
+ document.getElementById('storyProgress').innerHTML=progress;
+}
+
+async function recordStoryView(story){
+ if(story.user_id===currentUserId || story.seenByMe)return;
+
+ const {error} = await supabase.from('story_views').upsert({
+  story_id:story.id,
+  viewer_id:currentUserId
+ },{onConflict:'story_id,viewer_id',ignoreDuplicates:true});
+
+ if(error){
+  console.error('Record story view:',error);
+ }else{
+  story.seenByMe=true;
+ }
+}
+
+async function loadStoryViewers(story){
+ const countElement=document.getElementById('storyViewerCount');
+ const list=document.getElementById('storyViewersList');
+ countElement.textContent='جارٍ تحميل المشاهدات...';
+
+ const {data:views,error} = await supabase.from('story_views')
+  .select('viewer_id,viewed_at')
+  .eq('story_id',story.id)
+  .order('viewed_at',{ascending:false});
+
+ if(error){
+  console.error('Story viewers:',error);
+  countElement.textContent='تعذر تحميل المشاهدات';
+  return;
+ }
+
+ const rows=views||[];
+ countElement.textContent=`${rows.length} مشاهدة`;
+ const people=rows.map(row=>{
+  const profile=publicProfiles.get(row.viewer_id);
+  return {
+   name:profile?.full_name||'طالب CAMPUS ONE',
+   avatar:profile?.profile_avatar_path||''
+  };
+ });
+
+ let html='<div class="story-viewers-title">الأشخاص الذين شاهدوا قصتك</div>';
+ if(!people.length){
+  html+='<div style="font-size:12px;color:#718096;padding:10px 0">لم يشاهد أحد هذه القصة بعد.</div>';
+ }else{
+  for(const person of people){
+   let avatar=getInitial(person.name);
+   if(person.avatar){
+    const {data}=await supabase.storage.from('community-media').createSignedUrl(person.avatar,3600);
+    if(data?.signedUrl)avatar=`<img src="${escapeHTML(data.signedUrl)}" alt="">`;
+   }
+   html+=`<div class="story-viewer-person">
+    ${avatar.startsWith('<img')?avatar:`<span class="story-viewer-person-initial">${avatar}</span>`}
+    <span>${escapeHTML(person.name)}</span>
+   </div>`;
+  }
+ }
+ list.innerHTML=html;
+}
+
+function moveStory(direction){
+ const nextIndex=currentStoryIndex+direction;
+ if(nextIndex<0){
+  closeStoryViewer();
+  return;
+ }
+ if(nextIndex>=storyFlatList.length){
+  closeStoryViewer();
+  return;
+ }
+ currentStoryIndex=nextIndex;
+ showCurrentStory();
+}
+
+function closeStoryViewer(){
+ document.getElementById('storyViewer').classList.remove('show');
+ document.getElementById('storyViewersList').classList.remove('show');
+ document.body.classList.remove('modal-open');
+ loadStories();
+}
+
+async function deleteCurrentStory(){
+ const story=storyFlatList[currentStoryIndex];
+ if(!story || story.user_id!==currentUserId)return;
+ if(!confirm('هل تريد حذف هذه القصة نهائيًا؟'))return;
+
+ const button=document.getElementById('storyDeleteBtn');
+ button.disabled=true;
+
+ try{
+  const {error:deleteError}=await supabase.from('stories')
+   .delete().eq('id',story.id).eq('user_id',currentUserId);
+  if(deleteError)throw deleteError;
+
+  if(story.image_path){
+   const {error:storageError}=await supabase.storage
+    .from('campus-stories').remove([story.image_path]);
+   if(storageError)console.warn('Story image cleanup:',storageError);
+  }
+
+  storyFlatList.splice(currentStoryIndex,1);
+  storiesGroups.forEach(group=>{
+   group.stories=group.stories.filter(item=>item.id!==story.id);
+  });
+  storiesGroups=storiesGroups.filter(group=>group.stories.length>0);
+
+  if(storyFlatList.length){
+   currentStoryIndex=Math.min(currentStoryIndex,storyFlatList.length-1);
+   showCurrentStory();
+  }else{
+   closeStoryViewer();
+  }
+
+ }catch(error){
+  console.error('Delete story error:',error);
+  alert('تعذر حذف القصة. حاول مجددًا.');
+ }finally{
+  button.disabled=false;
+ }
+}
+
+/* =========================
+   POSTS: الوظائف الأصلية
+========================= */
+
+async function loadPosts(){
+ const feed=document.getElementById('postsFeed');
+ if(!feed)return;
+ feed.innerHTML='<div class="loading">جارٍ تحميل المنشورات...</div>';
+
+ try{
+  const {data:posts,error}=await supabase.from('posts')
    .select('id,author_id,content,image_path,created_at,space_id')
    .order('created_at',{ascending:false}).limit(30);
   if(error)throw error;
 
   if(!posts || posts.length===0){
-   feed.innerHTML = '<div class="empty-feed">لا توجد منشورات حتى الآن.<br>ستظهر هنا منشورات الطلبة من جميع المساحات.</div>';
+   feed.innerHTML='<div class="empty-feed">لا توجد منشورات حتى الآن.<br>ستظهر هنا منشورات الطلبة من جميع المساحات.</div>';
    return;
   }
 
-  const postIds = posts.map(p=>p.id);
-  const {data:profiles,error:profilesError} = await supabase.rpc('get_public_profiles');
+  const postIds=posts.map(p=>p.id);
+  const {data:profiles,error:profilesError}=await supabase.rpc('get_public_profiles');
   if(profilesError)console.error('Profiles:',profilesError);
-  publicProfiles = new Map((profiles || []).map(p=>[p.id,p]));
+  publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
 
-  const spaceIds = [...new Set(posts.map(p=>p.space_id).filter(Boolean))];
-  let spaceMap = new Map();
+  const spaceIds=[...new Set(posts.map(p=>p.space_id).filter(Boolean))];
+  let spaceMap=new Map();
 
   if(spaceIds.length){
-   const {data:spaces,error:spacesError} = await supabase
-    .from('community_spaces').select('id,name').in('id',spaceIds);
+   const {data:spaces,error:spacesError}=await supabase.from('community_spaces')
+    .select('id,name').in('id',spaceIds);
    if(spacesError)console.error('Spaces:',spacesError);
-   spaceMap = new Map((spaces || []).map(s=>[s.id,s.name]));
+   spaceMap=new Map((spaces||[]).map(s=>[s.id,s.name]));
   }
 
-  const [likesResult,commentsResult,repostsResult] = await Promise.all([
+  const [likesResult,commentsResult,repostsResult]=await Promise.all([
    supabase.from('post_likes').select('post_id,user_id').in('post_id',postIds),
    supabase.from('comments').select('post_id').in('post_id',postIds),
    supabase.from('reposts').select('post_id,author_id').in('post_id',postIds)
@@ -350,11 +1032,11 @@ async function loadPosts(){
   if(commentsResult.error)console.error('Comments:',commentsResult.error);
   if(repostsResult.error)console.error('Reposts:',repostsResult.error);
 
-  const likes = likesResult.data || [];
-  const comments = commentsResult.data || [];
-  const reposts = repostsResult.data || [];
-  const likeCounts = new Map(),commentCounts = new Map(),repostCounts = new Map();
-  const myLikes = new Set(),myReposts = new Set();
+  const likes=likesResult.data||[];
+  const comments=commentsResult.data||[];
+  const reposts=repostsResult.data||[];
+  const likeCounts=new Map(),commentCounts=new Map(),repostCounts=new Map();
+  const myLikes=new Set(),myReposts=new Set();
 
   likes.forEach(item=>{
    likeCounts.set(item.post_id,(likeCounts.get(item.post_id)||0)+1);
@@ -366,33 +1048,33 @@ async function loadPosts(){
    if(item.author_id===currentUserId)myReposts.add(item.post_id);
   });
 
-  postsCache = new Map(posts.map(post=>[String(post.id),post]));
+  postsCache=new Map(posts.map(post=>[String(post.id),post]));
 
-  const cards = await Promise.all(posts.map(async post=>{
-   const profile = publicProfiles.get(post.author_id);
-   const authorName = profile?.full_name || 'طالب CAMPUS ONE';
-   const avatarPath = profile?.profile_avatar_path || '';
-   const spaceName = post.space_id ? (spaceMap.get(post.space_id)||'مساحة جامعية') : null;
-   let avatarHTML = escapeHTML(authorName.trim().charAt(0)||'ط');
+  const cards=await Promise.all(posts.map(async post=>{
+   const profile=publicProfiles.get(post.author_id);
+   const authorName=profile?.full_name||'طالب CAMPUS ONE';
+   const avatarPath=profile?.profile_avatar_path||'';
+   const spaceName=post.space_id?(spaceMap.get(post.space_id)||'مساحة جامعية'):null;
+   let avatarHTML=escapeHTML(authorName.trim().charAt(0)||'ط');
 
    if(avatarPath){
-    const {data:avatarData,error:avatarError} = await supabase.storage
+    const {data:avatarData,error:avatarError}=await supabase.storage
      .from('community-media').createSignedUrl(avatarPath,3600);
     if(!avatarError && avatarData?.signedUrl)
-     avatarHTML = `<img src="${escapeHTML(avatarData.signedUrl)}" alt="">`;
+     avatarHTML=`<img src="${escapeHTML(avatarData.signedUrl)}" alt="">`;
    }
 
-   let imageHTML = '';
+   let imageHTML='';
    if(post.image_path){
-    const {data:imageData,error:imageError} = await supabase.storage
+    const {data:imageData,error:imageError}=await supabase.storage
      .from('community-media').createSignedUrl(post.image_path,3600);
     if(!imageError && imageData?.signedUrl)
-     imageHTML = `<img class="post-image" src="${escapeHTML(imageData.signedUrl)}" alt="صورة المنشور" loading="lazy">`;
+     imageHTML=`<img class="post-image" src="${escapeHTML(imageData.signedUrl)}" alt="صورة المنشور" loading="lazy">`;
    }
 
-   const date = post.created_at ? new Date(post.created_at).toLocaleString('ar-DZ',{dateStyle:'medium',timeStyle:'short'}) : '';
-   const liked = myLikes.has(post.id),reposted = myReposts.has(post.id);
-   const saved = savedPostIds.has(String(post.id));
+   const date=post.created_at?new Date(post.created_at).toLocaleString('ar-DZ',{dateStyle:'medium',timeStyle:'short'}):'';
+   const liked=myLikes.has(post.id),reposted=myReposts.has(post.id);
+   const saved=savedPostIds.has(String(post.id));
 
    return `
     <article class="post-card" data-post-id="${escapeHTML(post.id)}">
@@ -401,10 +1083,10 @@ async function loadPosts(){
       <div>
        <a class="post-author" href="student.html?user=${encodeURIComponent(post.author_id)}">${escapeHTML(authorName)}</a>
        <div class="post-date">${escapeHTML(date)}</div>
-       ${spaceName ? `<a class="post-space" href="community.html?space=${encodeURIComponent(post.space_id)}">${svgIcon('pin',15)}<span>${escapeHTML(spaceName)}</span></a>` : ''}
+       ${spaceName?`<a class="post-space" href="community.html?space=${encodeURIComponent(post.space_id)}">${svgIcon('pin',15)}<span>${escapeHTML(spaceName)}</span></a>`:''}
       </div>
      </div>
-     ${post.content ? `<div class="post-content">${escapeHTML(post.content)}</div>` : ''}
+     ${post.content?`<div class="post-content">${escapeHTML(post.content)}</div>`:''}
      ${imageHTML}
      <div class="post-footer">
       <button class="post-action ${liked?'active liked':''}" data-action="like" type="button">
@@ -436,38 +1118,38 @@ async function loadPosts(){
     </article>`;
   }));
 
-  feed.innerHTML = cards.join('');
+  feed.innerHTML=cards.join('');
  }catch(error){
   console.error('Posts loading error:',error);
-  feed.innerHTML = '<div class="feed-error">تعذر تحميل المنشورات حاليًا. تحقق من الاتصال ثم حاول تحديث القائمة.</div>';
+  feed.innerHTML='<div class="feed-error">تعذر تحميل المنشورات حاليًا. تحقق من الاتصال ثم حاول تحديث القائمة.</div>';
  }
 }
 
 function changeCount(button,amount){
- const countElement = button.querySelector('.action-count');
+ const countElement=button.querySelector('.action-count');
  if(!countElement)return;
- countElement.textContent = Math.max(0,Number(countElement.textContent||0)+amount);
+ countElement.textContent=Math.max(0,Number(countElement.textContent||0)+amount);
 }
 
 async function toggleLike(postId,button){
- button.disabled = true;
+ button.disabled=true;
  try{
-  const {data:existing,error:findError} = await supabase.from('post_likes')
+  const {data:existing,error:findError}=await supabase.from('post_likes')
    .select('id').eq('post_id',postId).eq('user_id',currentUserId).maybeSingle();
   if(findError)throw findError;
 
   if(existing){
-   const {error} = await supabase.from('post_likes').delete()
+   const {error}=await supabase.from('post_likes').delete()
     .eq('post_id',postId).eq('user_id',currentUserId);
    if(error)throw error;
    button.classList.remove('active','liked');
-   button.querySelector('.action-icon').innerHTML = svgIcon('heart');
+   button.querySelector('.action-icon').innerHTML=svgIcon('heart');
    changeCount(button,-1);
   }else{
-   const {error} = await supabase.from('post_likes').insert({post_id:postId,user_id:currentUserId});
+   const {error}=await supabase.from('post_likes').insert({post_id:postId,user_id:currentUserId});
    if(error)throw error;
    button.classList.add('active','liked');
-   button.querySelector('.action-icon').innerHTML = svgIcon('heart');
+   button.querySelector('.action-icon').innerHTML=svgIcon('heart');
    changeCount(button,1);
   }
  }catch(error){
@@ -477,19 +1159,19 @@ async function toggleLike(postId,button){
 }
 
 async function toggleRepost(postId,button){
- button.disabled = true;
+ button.disabled=true;
  try{
-  const {data:existing,error:findError} = await supabase.from('reposts')
+  const {data:existing,error:findError}=await supabase.from('reposts')
    .select('post_id').eq('post_id',postId).eq('author_id',currentUserId).maybeSingle();
   if(findError)throw findError;
 
   if(existing){
-   const {error} = await supabase.from('reposts').delete()
+   const {error}=await supabase.from('reposts').delete()
     .eq('post_id',postId).eq('author_id',currentUserId);
    if(error)throw error;
    button.classList.remove('active');changeCount(button,-1);
   }else{
-   const {error} = await supabase.from('reposts').insert({post_id:postId,author_id:currentUserId});
+   const {error}=await supabase.from('reposts').insert({post_id:postId,author_id:currentUserId});
    if(error)throw error;
    button.classList.add('active');changeCount(button,1);
   }
@@ -499,78 +1181,64 @@ async function toggleRepost(postId,button){
  }finally{button.disabled=false;}
 }
 
-/* حفظ المنشور في قاعدة البيانات */
 async function toggleSave(postId,button){
- button.disabled = true;
-
- const id = String(postId);
- const wasSaved = savedPostIds.has(id);
+ button.disabled=true;
+ const id=String(postId);
+ const wasSaved=savedPostIds.has(id);
 
  try{
   if(wasSaved){
-   const {error} = await supabase
-    .from('saved_posts')
-    .delete()
-    .eq('user_id',currentUserId)
-    .eq('post_id',postId);
-
+   const {error}=await supabase.from('saved_posts').delete()
+    .eq('user_id',currentUserId).eq('post_id',postId);
    if(error)throw error;
-
    savedPostIds.delete(id);
    button.classList.remove('active');
-   button.querySelector('span:nth-child(2)').textContent = 'حفظ';
+   button.querySelector('span:nth-child(2)').textContent='حفظ';
    alert('تمت إزالة المنشور من المحفوظات.');
   }else{
-   const {error} = await supabase
-    .from('saved_posts')
-    .insert({
-     user_id:currentUserId,
-     post_id:postId
-    });
-
+   const {error}=await supabase.from('saved_posts').insert({
+    user_id:currentUserId,post_id:postId
+   });
    if(error)throw error;
-
    savedPostIds.add(id);
    button.classList.add('active');
-   button.querySelector('span:nth-child(2)').textContent = 'محفوظ';
+   button.querySelector('span:nth-child(2)').textContent='محفوظ';
    alert('تم حفظ المنشور في حسابك بنجاح ✓');
   }
  }catch(error){
   console.error('Save post error:',error);
   alert('تعذر حفظ المنشور. تحقق من اتصالك وصلاحيات جدول المحفوظات.');
- }finally{
-  button.disabled = false;
- }
+ }finally{button.disabled=false;}
 }
 
 async function loadComments(postId,card){
- const list = card.querySelector('[data-comments-list]');
+ const list=card.querySelector('[data-comments-list]');
  if(!list)return;
- list.innerHTML = '<div class="comments-empty">جارٍ تحميل التعليقات...</div>';
+ list.innerHTML='<div class="comments-empty">جارٍ تحميل التعليقات...</div>';
 
  try{
-  const {data:comments,error} = await supabase.from('comments')
+  const {data:comments,error}=await supabase.from('comments')
    .select('id,post_id,author_id,content,created_at')
    .eq('post_id',postId).order('created_at',{ascending:true}).limit(50);
   if(error)throw error;
 
   if(!comments || comments.length===0){
-   list.innerHTML = '<div class="comments-empty">لا توجد تعليقات بعد. كن أول من يعلّق.</div>';
+   list.innerHTML='<div class="comments-empty">لا توجد تعليقات بعد. كن أول من يعلّق.</div>';
    return;
   }
 
-  const commentHTML = await Promise.all(comments.map(async comment=>{
-   const profile = publicProfiles.get(comment.author_id);
-   const name = profile?.full_name || 'طالب CAMPUS ONE';
-   const avatarPath = profile?.profile_avatar_path || '';
-   let avatar = escapeHTML(name.trim().charAt(0)||'ط');
+  const commentHTML=await Promise.all(comments.map(async comment=>{
+   const profile=publicProfiles.get(comment.author_id);
+   const name=profile?.full_name||'طالب CAMPUS ONE';
+   const avatarPath=profile?.profile_avatar_path||'';
+   let avatar=escapeHTML(name.trim().charAt(0)||'ط');
 
    if(avatarPath){
-    const {data} = await supabase.storage.from('community-media').createSignedUrl(avatarPath,3600);
-    if(data?.signedUrl)avatar = `<img src="${escapeHTML(data.signedUrl)}" alt="">`;
+    const {data}=await supabase.storage.from('community-media').createSignedUrl(avatarPath,3600);
+    if(data?.signedUrl)avatar=`<img src="${escapeHTML(data.signedUrl)}" alt="">`;
    }
 
-   const date = comment.created_at ? new Date(comment.created_at).toLocaleString('ar-DZ',{dateStyle:'short',timeStyle:'short'}) : '';
+   const date=comment.created_at?new Date(comment.created_at).toLocaleString('ar-DZ',{dateStyle:'short',timeStyle:'short'}):'';
    return `<div class="comment-item">
     <div class="comment-avatar">${avatar}</div>
     <div class="comment-body">
@@ -580,27 +1248,27 @@ async function loadComments(postId,card){
     </div>
    </div>`;
   }));
-  list.innerHTML = commentHTML.join('');
+  list.innerHTML=commentHTML.join('');
  }catch(error){
   console.error('Load comments error:',error);
-  list.innerHTML = '<div class="comments-empty">تعذر تحميل التعليقات.</div>';
+  list.innerHTML='<div class="comments-empty">تعذر تحميل التعليقات.</div>';
  }
 }
 
 async function addComment(postId,form){
- const input = form.querySelector('input[name="content"]');
- const button = form.querySelector('button[type="submit"]');
- const content = input.value.trim();
+ const input=form.querySelector('input[name="content"]');
+ const button=form.querySelector('button[type="submit"]');
+ const content=input.value.trim();
  if(!content)return;
- button.disabled = true;button.textContent = '...';
+ button.disabled=true;button.textContent='...';
 
  try{
-  const {error} = await supabase.from('comments').insert({
+  const {error}=await supabase.from('comments').insert({
    post_id:postId,author_id:currentUserId,content:content
   });
   if(error)throw error;
-  input.value = '';
-  const card = form.closest('.post-card');
+  input.value='';
+  const card=form.closest('.post-card');
   await loadComments(postId,card);
   changeCount(card.querySelector('[data-action="comment"]'),1);
  }catch(error){
@@ -610,13 +1278,13 @@ async function addComment(postId,form){
 }
 
 async function sharePost(postId){
- const post = postsCache.get(String(postId));
+ const post=postsCache.get(String(postId));
  if(!post)return;
- const url = new URL('community.html',window.location.href);
+ const url=new URL('community.html',window.location.href);
  if(post.space_id)url.searchParams.set('space',post.space_id);
- const shareData = {
+ const shareData={
   title:'CAMPUS ONE',
-  text:post.content || 'منشور من CAMPUS ONE',
+  text:post.content||'منشور من CAMPUS ONE',
   url:url.href
  };
 
@@ -635,23 +1303,23 @@ async function sharePost(postId){
 }
 
 function setupFeedInteractions(){
- const feed = document.getElementById('postsFeed');
+ const feed=document.getElementById('postsFeed');
  if(!feed || feed.dataset.eventsReady==='true')return;
  feed.dataset.eventsReady='true';
 
  feed.addEventListener('click',async event=>{
-  const button = event.target.closest('[data-action]');
+  const button=event.target.closest('[data-action]');
   if(!button)return;
-  const card = button.closest('.post-card');
+  const card=button.closest('.post-card');
   if(!card)return;
-  const postId = card.dataset.postId;
-  const action = button.dataset.action;
+  const postId=card.dataset.postId;
+  const action=button.dataset.action;
 
   if(action==='like')await toggleLike(postId,button);
   if(action==='repost')await toggleRepost(postId,button);
   if(action==='comment'){
-   const area = card.querySelector('[data-comments-area]');
-   const isOpen = area.classList.toggle('open');
+   const area=card.querySelector('[data-comments-area]');
+   const isOpen=area.classList.toggle('open');
    if(isOpen && area.dataset.loaded!=='true'){
     await loadComments(postId,card);
     area.dataset.loaded='true';
@@ -662,38 +1330,52 @@ function setupFeedInteractions(){
  });
 
  feed.addEventListener('submit',async event=>{
-  const form = event.target.closest('[data-comment-form]');
+  const form=event.target.closest('[data-comment-form]');
   if(!form)return;
   event.preventDefault();
-  const card = form.closest('.post-card');
+  const card=form.closest('.post-card');
   if(card)await addComment(card.dataset.postId,form);
  });
 }
 
+/* =========================
+   تحميل الصفحة الرئيسية
+========================= */
+
 async function loadDashboard(){
  try{
-  const {data:{user},error:userError} = await supabase.auth.getUser();
+  const {data:{user},error:userError}=await supabase.auth.getUser();
   if(userError || !user){location.replace('auth.html');return;}
-  currentUserId = user.id;
+  currentUserId=user.id;
 
-  const {data:profile,error:profileError} = await supabase.from('profiles')
+  const {data:profile,error:profileError}=await supabase.from('profiles')
    .select('full_name,university,specialty,role,verification_status')
    .eq('id',user.id).single();
 
   if(profileError || !profile){
-   main.innerHTML = '<div class="loading">تعذر تحميل بيانات الحساب. حاول تحديث الصفحة.</div>';
+   main.innerHTML='<div class="loading">تعذر تحميل بيانات الحساب. حاول تحديث الصفحة.</div>';
    return;
   }
 
-  const name = profile.full_name || 'طالب CAMPUS ONE';
-  const verified = profile.verification_status==='approved';
-  const role = profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي';
+  const name=profile.full_name||'طالب CAMPUS ONE';
+  const verified=profile.verification_status==='approved';
+  const role=profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي';
 
-  main.innerHTML = `
+  main.innerHTML=`
    <section class="welcome">
     <h1>مرحباً، ${escapeHTML(name)} ${verified?'🔵':''}</h1>
     <p>${escapeHTML(role)} · ${escapeHTML(profile.university||'الجامعة')}</p>
     <p>${escapeHTML(profile.specialty||'التخصص غير محدد')}</p>
+   </section>
+
+   <section class="stories-section">
+    <div class="stories-heading">
+     <h2>القصص اليومية</h2>
+     <span>تختفي بعد 24 ساعة</span>
+    </div>
+    <div class="stories-list" id="storiesList">
+     <div class="story-empty">جارٍ تحميل القصص...</div>
+    </div>
    </section>
 
    <h2 class="section-title">مساحتك الجامعية</h2>
@@ -745,27 +1427,65 @@ async function loadDashboard(){
   `;
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
-   const {error} = await supabase.auth.signOut();
+   const {error}=await supabase.auth.signOut();
    if(error){alert('تعذر تسجيل الخروج. حاول مجددًا.');return;}
    location.replace('auth.html');
   });
 
   document.getElementById('refreshFeed').addEventListener('click',loadPosts);
-
   setupFeedInteractions();
 
-  /* جلب المحفوظات قبل عرض المنشورات */
   await loadSavedPostIds();
-
   await loadPosts();
+  await loadStories();
   await updateNotificationCount();
   subscribeToNotifications();
 
  }catch(error){
   console.error(error);
-  main.innerHTML = '<div class="loading">حدث خطأ أثناء تحميل الصفحة.</div>';
+  main.innerHTML='<div class="loading">حدث خطأ أثناء تحميل الصفحة.</div>';
  }
 }
+
+/* أحداث نافذة إنشاء القصة */
+document.querySelectorAll('[data-close-compose]').forEach(element=>{
+ element.addEventListener('click',closeStoryComposer);
+});
+
+document.querySelectorAll('[data-story-type]').forEach(button=>{
+ button.addEventListener('click',()=>setStoryType(button.dataset.storyType));
+});
+
+document.getElementById('storyImageInput').addEventListener('change',event=>{
+ const file=event.target.files[0];
+ document.getElementById('storyFileName').textContent=file?file.name:'لم يتم اختيار صورة';
+});
+
+document.getElementById('publishStoryBtn').addEventListener('click',publishStory);
+
+/* أحداث عارض القصص */
+document.querySelectorAll('[data-close-viewer]').forEach(element=>{
+ element.addEventListener('click',closeStoryViewer);
+});
+
+document.getElementById('storyPrev').addEventListener('click',()=>moveStory(-1));
+document.getElementById('storyNext').addEventListener('click',()=>moveStory(1));
+document.getElementById('storyDeleteBtn').addEventListener('click',deleteCurrentStory);
+
+document.getElementById('storyViewersBtn').addEventListener('click',()=>{
+ document.getElementById('storyViewersList').classList.toggle('show');
+});
+
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'){
+  closeStoryComposer();
+  closeStoryViewer();
+ }
+ if(document.getElementById('storyViewer').classList.contains('show')){
+  if(event.key==='ArrowLeft')moveStory(1);
+  if(event.key==='ArrowRight')moveStory(-1);
+ }
+});
 
 document.querySelectorAll('.bottom-nav a').forEach(item=>{
  item.addEventListener('click',event=>{
