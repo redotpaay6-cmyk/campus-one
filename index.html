@@ -1,10 +1,17 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./campus-icon-192.png">
+<link rel="apple-touch-icon" href="./campus-icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CAMPUS ONE">
+
 <title>CAMPUS ONE</title>
 
 <style>
@@ -417,6 +424,20 @@ checkUser();
 supabase.auth.onAuthStateChange(()=>{
  checkUser();
 });
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('./sw.js')
+   .then(registration => {
+    console.log('CAMPUS ONE PWA ready:', registration.scope);
+   })
+   .catch(error => {
+    console.error('PWA registration failed:', error);
+   });
+ });
+}
 </script>
 
 </body>
