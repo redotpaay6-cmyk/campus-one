@@ -1,0 +1,14 @@
+
+{
+  "name": "CAMPUS ONE",
+  "short_name": "CAMPUS",
+  "description": "منصة التواصل الجامعي للطلبة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./dashboard.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f6fb",
+  "theme_color": "#102b46"
+}
