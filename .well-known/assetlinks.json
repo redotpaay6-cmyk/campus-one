@@ -1,0 +1,15 @@
+
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.redotpaay6.campusone",
+      "sha256_cert_fingerprints": [
+        "E4:43:15:FB:95:FD:E4:AB:93:9A:33:0F:06:D3:8A:34:B2:05:9E:20:D5:96:C6:21:67:61:AE:9D:51:8B:27:48"
+      ]
+    }
+  }
+]
