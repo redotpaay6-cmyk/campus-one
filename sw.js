@@ -1,17 +1,22 @@
 
-const CACHE_NAME = 'campus-one-v1';
+const CACHE_NAME = 'campus-one-v2';
 
 const APP_FILES = [
   './',
   './index.html',
   './dashboard.html',
-  './manifest.json'
+  './manifest.json',
+  './campus-icon-192.png',
+  './campus-icon-512.png'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
+    caches.open(CACHE_NAME).then(cache =>
+      cache.addAll(APP_FILES)
+    )
   );
+
   self.skipWaiting();
 });
 
@@ -25,6 +30,7 @@ self.addEventListener('activate', event => {
       )
     )
   );
+
   self.clients.claim();
 });
 
