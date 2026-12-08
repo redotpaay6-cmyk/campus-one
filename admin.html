@@ -1,253 +1,89 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CAMPUS ONE | الإدارة</title>
-
+<meta name="theme-color" content="#102b50">
+<title>CAMPUS ONE | إدارة الحسابات</title>
 <style>
 *{box-sizing:border-box}
-:root{
-  --navy:#102b50;
-  --blue:#2563eb;
-  --bg:#f3f6fb;
-  --text:#17243a;
-  --muted:#718096;
-  --border:#e5eaf2;
-}
+:root{--navy:#102b50;--blue:#2563eb;--bg:#f3f6fb;--text:#17243a;--muted:#718096;--border:#e5eaf2;--green:#16834b;--red:#c62828;--amber:#946200}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
-button,input,textarea{font-family:inherit}
-button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:var(--navy);color:white;padding:25px 17px;flex-shrink:0}
-.brand{padding:10px 12px 30px;border-bottom:1px solid #ffffff20}
-.brand h2{margin:0;font-size:23px;letter-spacing:1px}
-.brand p{color:#b8c9df;font-size:12px}
-.admin-mini{display:flex;align-items:center;gap:12px;padding:23px 10px}
-.avatar,.profile-avatar{
-  border-radius:50%;background:#dbeafe;color:#1d4ed8;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:bold;overflow:hidden;flex-shrink:0;
-}
-.avatar{width:45px;height:45px;font-size:19px}
-.profile-avatar{width:90px;height:90px;font-size:32px}
-.avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover}
-.admin-mini strong{display:block;font-size:14px}
-.admin-mini small{color:#b8c9df}
-.nav-title{color:#91a8c5;font-size:11px;margin:15px 12px}
-.nav-btn{
-  width:100%;border:0;background:transparent;color:#d9e5f4;
-  text-align:right;padding:14px 13px;border-radius:9px;
-  font-size:14px;margin-bottom:6px
-}
-.nav-btn.active,.nav-btn:hover{background:#ffffff18;color:white}
-.sidebar-bottom{margin-top:35px}
-.logout{width:100%;padding:12px;background:#ffffff15;color:white;border:1px solid #ffffff25;border-radius:9px}
-.main{flex:1;min-width:0}
-.topbar{background:white;padding:19px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
-.topbar h3{margin:0;font-size:19px}
-.topbar small{color:var(--muted)}
-.content{max-width:1150px;padding:28px;margin:auto}
-.welcome{background:linear-gradient(120deg,#102b50,#2563eb);color:white;padding:27px;border-radius:16px;margin-bottom:25px}
-.welcome h2{margin:0 0 10px}
-.welcome p{color:#dbeafe;margin:0;line-height:1.7}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:25px}
-.stat{background:white;padding:21px;border-radius:13px;border:1px solid var(--border)}
-.stat-label{color:var(--muted);font-size:13px}
-.stat-number{font-size:30px;font-weight:bold;margin-top:12px;color:var(--navy)}
-.panel{background:white;border:1px solid var(--border);border-radius:14px;padding:23px;margin-bottom:20px}
-.panel h3{margin:0 0 8px}
-.description{color:var(--muted);font-size:13px;margin-bottom:20px;line-height:1.7}
-.student{border:1px solid var(--border);border-radius:12px;padding:17px;margin-top:13px}
-.student p{margin:9px 0;font-size:14px}
-.approve{background:#16834b;color:white;border:0;padding:11px 16px;border-radius:8px;margin-top:10px}
-.approve:disabled{opacity:.6;cursor:not-allowed}
-.status{display:inline-block;background:#fff7db;color:#946200;padding:5px 10px;border-radius:20px;font-size:12px}
-.profile-header{display:flex;align-items:center;gap:17px;margin-bottom:25px}
-.profile-header h2{margin:0 0 8px}
-.profile-header p{margin:0;color:var(--muted);font-size:13px}
-.verified{display:inline-flex;align-items:center;justify-content:center;background:#2563eb;color:white;width:19px;height:19px;border-radius:50%;font-size:13px;margin-right:5px}
-.form-group{margin:17px 0}
-.form-group label{display:block;font-size:13px;margin-bottom:8px;font-weight:bold}
-.form-group input,.form-group textarea{
-  width:100%;padding:13px;border:1px solid #dce3ed;
-  border-radius:9px;outline:none;font-size:14px;background:white
-}
-.form-group textarea{min-height:100px;resize:vertical}
-.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
-.form-group input[readonly]{background:#f4f6f9;color:#718096}
-.save{background:var(--blue);color:white;border:0;padding:13px 22px;border-radius:9px;font-size:14px}
-.secondary{
-  background:#edf3ff;color:#1d4ed8;border:1px solid #d6e3ff;
-  padding:11px 16px;border-radius:9px;font-size:13px
-}
-.danger{background:#fff0f0;color:#c62828;border:1px solid #ffd5d5;padding:11px 16px;border-radius:9px;font-size:13px}
-.avatar-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
-.notice{color:var(--muted);font-size:13px;line-height:1.7;margin-top:14px}
-.message{color:var(--muted);padding:10px 0;font-size:14px;line-height:1.6}
-.hidden{display:none!important}
-@media(max-width:750px){
-  .layout{display:block}
-  .sidebar{width:100%;padding:13px}
-  .brand{padding:8px 10px}
-  .brand p{margin-bottom:0}
-  .admin-mini{padding:12px 8px}
-  .nav-title{display:none}
-  .nav-menu{display:flex;gap:7px}
-  .nav-btn{flex:1;text-align:center;padding:12px 5px;font-size:12px;margin:0}
-  .sidebar-bottom{margin-top:10px}
-  .logout{padding:9px}
-  .topbar{padding:15px}
-  .content{padding:15px}
-  .stats{grid-template-columns:1fr;gap:10px}
-  .stat{padding:16px}
-  .stat-number{font-size:25px}
-  .panel{padding:17px}
-}
+button,input,textarea,select{font-family:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}
+.layout{display:flex;min-height:100vh}.sidebar{width:250px;background:var(--navy);color:#fff;padding:25px 17px;flex-shrink:0;display:flex;flex-direction:column}
+.brand{padding:10px 12px 25px;border-bottom:1px solid #ffffff20}.brand h2{margin:0;font-size:23px;letter-spacing:1px}.brand p{color:#b8c9df;font-size:12px;margin-bottom:0}
+.admin-mini{display:flex;align-items:center;gap:12px;padding:22px 10px}.avatar,.profile-avatar{border-radius:50%;background:#dbeafe;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-weight:bold;overflow:hidden;flex-shrink:0}.avatar{width:45px;height:45px;font-size:19px}.profile-avatar{width:90px;height:90px;font-size:32px}.avatar img,.profile-avatar img{width:100%;height:100%;object-fit:cover}.admin-mini strong{display:block;font-size:14px}.admin-mini small{color:#b8c9df}
+.nav-title{color:#91a8c5;font-size:11px;margin:12px 12px}.nav-btn{width:100%;border:0;background:transparent;color:#d9e5f4;text-align:right;padding:14px 13px;border-radius:9px;font-size:14px;margin-bottom:6px}.nav-btn.active,.nav-btn:hover{background:#ffffff18;color:#fff}.sidebar-bottom{margin-top:auto;padding-top:25px}.logout{width:100%;padding:12px;background:#ffffff15;color:white;border:1px solid #ffffff25;border-radius:9px}
+.main{flex:1;min-width:0}.topbar{background:#fff;padding:19px 28px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);gap:12px}.topbar h3{margin:0;font-size:19px}.topbar small{color:var(--muted);overflow-wrap:anywhere}.content{max-width:1250px;padding:28px;margin:auto}
+.welcome{background:linear-gradient(120deg,#102b50,#2563eb);color:#fff;padding:27px;border-radius:16px;margin-bottom:22px}.welcome h2{margin:0 0 10px}.welcome p{color:#dbeafe;margin:0;line-height:1.8}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.stat{background:#fff;padding:19px;border-radius:13px;border:1px solid var(--border);min-width:0}.stat-label{color:var(--muted);font-size:13px}.stat-number{font-size:29px;font-weight:bold;margin-top:10px;color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:20px}.panel h3{margin:0 0 8px}.description{color:var(--muted);font-size:13px;margin-bottom:18px;line-height:1.8}.message{color:var(--muted);padding:9px 0;font-size:14px;line-height:1.7}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select,.form-group input,.form-group textarea{padding:12px;border:1px solid #dce3ed;border-radius:9px;outline:none;font-size:14px;background:#fff;color:var(--text)}.toolbar input{flex:1;min-width:190px}.toolbar select{min-width:155px}.toolbar input:focus,.toolbar select:focus,.form-group input:focus,.form-group textarea:focus{border-color:var(--blue)}
+.student{border:1px solid var(--border);border-radius:12px;padding:17px;margin-top:12px;background:#fff}.student-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.student-name{font-weight:bold;font-size:16px;color:var(--navy);overflow-wrap:anywhere}.student-email{font-size:13px;color:var(--muted);margin-top:6px;direction:ltr;text-align:right;overflow-wrap:anywhere}.student-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 18px;margin-top:13px}.student-fields p{margin:0;font-size:13px;line-height:1.7;overflow-wrap:anywhere}.student-fields strong{color:#34445c}.status{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:20px;font-size:12px;white-space:nowrap}.status.verified{background:#e8f1ff;color:#1d4ed8}.status.pending{background:#fff7db;color:var(--amber)}.status.suspended{background:#fff0f0;color:var(--red)}.status.unconfirmed{background:#f1f3f6;color:#526174}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.action{border:0;padding:10px 13px;border-radius:8px;font-size:13px}.verify{background:var(--blue);color:#fff}.suspend{background:#fff0f0;color:var(--red);border:1px solid #ffd5d5}.activate{background:#e9f8ef;color:#147443;border:1px solid #ccebd8}.delete{background:#fff;color:#b42318;border:1px solid #f2b8b5}.secondary{background:#edf3ff;color:#1d4ed8;border:1px solid #d6e3ff;padding:11px 15px;border-radius:9px;font-size:13px}.empty{border:1px dashed #cbd5e1;border-radius:10px;padding:22px;text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
+.profile-header{display:flex;align-items:center;gap:17px;margin-bottom:24px}.profile-header h2{margin:0 0 8px}.profile-header p{margin:0;color:var(--muted);font-size:13px}.verified-mark{display:inline-flex;align-items:center;justify-content:center;background:#2563eb;color:white;width:19px;height:19px;border-radius:50%;font-size:13px;margin-right:5px}.form-group{margin:17px 0}.form-group label{display:block;font-size:13px;margin-bottom:8px;font-weight:bold}.form-group input,.form-group textarea{width:100%}.form-group textarea{min-height:100px;resize:vertical}.form-group input[readonly]{background:#f4f6f9;color:#718096}.save{background:var(--blue);color:#fff;border:0;padding:13px 22px;border-radius:9px;font-size:14px}.avatar-actions{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.danger{background:#fff0f0;color:#c62828;border:1px solid #ffd5d5;padding:11px 16px;border-radius:9px;font-size:13px}.notice{color:var(--muted);font-size:13px;line-height:1.8;margin-top:14px}.hidden{display:none!important}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sidebar{width:220px}}
+@media(max-width:680px){.layout{display:block}.sidebar{width:100%;padding:12px}.brand{padding:7px 10px 13px}.brand p{margin-bottom:0}.admin-mini{padding:12px 8px}.nav-title{display:none}.nav-menu{display:flex;gap:6px;overflow-x:auto}.nav-btn{flex:1;min-width:max-content;text-align:center;padding:11px 8px;font-size:12px;margin:0}.sidebar-bottom{margin-top:12px;padding-top:0}.logout{padding:9px}.topbar{padding:14px 16px;align-items:flex-start;flex-direction:column}.content{padding:14px}.stats{gap:9px}.stat{padding:14px}.stat-number{font-size:25px}.panel{padding:16px}.student-fields{grid-template-columns:1fr}.welcome{padding:21px}.toolbar input,.toolbar select{width:100%;min-width:100%}}
 </style>
 </head>
-
 <body>
 <div class="layout">
   <aside class="sidebar">
-    <div class="brand">
-      <h2>CAMPUS ONE</h2>
-      <p>منصة الطالب الجامعي</p>
-    </div>
-
-    <div class="admin-mini">
-      <div class="avatar" id="sideAvatar">A</div>
-      <div>
-        <strong id="sideName">المدير</strong>
-        <small>Administrator</small>
-      </div>
-    </div>
-
+    <div class="brand"><h2>CAMPUS ONE</h2><p>منصة الطالب الجامعي</p></div>
+    <div class="admin-mini"><div class="avatar" id="sideAvatar">A</div><div><strong id="sideName">المدير</strong><small>Administrator</small></div></div>
     <p class="nav-title">القائمة الرئيسية</p>
     <div class="nav-menu">
       <button class="nav-btn active" data-page="dashboard">◫ الرئيسية</button>
-      <button class="nav-btn" data-page="students">♙ طلبات الطلاب</button>
+      <button class="nav-btn" data-page="students">♙ إدارة الحسابات</button>
       <button class="nav-btn" data-page="profile">⚙ ملفي الشخصي</button>
     </div>
-
-    <div class="sidebar-bottom">
-      <button class="logout" id="logout">تسجيل الخروج</button>
-    </div>
+    <div class="sidebar-bottom"><button class="logout" id="logout">تسجيل الخروج</button></div>
   </aside>
-
   <main class="main">
-    <header class="topbar">
-      <h3 id="pageTitle">لوحة التحكم</h3>
-      <small id="adminEmail">جاري التحميل...</small>
-    </header>
-
+    <header class="topbar"><h3 id="pageTitle">لوحة التحكم</h3><small id="adminEmail">جاري التحميل...</small></header>
     <div class="content">
-
       <section id="dashboardPage">
-        <div class="welcome">
-          <h2>مرحباً بك في CAMPUS ONE 👋</h2>
-          <p>لوحة الإدارة المركزية لإدارة الطلاب ومتابعة طلبات التوثيق وتنظيم المنصة الجامعية.</p>
-        </div>
-
+        <div class="welcome"><h2>مرحباً بك في CAMPUS ONE 👋</h2><p>من هنا يمكنك متابعة حسابات الطلاب، توثيق الحسابات المستوفية للشروط، وإيقاف أو حذف الحسابات عند الضرورة.</p></div>
         <div class="stats">
-          <div class="stat">
-            <div class="stat-label">إجمالي الطلاب</div>
-            <div class="stat-number" id="totalStudents">—</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">حسابات موثقة</div>
-            <div class="stat-number" id="approvedStudents">—</div>
-          </div>
-          <div class="stat">
-            <div class="stat-label">طلبات معلقة</div>
-            <div class="stat-number" id="pendingStudents">—</div>
-          </div>
+          <div class="stat"><div class="stat-label">إجمالي حسابات الطلاب</div><div class="stat-number" id="totalStudents">—</div></div>
+          <div class="stat"><div class="stat-label">حسابات موثّقة</div><div class="stat-number" id="verifiedStudents">—</div></div>
+          <div class="stat"><div class="stat-label">بانتظار التوثيق</div><div class="stat-number" id="pendingStudents">—</div></div>
+          <div class="stat"><div class="stat-label">حسابات موقوفة</div><div class="stat-number" id="suspendedStudents">—</div></div>
         </div>
-
         <div class="panel">
-          <h3>آخر طلبات التوثيق</h3>
-          <p class="description">متابعة أحدث طلبات تسجيل الطلاب في المنصة.</p>
-          <p id="dashboardMessage" class="message">جارٍ تحميل البيانات...</p>
-          <div id="recentStudents"></div>
+          <div class="section-head"><div><h3>أحدث الحسابات</h3><p class="description">آخر حسابات الطلاب المسجلة في المنصة.</p></div><button class="secondary" id="dashboardRefresh">تحديث البيانات</button></div>
+          <p id="dashboardMessage" class="message">جارٍ تحميل البيانات...</p><div id="recentStudents"></div>
         </div>
       </section>
 
       <section id="studentsPage" class="hidden">
         <div class="panel">
-          <h3>طلبات توثيق الطلاب</h3>
-          <p class="description">راجع بيانات الحسابات التجريبية ووافق على الحسابات المستحقة.</p>
-          <p id="studentsMessage" class="message">جارٍ تحميل الطلبات...</p>
-          <div id="studentsList"></div>
+          <div class="section-head"><div><h3>إدارة حسابات الطلاب</h3><p class="description">اعرض الحسابات، تحقق من البريد، وثّق الحسابات أو أوقفها أو احذفها.</p></div><button class="secondary" id="refreshStudents">تحديث القائمة</button></div>
+          <div class="toolbar">
+            <input id="searchStudents" type="search" placeholder="ابحث بالاسم أو البريد أو الجامعة..." autocomplete="off">
+            <select id="filterStudents"><option value="all">كل الحسابات</option><option value="unconfirmed">البريد غير مؤكد</option><option value="pending">بانتظار التوثيق</option><option value="verified">موثّق</option><option value="suspended">موقوف</option></select>
+          </div>
+          <p id="studentsMessage" class="message">جارٍ تحميل الحسابات...</p><div id="studentsList"></div>
         </div>
       </section>
 
       <section id="profilePage" class="hidden">
         <div class="panel">
-          <div class="profile-header">
-            <div class="profile-avatar" id="profileAvatar">A</div>
-            <div>
-              <h2>
-                <span id="profileDisplayName">المدير</span>
-                <span class="verified" title="حساب إداري موثّق">✓</span>
-              </h2>
-              <p>الحساب الرسمي لإدارة منصة CAMPUS ONE</p>
-            </div>
-          </div>
-
-          <h3>الصورة الشخصية</h3>
-          <p class="description">يمكنك رفع صورتك الشخصية أو تغييرها أو حذفها.</p>
-
+          <div class="profile-header"><div class="profile-avatar" id="profileAvatar">A</div><div><h2><span id="profileDisplayName">المدير</span> <span class="verified-mark" title="حساب إداري">✓</span></h2><p>الحساب الرسمي لإدارة منصة CAMPUS ONE</p></div></div>
+          <h3>الصورة الشخصية</h3><p class="description">يمكنك رفع صورتك الشخصية أو تغييرها أو حذفها.</p>
           <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" class="hidden">
-
-          <div class="avatar-actions">
-            <button type="button" class="secondary" id="chooseAvatar">اختيار صورة</button>
-            <button type="button" class="danger" id="deleteAvatar">حذف الصورة</button>
-          </div>
+          <div class="avatar-actions"><button type="button" class="secondary" id="chooseAvatar">اختيار صورة</button><button type="button" class="danger" id="deleteAvatar">حذف الصورة</button></div>
           <p id="avatarMessage" class="message"></p>
-
           <hr style="border:0;border-top:1px solid #e5eaf2;margin:24px 0">
-
-          <h3>المعلومات الشخصية</h3>
-          <p class="description">يمكنك تحديث معلوماتك الشخصية والنبذة التعريفية.</p>
-
+          <h3>المعلومات الشخصية</h3><p class="description">يمكنك تحديث معلوماتك الشخصية والنبذة التعريفية.</p>
           <form id="profileForm">
-            <div class="form-group">
-              <label for="fullName">الاسم الكامل</label>
-              <input id="fullName" type="text" required maxlength="100">
-            </div>
-
-            <div class="form-group">
-              <label for="email">البريد الإلكتروني</label>
-              <input id="email" type="email" readonly>
-            </div>
-
-            <div class="form-group">
-              <label for="phone">رقم الهاتف</label>
-              <input id="phone" type="tel" maxlength="30">
-            </div>
-
-            <div class="form-group">
-              <label for="bio">النبذة التعريفية</label>
-              <textarea id="bio" maxlength="500" placeholder="اكتب نبذة قصيرة عن إدارة منصة CAMPUS ONE..."></textarea>
-            </div>
-
-            <div class="form-group">
-              <label>الصفة</label>
-              <input type="text" value="مدير النظام" readonly>
-            </div>
-
-            <button class="save" id="saveProfile" type="submit">حفظ التعديلات</button>
-            <p id="profileMessage" class="message"></p>
+            <div class="form-group"><label for="fullName">الاسم الكامل</label><input id="fullName" type="text" required maxlength="100"></div>
+            <div class="form-group"><label for="email">البريد الإلكتروني</label><input id="email" type="email" readonly></div>
+            <div class="form-group"><label for="phone">رقم الهاتف</label><input id="phone" type="tel" maxlength="30"></div>
+            <div class="form-group"><label for="bio">النبذة التعريفية</label><textarea id="bio" maxlength="500" placeholder="اكتب نبذة قصيرة عن إدارة CAMPUS ONE..."></textarea></div>
+            <div class="form-group"><label>الصفة</label><input type="text" value="مدير النظام" readonly></div>
+            <button class="save" id="saveProfile" type="submit">حفظ التعديلات</button><p id="profileMessage" class="message"></p>
           </form>
-
-          <p class="notice">
-            ملاحظة: لا يمكن تغيير صلاحيات المدير من هذه الصفحة.
-            تغيير كلمة المرور يتم عبر خاصية استعادة كلمة المرور.
-          </p>
+          <p class="notice">لا يمكن تغيير صلاحيات المدير من هذه الصفحة. تغيير كلمة المرور يتم عبر خاصية استعادة كلمة المرور.</p>
         </div>
       </section>
-
     </div>
   </main>
 </div>
@@ -258,425 +94,147 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 const SUPABASE_URL = "https://rpvoajlzkoynimfowzgl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552";
 const BUCKET = "admin-avatars";
-
+const FUNCTION_NAME = "admin-accounts";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
 let currentUser = null;
 let myProfile = null;
 let currentAvatarUrl = null;
+let allStudents = [];
 
 function showPage(page) {
-  const pages = {
-    dashboard:"dashboardPage",
-    students:"studentsPage",
-    profile:"profilePage"
+  const pages = {dashboard:"dashboardPage",students:"studentsPage",profile:"profilePage"};
+  Object.entries(pages).forEach(([key,id]) => $(id).classList.toggle("hidden",key !== page));
+  document.querySelectorAll(".nav-btn").forEach(button => button.classList.toggle("active",button.dataset.page === page));
+  $("pageTitle").textContent = {dashboard:"لوحة التحكم",students:"إدارة الحسابات",profile:"ملفي الشخصي"}[page] || "CAMPUS ONE";
+}
+document.querySelectorAll(".nav-btn").forEach(button => button.addEventListener("click",() => showPage(button.dataset.page)));
+function initials(name){return (name || "A").trim().charAt(0).toUpperCase() || "A";}
+function setAvatar(element,name,imageUrl){element.replaceChildren();if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt="الصورة الشخصية للمدير";element.appendChild(img);}else{element.textContent=initials(name);}}
+function dateLabel(value){if(!value)return "غير متوفر";const date=new Date(value);if(Number.isNaN(date.getTime()))return "غير متوفر";return new Intl.DateTimeFormat("ar-DZ",{dateStyle:"medium"}).format(date);}
+function accountStatus(student){if(student.account_status === "suspended")return {text:"الحساب موقوف",className:"suspended"};if(!student.email_confirmed)return {text:"البريد غير مؤكد",className:"unconfirmed"};if(student.verification_status === "approved")return {text:"حساب موثّق",className:"verified"};return {text:"بانتظار التوثيق",className:"pending"};}
+
+async function callAdminFunction(action,extra={}){
+  const {data,error}=await supabase.functions.invoke(FUNCTION_NAME,{body:{action,...extra}});
+  if(error){let details=error.message || "تعذر الاتصال بالخادم.";try{const payload=await error.context?.json();if(payload?.error)details=payload.error;}catch{}throw new Error(details);}
+  if(data?.error)throw new Error(data.error);
+  return data;
+}
+
+function makeStudentCard(student){
+  const card=document.createElement("article");card.className="student";
+  const top=document.createElement("div");top.className="student-top";
+  const identity=document.createElement("div");
+  const name=document.createElement("div");name.className="student-name";name.textContent=student.full_name || "بدون اسم";
+  const email=document.createElement("div");email.className="student-email";email.textContent=student.email || "لا يوجد بريد مسجل";
+  identity.append(name,email);
+  const status=accountStatus(student);const badge=document.createElement("span");badge.className="status "+status.className;badge.textContent=status.text;
+  top.append(identity,badge);card.appendChild(top);
+  const fields=document.createElement("div");fields.className="student-fields";
+  const emailState=student.email_confirmed ? "تم تأكيد البريد" : "لم يتم تأكيد البريد";
+  [["الهاتف",student.phone],["الجامعة",student.university],["التخصص",student.specialty],["تاريخ التسجيل",dateLabel(student.created_at)],["حالة البريد",emailState],["حالة الحساب",student.account_status === "suspended" ? "موقوف" : "نشط"]].forEach(([label,value])=>{
+    const p=document.createElement("p");const strong=document.createElement("strong");strong.textContent=label+": ";p.append(strong,document.createTextNode(value || "غير متوفر"));fields.appendChild(p);
+  });
+  card.appendChild(fields);
+  const actions=document.createElement("div");actions.className="actions";
+  const addAction=(label,className,action,confirmText)=>{
+    const button=document.createElement("button");button.type="button";button.className="action "+className;button.textContent=label;
+    button.addEventListener("click",async()=>{
+      if(confirmText && !confirm(confirmText))return;
+      button.disabled=true;const original=button.textContent;button.textContent="جارٍ التنفيذ...";
+      try{await callAdminFunction(action,{studentId:student.id});await loadStudents();await loadStats();}
+      catch(error){alert("تعذرت العملية: "+error.message);button.disabled=false;button.textContent=original;}
+    });actions.appendChild(button);
   };
-
-  Object.entries(pages).forEach(([key,id]) => {
-    $(id).classList.toggle("hidden", key !== page);
-  });
-
-  document.querySelectorAll(".nav-btn").forEach(button => {
-    button.classList.toggle("active", button.dataset.page === page);
-  });
-
-  const titles = {
-    dashboard:"لوحة التحكم",
-    students:"إدارة الطلاب",
-    profile:"ملفي الشخصي"
-  };
-
-  $("pageTitle").textContent = titles[page];
-}
-
-document.querySelectorAll(".nav-btn").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
-});
-
-function initials(name) {
-  return (name || "A").trim().charAt(0).toUpperCase();
-}
-
-function setAvatar(element, name, imageUrl) {
-  element.replaceChildren();
-
-  if (imageUrl) {
-    const img = document.createElement("img");
-    img.src = imageUrl;
-    img.alt = "الصورة الشخصية للمدير";
-    element.appendChild(img);
-  } else {
-    element.textContent = initials(name);
-  }
-}
-
-function createStudentCard(student) {
-  const card = document.createElement("div");
-  card.className = "student";
-
-  const fields = [
-    ["الاسم",student.full_name],
-    ["الهاتف",student.phone],
-    ["الجامعة",student.university],
-    ["التخصص",student.specialty]
-  ];
-
-  fields.forEach(([label,value]) => {
-    const p = document.createElement("p");
-    const strong = document.createElement("strong");
-    strong.textContent = label + ": ";
-    p.append(strong,document.createTextNode(value || "غير متوفر"));
-    card.appendChild(p);
-  });
-
-  const status = document.createElement("span");
-  status.className = "status";
-  status.textContent = "قيد المراجعة";
-  card.appendChild(status);
-
-  const button = document.createElement("button");
-  button.className = "approve";
-  button.textContent = "الموافقة على الطالب";
-
-  button.addEventListener("click", async () => {
-    if (!confirm("هل أنت متأكد من الموافقة على هذا الطالب؟")) return;
-
-    button.disabled = true;
-    button.textContent = "جارٍ التحديث...";
-
-    const {data,error} = await supabase
-      .from("profiles")
-      .update({verification_status:"approved"})
-      .eq("id",student.id)
-      .eq("role","student")
-      .eq("verification_status","pending")
-      .select("id");
-
-    if (error) {
-      alert("فشلت العملية: " + error.message);
-      button.disabled = false;
-      button.textContent = "الموافقة على الطالب";
-      return;
+  if(student.account_status === "suspended"){
+    addAction("إعادة تفعيل الحساب","activate","activate","هل تريد إعادة تفعيل هذا الحساب؟");
+  }else{
+    if(student.verification_status !== "approved"){
+      const verifyButton=document.createElement("button");verifyButton.type="button";verifyButton.className="action verify";verifyButton.textContent=student.email_confirmed?"توثيق الحساب ✓":"بانتظار تأكيد البريد";verifyButton.disabled=!student.email_confirmed;
+      if(student.email_confirmed){verifyButton.addEventListener("click",async()=>{if(!confirm("هل تأكدت من بيانات هذا الطالب وتريد منحه العلامة الزرقاء؟"))return;verifyButton.disabled=true;verifyButton.textContent="جارٍ التوثيق...";try{await callAdminFunction("verify",{studentId:student.id});await loadStudents();await loadStats();}catch(error){alert("تعذر التوثيق: "+error.message);verifyButton.disabled=false;verifyButton.textContent="توثيق الحساب ✓";}});}
+      actions.appendChild(verifyButton);
     }
+    addAction("إيقاف الحساب","suspend","suspend","هل تريد إيقاف هذا الحساب؟ لن يتمكن صاحبه من استخدام المنصة بعد تطبيق قيود الحساب.");
+  }
+  addAction("حذف نهائي","delete","delete","تحذير: سيتم حذف مستخدم المصادقة نهائياً. لا يمكن التراجع عن هذه العملية. هل تريد المتابعة؟");
+  card.appendChild(actions);return card;
+}
 
-    if (!data || data.length === 0) {
-      alert("لم يتم تحديث الحساب. تحقق من حالته وصلاحياتك.");
-      button.disabled = false;
-      button.textContent = "الموافقة على الطالب";
-      return;
-    }
-
-    alert("تمت الموافقة على الطالب بنجاح.");
-    await loadStudents();
-    await loadStats();
+function renderStudents(){
+  const list=$("studentsList");list.replaceChildren();
+  const query=$("searchStudents").value.trim().toLocaleLowerCase();const filter=$("filterStudents").value;
+  const filtered=allStudents.filter(student=>{
+    const haystack=[student.full_name,student.email,student.university,student.specialty,student.phone].filter(Boolean).join(" ").toLocaleLowerCase();
+    if(query && !haystack.includes(query))return false;
+    if(filter==="unconfirmed" && student.email_confirmed)return false;
+    if(filter==="pending" && (!student.email_confirmed || student.verification_status==="approved" || student.account_status==="suspended"))return false;
+    if(filter==="verified" && student.verification_status!=="approved")return false;
+    if(filter==="suspended" && student.account_status!=="suspended")return false;
+    return true;
   });
-
-  card.appendChild(button);
-  return card;
+  $("studentsMessage").textContent=`عدد الحسابات المعروضة: ${filtered.length} من أصل ${allStudents.length}`;
+  if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="لا توجد حسابات تطابق البحث أو التصفية.";list.appendChild(empty);return;}
+  filtered.forEach(student=>list.appendChild(makeStudentCard(student)));
 }
 
-async function loadStats() {
-  const [totalResult,approvedResult,pendingResult] = await Promise.all([
-    supabase.from("profiles").select("id",{count:"exact",head:true}).eq("role","student"),
-    supabase.from("profiles").select("id",{count:"exact",head:true}).eq("role","student").eq("verification_status","approved"),
-    supabase.from("profiles").select("id",{count:"exact",head:true}).eq("role","student").eq("verification_status","pending")
-  ]);
-
-  if (totalResult.error || approvedResult.error || pendingResult.error) {
-    $("totalStudents").textContent = "!";
-    $("approvedStudents").textContent = "!";
-    $("pendingStudents").textContent = "!";
-    return;
-  }
-
-  $("totalStudents").textContent = totalResult.count ?? 0;
-  $("approvedStudents").textContent = approvedResult.count ?? 0;
-  $("pendingStudents").textContent = pendingResult.count ?? 0;
+async function loadStudents(){
+  $("studentsMessage").textContent="جارٍ تحميل الحسابات...";$("studentsList").replaceChildren();
+  try{const result=await callAdminFunction("list");allStudents=Array.isArray(result.accounts)?result.accounts:[];renderStudents();renderRecentStudents();}
+  catch(error){$("studentsMessage").textContent="تعذر تحميل الحسابات: "+error.message;$("dashboardMessage").textContent="تعذر تحميل الحسابات.";}
 }
-
-async function loadStudents() {
-  $("studentsMessage").textContent = "جارٍ تحميل الطلبات...";
-  $("studentsList").replaceChildren();
-  $("dashboardMessage").textContent = "جارٍ تحميل البيانات...";
-  $("recentStudents").replaceChildren();
-
-  const {data,error} = await supabase
-    .from("profiles")
-    .select("id,full_name,phone,university,specialty,created_at")
-    .eq("role","student")
-    .eq("verification_status","pending")
-    .order("created_at",{ascending:false});
-
-  if (error) {
-    $("studentsMessage").textContent = "تعذر تحميل الطلبات: " + error.message;
-    $("dashboardMessage").textContent = "تعذر تحميل البيانات.";
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    $("studentsMessage").textContent = "لا توجد طلبات توثيق معلقة حالياً.";
-    $("dashboardMessage").textContent = "لا توجد طلبات توثيق معلقة حالياً.";
-    return;
-  }
-
-  $("studentsMessage").textContent = "عدد الطلبات المعلقة: " + data.length;
-  $("dashboardMessage").textContent = "عدد الطلبات المعلقة: " + data.length;
-
-  data.forEach((student,index) => {
-    $("studentsList").appendChild(createStudentCard(student));
-    if (index < 3) $("recentStudents").appendChild(createStudentCard(student));
-  });
+function renderRecentStudents(){
+  const target=$("recentStudents");target.replaceChildren();
+  if(!allStudents.length){$("dashboardMessage").textContent="لا توجد حسابات طلاب حتى الآن.";return;}
+  $("dashboardMessage").textContent="تم تحميل أحدث حسابات الطلاب.";
+  [...allStudents].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)).slice(0,5).forEach(student=>target.appendChild(makeStudentCard(student)));
 }
-
-async function refreshAvatar() {
-  const name = myProfile.full_name || "المدير";
-  currentAvatarUrl = null;
-
-  if (myProfile.avatar_url) {
-    const {data,error} = await supabase.storage
-      .from(BUCKET)
-      .createSignedUrl(myProfile.avatar_url,3600);
-
-    if (!error && data?.signedUrl) {
-      currentAvatarUrl = data.signedUrl;
-    } else {
-      console.error("Avatar URL error:",error);
-    }
-  }
-
-  setAvatar($("profileAvatar"),name,currentAvatarUrl);
-  setAvatar($("sideAvatar"),name,currentAvatarUrl);
+async function loadStats(){
+  const total=allStudents.length;const verified=allStudents.filter(s=>s.verification_status==="approved").length;const pending=allStudents.filter(s=>s.email_confirmed && s.verification_status!=="approved" && s.account_status!=="suspended").length;const suspended=allStudents.filter(s=>s.account_status==="suspended").length;
+  $("totalStudents").textContent=total;$("verifiedStudents").textContent=verified;$("pendingStudents").textContent=pending;$("suspendedStudents").textContent=suspended;
 }
+async function refreshAll(){await loadStudents();await loadStats();}
+$("searchStudents").addEventListener("input",renderStudents);$("filterStudents").addEventListener("change",renderStudents);
+$("refreshStudents").addEventListener("click",refreshAll);$("dashboardRefresh").addEventListener("click",refreshAll);
 
-async function loadProfile() {
-  $("fullName").value = myProfile.full_name || "";
-  $("email").value = currentUser.email || "";
-  $("phone").value = myProfile.phone || "";
-  $("bio").value = myProfile.bio || "";
+async function refreshAvatar(){const name=myProfile.full_name||"المدير";currentAvatarUrl=null;if(myProfile.avatar_url){const {data,error}=await supabase.storage.from(BUCKET).createSignedUrl(myProfile.avatar_url,3600);if(!error&&data?.signedUrl)currentAvatarUrl=data.signedUrl;else console.error("Avatar URL error:",error);}setAvatar($("profileAvatar"),name,currentAvatarUrl);setAvatar($("sideAvatar"),name,currentAvatarUrl);}
+async function loadProfile(){ $("fullName").value=myProfile.full_name||"";$("email").value=currentUser.email||"";$("phone").value=myProfile.phone||"";$("bio").value=myProfile.bio||"";$("profileDisplayName").textContent=myProfile.full_name||"المدير";$("sideName").textContent=myProfile.full_name||"المدير";$("adminEmail").textContent=currentUser.email||"";await refreshAvatar();}
 
-  $("profileDisplayName").textContent = myProfile.full_name || "المدير";
-  $("sideName").textContent = myProfile.full_name || "المدير";
-  $("adminEmail").textContent = currentUser.email || "";
+$("chooseAvatar").addEventListener("click",()=>$("avatarFile").click());
+$("avatarFile").addEventListener("change",async()=>{
+  const file=$("avatarFile").files?.[0];if(!file)return;const message=$("avatarMessage");const button=$("chooseAvatar");const allowed=["image/jpeg","image/png","image/webp"];
+  if(!allowed.includes(file.type)){message.textContent="نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WEBP.";$("avatarFile").value="";return;}
+  if(file.size>2*1024*1024){message.textContent="حجم الصورة يجب ألا يتجاوز 2 ميغابايت.";$("avatarFile").value="";return;}
+  button.disabled=true;button.textContent="جارٍ رفع الصورة...";message.textContent="";
+  const extension=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";const oldPath=myProfile.avatar_url;const path=`admin/${currentUser.id}/${Date.now()}.${extension}`;
+  const {error:uploadError}=await supabase.storage.from(BUCKET).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
+  if(uploadError){message.textContent="تعذر رفع الصورة: "+uploadError.message;button.disabled=false;button.textContent="اختيار صورة";$("avatarFile").value="";return;}
+  const {data:updateData,error:updateError}=await supabase.from("profiles").update({avatar_url:path}).eq("id",currentUser.id).eq("role","admin").select("id,full_name,phone,role,created_at,avatar_url,bio").single();
+  if(updateError){await supabase.storage.from(BUCKET).remove([path]);message.textContent="رُفعت الصورة لكن تعذر حفظها: "+updateError.message;button.disabled=false;button.textContent="اختيار صورة";$("avatarFile").value="";return;}
+  myProfile=updateData;await loadProfile();if(oldPath&&oldPath!==path){const {error}=await supabase.storage.from(BUCKET).remove([oldPath]);if(error)console.error("Old avatar cleanup error:",error);}message.textContent="تم رفع الصورة الشخصية وحفظها بنجاح.";button.disabled=false;button.textContent="تغيير الصورة";$("avatarFile").value="";
+});
+$("deleteAvatar").addEventListener("click",async()=>{
+  if(!myProfile.avatar_url){$("avatarMessage").textContent="لا توجد صورة لحذفها.";return;}if(!confirm("هل تريد حذف صورتك الشخصية؟"))return;
+  const button=$("deleteAvatar");button.disabled=true;button.textContent="جارٍ الحذف...";const oldPath=myProfile.avatar_url;
+  const {data,error}=await supabase.from("profiles").update({avatar_url:null}).eq("id",currentUser.id).eq("role","admin").select("id,full_name,phone,role,created_at,avatar_url,bio").single();
+  if(error){$("avatarMessage").textContent="تعذر حذف الصورة: "+error.message;button.disabled=false;button.textContent="حذف الصورة";return;}
+  myProfile=data;await refreshAvatar();const {error:removeError}=await supabase.storage.from(BUCKET).remove([oldPath]);$("avatarMessage").textContent=removeError?"أزيلت الصورة من الملف الشخصي، لكن تعذر حذف الملف من التخزين: "+removeError.message:"تم حذف الصورة الشخصية بنجاح.";button.disabled=false;button.textContent="حذف الصورة";
+});
+$("profileForm").addEventListener("submit",async event=>{
+  event.preventDefault();const button=$("saveProfile");const message=$("profileMessage");const fullName=$("fullName").value.trim();const phone=$("phone").value.trim();const bio=$("bio").value.trim();
+  if(!fullName){message.textContent="يرجى إدخال الاسم الكامل.";return;}button.disabled=true;button.textContent="جارٍ الحفظ...";message.textContent="";
+  const {data,error}=await supabase.from("profiles").update({full_name:fullName,phone:phone||null,bio:bio||null}).eq("id",currentUser.id).eq("role","admin").select("id,full_name,phone,role,created_at,avatar_url,bio").single();button.disabled=false;button.textContent="حفظ التعديلات";
+  if(error){message.textContent="تعذر حفظ التعديلات: "+error.message;return;}myProfile=data;await loadProfile();message.textContent="تم حفظ معلوماتك بنجاح.";
+});
+$("logout").addEventListener("click",async()=>{if(!confirm("هل تريد تسجيل الخروج؟"))return;await supabase.auth.signOut();window.location.replace("auth.html");});
 
-  await refreshAvatar();
+async function start(){
+  const {data:sessionData,error:sessionError}=await supabase.auth.getSession();if(sessionError||!sessionData.session){window.location.replace("auth.html");return;}currentUser=sessionData.session.user;
+  const {data:profile,error:profileError}=await supabase.from("profiles").select("id,full_name,phone,role,created_at,avatar_url,bio").eq("id",currentUser.id).single();
+  if(profileError||!profile||profile.role!=="admin"){document.body.innerHTML="<div style='padding:40px;text-align:center;font-family:Arial'><h2>ليس لديك صلاحية الدخول إلى لوحة الإدارة.</h2><a href='auth.html'>العودة إلى تسجيل الدخول</a></div>";return;}
+  myProfile=profile;await loadProfile();await refreshAll();showPage("dashboard");
 }
-
-$("chooseAvatar").addEventListener("click",() => {
-  $("avatarFile").click();
-});
-
-$("avatarFile").addEventListener("change",async () => {
-  const file = $("avatarFile").files?.[0];
-  if (!file) return;
-
-  const message = $("avatarMessage");
-  const button = $("chooseAvatar");
-
-  const allowedTypes = ["image/jpeg","image/png","image/webp"];
-
-  if (!allowedTypes.includes(file.type)) {
-    message.textContent = "نوع الصورة غير مدعوم. استخدم JPG أو PNG أو WEBP.";
-    $("avatarFile").value = "";
-    return;
-  }
-
-  if (file.size > 2 * 1024 * 1024) {
-    message.textContent = "حجم الصورة يجب ألا يتجاوز 2 ميغابايت.";
-    $("avatarFile").value = "";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "جارٍ رفع الصورة...";
-  message.textContent = "";
-
-  const extension = file.type === "image/png" ? "png" :
-                    file.type === "image/webp" ? "webp" : "jpg";
-
-  const oldPath = myProfile.avatar_url;
-  const path = `admin/${currentUser.id}/${Date.now()}.${extension}`;
-
-  const {error:uploadError} = await supabase.storage
-    .from(BUCKET)
-    .upload(path,file,{
-      cacheControl:"3600",
-      upsert:false,
-      contentType:file.type
-    });
-
-  if (uploadError) {
-    message.textContent = "تعذر رفع الصورة: " + uploadError.message;
-    button.disabled = false;
-    button.textContent = "اختيار صورة";
-    $("avatarFile").value = "";
-    return;
-  }
-
-  const {data:updateData,error:updateError} = await supabase
-    .from("profiles")
-    .update({avatar_url:path})
-    .eq("id",currentUser.id)
-    .eq("role","admin")
-    .select("id,full_name,phone,role,created_at,avatar_url,bio")
-    .single();
-
-  if (updateError) {
-    await supabase.storage.from(BUCKET).remove([path]);
-    message.textContent = "رُفعت الصورة لكن تعذر حفظها في الملف الشخصي: " + updateError.message;
-    button.disabled = false;
-    button.textContent = "اختيار صورة";
-    $("avatarFile").value = "";
-    return;
-  }
-
-  myProfile = updateData;
-  await loadProfile();
-
-  if (oldPath && oldPath !== path) {
-    const {error:removeError} = await supabase.storage.from(BUCKET).remove([oldPath]);
-    if (removeError) console.error("Old avatar cleanup error:",removeError);
-  }
-
-  message.textContent = "تم رفع الصورة الشخصية وحفظها بنجاح.";
-  button.disabled = false;
-  button.textContent = "تغيير الصورة";
-  $("avatarFile").value = "";
-});
-
-$("deleteAvatar").addEventListener("click",async () => {
-  if (!myProfile.avatar_url) {
-    $("avatarMessage").textContent = "لا توجد صورة لحذفها.";
-    return;
-  }
-
-  if (!confirm("هل تريد حذف صورتك الشخصية؟")) return;
-
-  const button = $("deleteAvatar");
-  button.disabled = true;
-  button.textContent = "جارٍ الحذف...";
-
-  const oldPath = myProfile.avatar_url;
-
-  const {data,error} = await supabase
-    .from("profiles")
-    .update({avatar_url:null})
-    .eq("id",currentUser.id)
-    .eq("role","admin")
-    .select("id,full_name,phone,role,created_at,avatar_url,bio")
-    .single();
-
-  if (error) {
-    $("avatarMessage").textContent = "تعذر حذف الصورة: " + error.message;
-    button.disabled = false;
-    button.textContent = "حذف الصورة";
-    return;
-  }
-
-  myProfile = data;
-  await refreshAvatar();
-
-  const {error:removeError} = await supabase.storage
-    .from(BUCKET)
-    .remove([oldPath]);
-
-  if (removeError) {
-    $("avatarMessage").textContent = "أزيلت الصورة من الملف الشخصي، لكن تعذر حذف الملف من التخزين: " + removeError.message;
-  } else {
-    $("avatarMessage").textContent = "تم حذف الصورة الشخصية بنجاح.";
-  }
-
-  button.disabled = false;
-  button.textContent = "حذف الصورة";
-});
-
-$("profileForm").addEventListener("submit",async event => {
-  event.preventDefault();
-
-  const button = $("saveProfile");
-  const message = $("profileMessage");
-
-  const fullName = $("fullName").value.trim();
-  const phone = $("phone").value.trim();
-  const bio = $("bio").value.trim();
-
-  if (!fullName) {
-    message.textContent = "يرجى إدخال الاسم الكامل.";
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "جارٍ الحفظ...";
-  message.textContent = "";
-
-  const {data,error} = await supabase
-    .from("profiles")
-    .update({
-      full_name:fullName,
-      phone:phone || null,
-      bio:bio || null
-    })
-    .eq("id",currentUser.id)
-    .eq("role","admin")
-    .select("id,full_name,phone,role,created_at,avatar_url,bio")
-    .single();
-
-  button.disabled = false;
-  button.textContent = "حفظ التعديلات";
-
-  if (error) {
-    message.textContent = "تعذر حفظ التعديلات: " + error.message;
-    return;
-  }
-
-  myProfile = data;
-  await loadProfile();
-  message.textContent = "تم حفظ معلوماتك بنجاح.";
-});
-
-$("logout").addEventListener("click",async () => {
-  if (!confirm("هل تريد تسجيل الخروج؟")) return;
-  await supabase.auth.signOut();
-  window.location.replace("auth.html");
-});
-
-async function start() {
-  const {data:sessionData,error:sessionError} = await supabase.auth.getSession();
-
-  if (sessionError || !sessionData.session) {
-    window.location.replace("auth.html");
-    return;
-  }
-
-  currentUser = sessionData.session.user;
-
-  const {data:profile,error:profileError} = await supabase
-    .from("profiles")
-    .select("id,full_name,phone,role,created_at,avatar_url,bio")
-    .eq("id",currentUser.id)
-    .single();
-
-  if (profileError || !profile || profile.role !== "admin") {
-    document.body.innerHTML =
-      "<div style='padding:40px;text-align:center;font-family:Arial'>" +
-      "<h2>ليس لديك صلاحية الدخول إلى لوحة الإدارة.</h2>" +
-      "<a href='auth.html'>العودة إلى تسجيل الدخول</a>" +
-      "</div>";
-    return;
-  }
-
-  myProfile = profile;
-
-  await loadProfile();
-  await loadStats();
-  await loadStudents();
-  showPage("dashboard");
-}
-
-start().catch(error => {
-  $("dashboardMessage").textContent = "حدث خطأ: " + error.message;
-  console.error(error);
-});
+start().catch(error=>{ $("dashboardMessage").textContent="حدث خطأ: "+error.message;console.error(error); });
 </script>
 </body>
 </html>
