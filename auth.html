@@ -3,406 +3,735 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CAMPUS ONE | حساب الطالب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>CAMPUS ONE | تسجيل الدخول</title>
 
 <style>
-*{box-sizing:border-box}
+:root{
+ --navy:#102b46;
+ --blue:#2563eb;
+ --light:#f3f6fb;
+ --white:#ffffff;
+ --muted:#dbeafe;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;font-family:Arial,sans-serif;
- background:#f1f5f9;color:#102b46;
- min-height:100vh;display:grid;
- place-items:center;padding:20px
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:
+  radial-gradient(circle at 15% 50%,#2563eb55,transparent 25%),
+  radial-gradient(circle at 85% 15%,#3b82f655,transparent 20%),
+  linear-gradient(135deg,#081a2c,#102b46 55%,#123b61);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px 16px;
+ overflow-x:hidden;
+ position:relative;
 }
-.card{
- background:white;width:100%;max-width:430px;
- padding:28px;border-radius:18px;
- box-shadow:0 8px 30px #102b4615
+
+/* الكرات المضيئة */
+.orb{
+ position:fixed;
+ border-radius:50%;
+ pointer-events:none;
+ filter:blur(1px);
+ opacity:.85;
 }
-h1{text-align:center;margin-bottom:8px}
-.sub{text-align:center;color:#64748b;margin-bottom:24px}
-input{
- width:100%;padding:13px;margin:7px 0;
- border:1px solid #cbd5e1;border-radius:9px;
- font-size:15px;outline:none
+.orb.one{
+ width:230px;height:230px;
+ background:radial-gradient(circle at 30% 30%,#93c5fd,#2563eb 55%,#102b46);
+ top:8%;left:10%;
+ box-shadow:0 0 70px #2563eb66;
 }
-input:focus{border-color:#1768a5}
-button{
- width:100%;padding:14px;margin-top:12px;
- background:#1768a5;color:white;border:0;
- border-radius:9px;font-size:16px;cursor:pointer
+.orb.two{
+ width:150px;height:150px;
+ background:radial-gradient(circle at 30% 30%,#bfdbfe,#3b82f6 60%,#102b46);
+ right:13%;top:30%;
+ box-shadow:0 0 65px #3b82f677;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
-.switch{background:none;color:#1768a5;margin-top:8px}
+.orb.three{
+ width:260px;height:260px;
+ background:radial-gradient(circle at 30% 30%,#60a5fa,#1d4ed8 65%,#102b46);
+ bottom:-90px;right:25%;
+ box-shadow:0 0 80px #2563eb55;
+}
+.orb.four{
+ width:95px;height:95px;
+ background:radial-gradient(circle at 30% 30%,#dbeafe,#3b82f6 65%);
+ bottom:15%;left:22%;
+ filter:blur(9px);
+}
+
+.wrapper{
+ width:100%;
+ max-width:860px;
+ position:relative;
+ z-index:2;
+}
+
+.brand{
+ text-align:center;
+ margin-bottom:22px;
+}
+.brand-mark{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ width:58px;height:58px;
+ border:1px solid #ffffff55;
+ border-radius:18px;
+ background:#ffffff12;
+ box-shadow:0 8px 30px #0002;
+ font-size:29px;
+ margin-bottom:10px;
+}
+.brand h1{
+ font-size:30px;
+ letter-spacing:1px;
+ font-weight:800;
+}
+.brand p{
+ color:#bfdbfe;
+ font-size:13px;
+ margin-top:5px;
+}
+
+.glass-card{
+ width:100%;
+ max-width:860px;
+ min-height:490px;
+ margin:auto;
+ padding:38px 30px;
+ border:1px solid #bfdbfe88;
+ border-radius:30px;
+ background:linear-gradient(135deg,#ffffff22,#ffffff0b);
+ backdrop-filter:blur(24px);
+ -webkit-backdrop-filter:blur(24px);
+ box-shadow:0 25px 80px #0005,inset 0 1px 0 #ffffff35;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:35px;
+ align-items:center;
+}
+
+.intro{
+ padding:15px;
+}
+.intro .tag{
+ display:inline-block;
+ padding:7px 13px;
+ border:1px solid #93c5fd66;
+ border-radius:30px;
+ color:#bfdbfe;
+ font-size:12px;
+ margin-bottom:20px;
+}
+.intro h2{
+ font-size:34px;
+ line-height:1.5;
+ margin-bottom:14px;
+}
+.intro h2 span{color:#93c5fd}
+.intro p{
+ color:#dbeafe;
+ line-height:2;
+ font-size:14px;
+ max-width:340px;
+}
+.intro-line{
+ width:65px;height:4px;
+ background:#60a5fa;
+ border-radius:10px;
+ margin-top:24px;
+}
+
+.form-area{
+ width:100%;
+ max-width:390px;
+ margin:auto;
+}
+.form-title{
+ text-align:center;
+ font-size:27px;
+ margin-bottom:8px;
+}
+.form-subtitle{
+ color:#dbeafe;
+ text-align:center;
+ font-size:13px;
+ margin-bottom:25px;
+}
+.form-section{display:none}
+.form-section.active{display:block}
+
+.field{
+ margin-bottom:13px;
+}
+.field label{
+ display:block;
+ color:#e0edff;
+ font-size:12px;
+ margin:0 4px 7px;
+}
+.field input{
+ width:100%;
+ padding:14px 15px;
+ border:1px solid #ffffff35;
+ border-radius:12px;
+ background:#ffffff17;
+ color:white;
+ outline:none;
+ font-size:14px;
+ transition:.2s;
+}
+.field input::placeholder{color:#cbd5e1}
+.field input:focus{
+ border-color:#93c5fd;
+ background:#ffffff22;
+ box-shadow:0 0 0 3px #3b82f622;
+}
+.hint{
+ color:#bfdbfe;
+ font-size:11px;
+ margin:4px 3px 8px;
+ line-height:1.7;
+}
+#usernameStatus{
+ min-height:18px;
+ font-size:11px;
+ margin:3px 4px 8px;
+}
+.primary-btn{
+ width:100%;
+ border:0;
+ border-radius:12px;
+ padding:14px;
+ margin-top:10px;
+ color:white;
+ background:linear-gradient(135deg,#2563eb,#1d4ed8);
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 8px 25px #2563eb44;
+ transition:.2s;
+}
+.primary-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 12px 30px #2563eb66;
+}
+.primary-btn:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+ transform:none;
+}
+.links{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:7px;
+ margin-top:20px;
+ color:#dbeafe;
+ font-size:13px;
+}
+.text-btn{
+ background:none;
+ border:0;
+ color:#93c5fd;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:13px;
+}
+.text-btn:hover{color:white;text-decoration:underline}
+.forgot-row{
+ text-align:left;
+ margin-top:5px;
+}
 #message{
- text-align:center;margin-top:15px;
- line-height:1.6;overflow-wrap:anywhere
+ text-align:center;
+ margin-top:17px;
+ font-size:13px;
+ line-height:1.8;
+ overflow-wrap:anywhere;
+ color:#dbeafe;
 }
-.hint{font-size:12px;color:#64748b;margin:3px 0 7px}
-#usernameStatus{font-size:12px;margin:3px 0 7px;min-height:16px}
-.hidden{display:none}
+.hidden{display:none!important}
+
+.footer{
+ text-align:center;
+ color:#bfdbfe99;
+ font-size:11px;
+ margin-top:22px;
+}
+
+@media(max-width:700px){
+ body{padding:25px 14px}
+ .glass-card{
+  grid-template-columns:1fr;
+  gap:20px;
+  padding:27px 20px;
+  border-radius:24px;
+  max-width:470px;
+ }
+ .intro{
+  text-align:center;
+  padding:0 5px;
+ }
+ .intro .tag{margin-bottom:10px}
+ .intro h2{font-size:23px;margin-bottom:7px}
+ .intro p{font-size:12px;line-height:1.8;margin:auto}
+ .intro-line{margin:13px auto 0}
+ .form-area{max-width:100%}
+ .form-title{font-size:24px}
+ .orb.one{width:140px;height:140px;top:5%;left:-45px}
+ .orb.two{width:100px;height:100px;right:-30px;top:38%}
+ .orb.three{width:170px;height:170px;right:15%;bottom:-70px}
+ .orb.four{width:65px;height:65px;left:5%;bottom:15%}
+}
 </style>
 </head>
 
 <body>
-<main class="card">
-<h1>🎓 CAMPUS ONE</h1>
-<p class="sub">كل ما يحتاجه الطالب، في مكان واحد</p>
 
-<div id="register">
-<h3>إنشاء حساب طالب</h3>
+<div class="orb one"></div>
+<div class="orb two"></div>
+<div class="orb three"></div>
+<div class="orb four"></div>
 
-<input id="name" placeholder="الاسم الكامل">
+<main class="wrapper">
 
-<input id="username" placeholder="اسم المستخدم (مثال: mohamed_vet)"
-autocomplete="username" maxlength="20">
+ <header class="brand">
+  <div class="brand-mark">🎓</div>
+  <h1>CAMPUS ONE</h1>
+  <p>منصتك الجامعية، عالمك الجامعي</p>
+ </header>
 
-<p class="hint">3 إلى 20 حرفًا. استخدم الإنجليزية والأرقام والشرطة السفلية _ فقط.</p>
-<p id="usernameStatus"></p>
+ <section class="glass-card">
 
-<input id="phone" type="tel" placeholder="رقم الهاتف">
-<input id="email" type="email" placeholder="البريد الإلكتروني">
-<input id="password" type="password" placeholder="كلمة المرور">
-<input id="university" placeholder="الجامعة">
-<input id="specialty" placeholder="التخصص">
+  <div class="intro">
+   <span class="tag">بوابتك إلى الحياة الجامعية</span>
+   <h2>كل جامعتك،<br><span>في مكان واحد.</span></h2>
+   <p>
+    تواصل مع مجتمعك الجامعي، اكتشف الفرص،
+    وكن جزءًا من تجربة جامعية أكثر تنظيمًا وذكاءً.
+   </p>
+   <div class="intro-line"></div>
+  </div>
 
-<button id="registerBtn">إنشاء الحساب</button>
-<button class="switch" id="showLogin">لديك حساب؟ تسجيل الدخول</button>
-</div>
+  <div class="form-area">
 
-<div id="login" class="hidden">
-<h3>تسجيل الدخول</h3>
-<input id="loginEmail" type="email" placeholder="البريد الإلكتروني">
-<input id="loginPassword" type="password" placeholder="كلمة المرور">
-<button id="loginBtn">دخول</button>
-<button class="switch" id="forgotBtn">نسيت كلمة المرور؟</button>
-<button class="switch" id="showRegister">إنشاء حساب جديد</button>
-</div>
+   <!-- تسجيل الدخول -->
+   <section id="login" class="form-section active">
+    <h2 class="form-title">مرحبًا بعودتك</h2>
+    <p class="form-subtitle">سجّل الدخول إلى حسابك الجامعي</p>
 
-<div id="forgot" class="hidden">
-<h3>استعادة كلمة المرور</h3>
-<p>أدخل بريدك الإلكتروني لإرسال رابط الاستعادة.</p>
-<input id="forgotEmail" type="email" placeholder="البريد الإلكتروني">
-<button id="sendRecoveryBtn">إرسال رابط الاستعادة</button>
-<button class="switch" id="backLogin1">العودة لتسجيل الدخول</button>
-</div>
+    <div class="field">
+     <label for="loginEmail">البريد الإلكتروني</label>
+     <input id="loginEmail" type="email"
+      placeholder="أدخل بريدك الإلكتروني"
+      autocomplete="username">
+    </div>
 
-<div id="reset" class="hidden">
-<h3>تعيين كلمة مرور جديدة</h3>
-<input id="newPassword" type="password" placeholder="كلمة المرور الجديدة">
-<input id="confirmPassword" type="password" placeholder="تأكيد كلمة المرور">
-<button id="savePasswordBtn">حفظ كلمة المرور الجديدة</button>
-</div>
+    <div class="field">
+     <label for="loginPassword">كلمة المرور</label>
+     <input id="loginPassword" type="password"
+      placeholder="أدخل كلمة المرور"
+      autocomplete="current-password">
+    </div>
 
-<p id="message" role="status"></p>
+    <div class="forgot-row">
+     <button class="text-btn" id="forgotBtn">نسيت كلمة المرور؟</button>
+    </div>
+
+    <button class="primary-btn" id="loginBtn">تسجيل الدخول</button>
+
+    <div class="links">
+     <span>ليس لديك حساب؟</span>
+     <button class="text-btn" id="showRegister">إنشاء حساب جديد</button>
+    </div>
+   </section>
+
+   <!-- إنشاء حساب -->
+   <section id="register" class="form-section">
+    <h2 class="form-title">انضم إلى CAMPUS ONE</h2>
+    <p class="form-subtitle">أنشئ حسابك الجامعي وابدأ رحلتك</p>
+
+    <div class="field">
+     <label for="name">الاسم الكامل</label>
+     <input id="name" placeholder="الاسم واللقب" autocomplete="name">
+    </div>
+
+    <div class="field">
+     <label for="username">اسم المستخدم</label>
+     <input id="username" placeholder="mohamed_vet"
+      autocomplete="username" maxlength="20">
+     <p class="hint">3 إلى 20 حرفًا. الإنجليزية والأرقام والشرطة السفلية فقط.</p>
+     <p id="usernameStatus"></p>
+    </div>
+
+    <div class="field">
+     <label for="phone">رقم الهاتف</label>
+     <input id="phone" type="tel" placeholder="رقم الهاتف">
+    </div>
+
+    <div class="field">
+     <label for="email">البريد الإلكتروني</label>
+     <input id="email" type="email" placeholder="البريد الإلكتروني">
+    </div>
+
+    <div class="field">
+     <label for="password">كلمة المرور</label>
+     <input id="password" type="password" placeholder="8 أحرف على الأقل">
+    </div>
+
+    <div class="field">
+     <label for="university">الجامعة</label>
+     <input id="university" placeholder="اسم الجامعة">
+    </div>
+
+    <div class="field">
+     <label for="specialty">التخصص</label>
+     <input id="specialty" placeholder="التخصص الجامعي">
+    </div>
+
+    <button class="primary-btn" id="registerBtn">إنشاء الحساب</button>
+
+    <div class="links">
+     <span>لديك حساب بالفعل؟</span>
+     <button class="text-btn" id="showLogin">تسجيل الدخول</button>
+    </div>
+   </section>
+
+   <!-- استعادة كلمة المرور -->
+   <section id="forgot" class="form-section">
+    <h2 class="form-title">استعادة الحساب</h2>
+    <p class="form-subtitle">أدخل بريدك الإلكتروني لإرسال رابط الاستعادة</p>
+
+    <div class="field">
+     <label for="forgotEmail">البريد الإلكتروني</label>
+     <input id="forgotEmail" type="email" placeholder="البريد الإلكتروني">
+    </div>
+
+    <button class="primary-btn" id="sendRecoveryBtn">إرسال رابط الاستعادة</button>
+
+    <div class="links">
+     <button class="text-btn" id="backLogin1">العودة إلى تسجيل الدخول</button>
+    </div>
+   </section>
+
+   <!-- تعيين كلمة مرور جديدة -->
+   <section id="reset" class="form-section">
+    <h2 class="form-title">كلمة مرور جديدة</h2>
+    <p class="form-subtitle">اختر كلمة مرور جديدة لحسابك</p>
+
+    <div class="field">
+     <label for="newPassword">كلمة المرور الجديدة</label>
+     <input id="newPassword" type="password"
+      placeholder="8 أحرف على الأقل">
+    </div>
+
+    <div class="field">
+     <label for="confirmPassword">تأكيد كلمة المرور</label>
+     <input id="confirmPassword" type="password"
+      placeholder="أعد كتابة كلمة المرور">
+    </div>
+
+    <button class="primary-btn" id="savePasswordBtn">حفظ كلمة المرور</button>
+   </section>
+
+   <p id="message" role="status" aria-live="polite"></p>
+
+  </div>
+ </section>
+
+ <footer class="footer">CAMPUS ONE © 2026 — منصة الطالب الجامعي الجزائري 🇩🇿</footer>
+
 </main>
 
 <script type="module">
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
 
 const supabase=createClient(
-"https://rpvoajlzkoynimfowzgl.supabase.co",
-"sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552"
+ "https://rpvoajlzkoynimfowzgl.supabase.co",
+ "sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552"
 );
 
 const $=id=>document.getElementById(id);
 const message=text=>$("message").textContent=text;
 
 function show(section){
-["register","login","forgot","reset"].forEach(id=>{
-$(id).classList.toggle("hidden",id!==section);
-});
-message("");
+ ["register","login","forgot","reset"].forEach(id=>{
+  $(id).classList.toggle("active",id===section);
+ });
+ message("");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// فحص صيغة اسم المستخدم
 function validUsername(value){
-return /^[a-z0-9_]{3,20}$/.test(value);
+ return /^[a-z0-9_]{3,20}$/.test(value);
 }
 
-let usernameAvailable=false;
+/* فحص اسم المستخدم */
 let usernameTimer=null;
-let checkingUsername=false;
 
 $("username").addEventListener("input",()=>{
-const username=$("username").value.trim().toLowerCase();
-$("usernameStatus").textContent="";
-$("usernameStatus").style.color="#64748b";
-usernameAvailable=false;
+ const username=$("username").value.trim().toLowerCase();
+ $("usernameStatus").textContent="";
+ $("usernameStatus").style.color="#bfdbfe";
+ clearTimeout(usernameTimer);
 
-clearTimeout(usernameTimer);
+ if(!username)return;
 
-if(!username){
-$("usernameStatus").textContent="";
-return;
-}
+ if(!validUsername(username)){
+  $("usernameStatus").textContent=
+   "استخدم 3 إلى 20 حرفًا إنجليزيًا أو رقمًا أو _ فقط.";
+  $("usernameStatus").style.color="#fca5a5";
+  return;
+ }
 
-if(!validUsername(username)){
-$("usernameStatus").textContent=
-"استخدم 3 إلى 20 حرفًا إنجليزيًا أو رقمًا أو _ فقط.";
-$("usernameStatus").style.color="#dc2626";
-return;
-}
+ $("usernameStatus").textContent="جارٍ التحقق من الاسم...";
+ usernameTimer=setTimeout(async()=>{
+  try{
+   const {data,error}=await supabase.rpc(
+    "is_username_available",
+    {candidate_username:username}
+   );
+   if(error)throw error;
 
-$("usernameStatus").textContent="جارٍ التحقق من الاسم...";
-usernameTimer=setTimeout(async()=>{
-checkingUsername=true;
-try{
-const {data,error}=await supabase.rpc(
-"is_username_available",
-{candidate_username:username}
-);
+   if($("username").value.trim().toLowerCase()!==username)return;
 
-if(error)throw error;
-
-if($("username").value.trim().toLowerCase()!==username)return;
-
-usernameAvailable=data===true;
-
-$("usernameStatus").textContent=usernameAvailable?
-"✓ اسم المستخدم متاح":
-"✗ اسم المستخدم مستعمل بالفعل";
-
-$("usernameStatus").style.color=usernameAvailable?
-"#15803d":"#dc2626";
-
-}catch(error){
-$("usernameStatus").textContent=
-"تعذر التحقق الآن. سنعيد الفحص عند التسجيل.";
-$("usernameStatus").style.color="#dc2626";
-}finally{
-checkingUsername=false;
-}
-},450);
+   $("usernameStatus").textContent=data===true?
+    "✓ اسم المستخدم متاح":"✗ اسم المستخدم مستعمل بالفعل";
+   $("usernameStatus").style.color=data===true?
+    "#86efac":"#fca5a5";
+  }catch(error){
+   $("usernameStatus").textContent="تعذر التحقق الآن.";
+   $("usernameStatus").style.color="#fca5a5";
+  }
+ },450);
 });
 
 $("showLogin").onclick=()=>show("login");
 $("showRegister").onclick=()=>show("register");
 
 $("forgotBtn").onclick=()=>{
-$("forgotEmail").value=$("loginEmail").value.trim();
-show("forgot");
+ $("forgotEmail").value=$("loginEmail").value.trim();
+ show("forgot");
 };
 
 $("backLogin1").onclick=()=>show("login");
 
-// التحقق من الحساب وتوجيه المستخدم
+/* التحقق من الحساب وتوجيه المستخدم */
 async function redirectUser(){
-message("جارٍ التحقق من الحساب...");
+ message("جارٍ التحقق من الحساب...");
 
-const {data:{user},error:userError}=await supabase.auth.getUser();
+ const {data:{user},error:userError}=await supabase.auth.getUser();
 
-if(userError||!user){
-message("تعذر التحقق من الحساب: "+(userError?.message||"لا يوجد مستخدم مسجل."));
-return;
+ if(userError||!user){
+  message("تعذر التحقق من الحساب: "+(userError?.message||"لا يوجد مستخدم مسجل."));
+  return;
+ }
+
+ const {data:profile,error}=await supabase
+  .from("profiles")
+  .select("role,verification_status")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(error){
+  message("خطأ في جلب الملف الشخصي: "+error.message);
+  return;
+ }
+
+ if(!profile){
+  message("لم يتم العثور على الملف الشخصي المرتبط بالحساب.");
+  return;
+ }
+
+ if(profile.role==="admin"){
+  window.location.replace("admin.html");
+  return;
+ }
+
+ if(profile.verification_status!=="approved"){
+  await supabase.auth.signOut();
+  message("حسابك قيد المراجعة. انتظر موافقة الإدارة.");
+  return;
+ }
+
+ window.location.replace("student.html");
 }
 
-const {data:profile,error}=await supabase
-.from("profiles")
-.select("role,verification_status")
-.eq("id",user.id)
-.maybeSingle();
-
-if(error){
-message("خطأ في جلب الملف الشخصي: "+error.message);
-return;
-}
-
-if(!profile){
-message("لم يتم العثور على سجل مرتبط بمعرف الحساب.");
-return;
-}
-
-if(profile.role==="admin"){
-window.location.replace("admin.html");
-return;
-}
-
-if(profile.verification_status!=="approved"){
-await supabase.auth.signOut();
-message("حسابك قيد المراجعة. انتظر موافقة الإدارة.");
-return;
-}
-
-window.location.replace("index.html");
-}
-
-// إنشاء حساب طالب
+/* إنشاء حساب طالب */
 $("registerBtn").onclick=async()=>{
-const full_name=$("name").value.trim();
-const username=$("username").value.trim().toLowerCase();
-const phone=$("phone").value.trim();
-const email=$("email").value.trim();
-const password=$("password").value;
-const university=$("university").value.trim();
-const specialty=$("specialty").value.trim();
+ const full_name=$("name").value.trim();
+ const username=$("username").value.trim().toLowerCase();
+ const phone=$("phone").value.trim();
+ const email=$("email").value.trim();
+ const password=$("password").value;
+ const university=$("university").value.trim();
+ const specialty=$("specialty").value.trim();
 
-if(!full_name||!username||!phone||!email||!password||!university||!specialty)
-return message("يرجى ملء جميع الخانات.");
+ if(!full_name||!username||!phone||!email||!password||!university||!specialty)
+  return message("يرجى ملء جميع الخانات.");
 
-if(!validUsername(username))
-return message("اسم المستخدم غير صالح.");
+ if(!validUsername(username))
+  return message("اسم المستخدم غير صالح.");
 
-if(password.length<8)
-return message("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
+ if(password.length<8)
+  return message("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
 
-const button=$("registerBtn");
-button.disabled=true;
-message("جارٍ التحقق من اسم المستخدم...");
+ const button=$("registerBtn");
+ button.disabled=true;
+ message("جارٍ التحقق من اسم المستخدم...");
 
-try{
+ try{
+  const {data:available,error:checkError}=await supabase.rpc(
+   "is_username_available",
+   {candidate_username:username}
+  );
 
-const {data:available,error:checkError}=await supabase.rpc(
-"is_username_available",
-{candidate_username:username}
-);
+  if(checkError)throw checkError;
+  if(!available)throw new Error("اسم المستخدم مستعمل بالفعل. اختر اسمًا آخر.");
 
-if(checkError)throw checkError;
+  message("جارٍ إنشاء الحساب...");
 
-if(!available){
-$("usernameStatus").textContent="✗ اسم المستخدم مستعمل بالفعل";
-$("usernameStatus").style.color="#dc2626";
-throw new Error("اسم المستخدم غير متاح. اختر اسمًا آخر.");
-}
+  const {data,error}=await supabase.auth.signUp({
+   email,password,
+   options:{
+    emailRedirectTo:"https://redotpaay6-cmyk.github.io/campus-one/auth.html",
+    data:{full_name,username,phone,university,specialty}
+   }
+  });
 
-message("جارٍ إنشاء الحساب...");
+  if(error)throw error;
+  if(!data.user)throw new Error("لم يتم إرجاع بيانات المستخدم.");
 
-const {data,error}=await supabase.auth.signUp({
-email,password,
-options:{
-emailRedirectTo:"https://redotpaay6-cmyk.github.io/campus-one/auth.html",
-data:{
-full_name,
-username,
-phone,
-university,
-specialty
-}
-}
-});
+  const metadata=data.user.user_metadata||{};
 
-if(error)throw error;
-if(!data.user)throw new Error("لم يتم إرجاع بيانات المستخدم.");
+  if(metadata.username!==username||
+     metadata.full_name!==full_name||
+     metadata.phone!==phone||
+     metadata.university!==university||
+     metadata.specialty!==specialty){
+   return message("تم إنشاء الحساب، لكن بيانات الطالب لم تصل كما هو متوقع.");
+  }
 
-const metadata=data.user.user_metadata||{};
+  message(data.session?
+   "تم إنشاء حسابك بنجاح! اسم المستخدم @"+username+" وملفك قيد المراجعة.":
+   "تم إنشاء الحساب! اسم المستخدم @"+username+". تحقق من بريدك الإلكتروني لتأكيده. ملفك قيد المراجعة.");
 
-if(metadata.username!==username||
-metadata.full_name!==full_name||
-metadata.phone!==phone||
-metadata.university!==university||
-metadata.specialty!==specialty){
-return message("تم إنشاء الحساب، لكن بيانات الطالب لم تصل كما هو متوقع.");
-}
-
-message(data.session?
-"تم إنشاء حسابك بنجاح! اسمك @" + username + " وملفك قيد المراجعة.":
-"تم إنشاء الحساب! اسم المستخدم @" + username + ". تحقق من بريدك الإلكتروني لتأكيده. ملفك قيد المراجعة.");
-
-}catch(error){
-message("تعذر إنشاء الحساب: "+error.message);
-}finally{
-button.disabled=false;
-}
+ }catch(error){
+  message("تعذر إنشاء الحساب: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 };
 
-// تسجيل الدخول
+/* تسجيل الدخول */
 $("loginBtn").onclick=async()=>{
-const email=$("loginEmail").value.trim();
-const password=$("loginPassword").value;
+ const email=$("loginEmail").value.trim();
+ const password=$("loginPassword").value;
 
-if(!email||!password)
-return message("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
+ if(!email||!password)
+  return message("يرجى إدخال البريد الإلكتروني وكلمة المرور.");
 
-const button=$("loginBtn");
-button.disabled=true;
-message("جارٍ تسجيل الدخول...");
+ const button=$("loginBtn");
+ button.disabled=true;
+ message("جارٍ تسجيل الدخول...");
 
-try{
-const {error}=await supabase.auth.signInWithPassword({email,password});
-if(error)throw error;
-await redirectUser();
-}catch(error){
-message("تعذر تسجيل الدخول: "+error.message);
-}finally{
-button.disabled=false;
-}
+ try{
+  const {error}=await supabase.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  await redirectUser();
+ }catch(error){
+  message("تعذر تسجيل الدخول: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 };
 
-// استعادة كلمة المرور
+/* استعادة كلمة المرور */
 $("sendRecoveryBtn").onclick=async()=>{
-const email=$("forgotEmail").value.trim();
-if(!email)return message("أدخل البريد الإلكتروني.");
+ const email=$("forgotEmail").value.trim();
+ if(!email)return message("أدخل البريد الإلكتروني.");
 
-const button=$("sendRecoveryBtn");
-button.disabled=true;
-message("جارٍ إرسال رابط الاستعادة...");
+ const button=$("sendRecoveryBtn");
+ button.disabled=true;
+ message("جارٍ إرسال رابط الاستعادة...");
 
-try{
-const {error}=await supabase.auth.resetPasswordForEmail(email,{
-redirectTo:"https://redotpaay6-cmyk.github.io/campus-one/auth.html"
-});
-if(error)throw error;
-message("تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني.");
-}catch(error){
-message("تعذر الإرسال: "+error.message);
-}finally{
-button.disabled=false;
-}
+ try{
+  const {error}=await supabase.auth.resetPasswordForEmail(email,{
+   redirectTo:"https://redotpaay6-cmyk.github.io/campus-one/auth.html"
+  });
+  if(error)throw error;
+  message("تم إرسال رابط الاستعادة. تحقق من بريدك الإلكتروني.");
+ }catch(error){
+  message("تعذر الإرسال: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 };
 
-// استقبال جلسة استعادة كلمة المرور
+/* استقبال جلسة استعادة كلمة المرور */
 let recoveryMode=false;
 
 supabase.auth.onAuthStateChange((event,session)=>{
-if(event==="PASSWORD_RECOVERY"&&session){
-recoveryMode=true;
-show("reset");
-message("أدخل كلمة المرور الجديدة.");
-}
+ if(event==="PASSWORD_RECOVERY"&&session){
+  recoveryMode=true;
+  show("reset");
+  message("أدخل كلمة المرور الجديدة.");
+ }
 });
 
-// حفظ كلمة المرور الجديدة
+/* حفظ كلمة المرور الجديدة */
 $("savePasswordBtn").onclick=async()=>{
-if(!recoveryMode)
-return message("رابط الاستعادة غير صالح. اطلب رابطاً جديداً.");
+ if(!recoveryMode)
+  return message("رابط الاستعادة غير صالح. اطلب رابطًا جديدًا.");
 
-const password=$("newPassword").value;
-const confirm=$("confirmPassword").value;
+ const password=$("newPassword").value;
+ const confirm=$("confirmPassword").value;
 
-if(password.length<8)
-return message("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
+ if(password.length<8)
+  return message("كلمة المرور يجب أن تكون 8 أحرف على الأقل.");
 
-if(password!==confirm)
-return message("كلمتا المرور غير متطابقتين.");
+ if(password!==confirm)
+  return message("كلمتا المرور غير متطابقتين.");
 
-const button=$("savePasswordBtn");
-button.disabled=true;
-message("جارٍ تحديث كلمة المرور...");
+ const button=$("savePasswordBtn");
+ button.disabled=true;
+ message("جارٍ تحديث كلمة المرور...");
 
-try{
-const {error}=await supabase.auth.updateUser({password});
-if(error)throw error;
+ try{
+  const {error}=await supabase.auth.updateUser({password});
+  if(error)throw error;
 
-recoveryMode=false;
-await supabase.auth.signOut();
-show("login");
-message("تم تغيير كلمة المرور بنجاح. سجّل الدخول بكلمتك الجديدة.");
+  recoveryMode=false;
+  await supabase.auth.signOut();
+  show("login");
+  message("تم تغيير كلمة المرور بنجاح. سجّل الدخول بكلمتك الجديدة.");
 
-}catch(error){
-message("تعذر تغيير كلمة المرور: "+error.message);
-}finally{
-button.disabled=false;
-}
+ }catch(error){
+  message("تعذر تغيير كلمة المرور: "+error.message);
+ }finally{
+  button.disabled=false;
+ }
 };
 
-// التحقق من رابط الاستعادة
+/* فحص رابط الاستعادة أو الجلسة الحالية */
 const {data:{session}}=await supabase.auth.getSession();
 
-if(session&&window.location.hash.includes("type=recovery")){
-recoveryMode=true;
-show("reset");
-message("أدخل كلمة المرور الجديدة.");
+if(window.location.hash.includes("type=recovery")){
+ recoveryMode=true;
+ show("reset");
+ message("أدخل كلمة المرور الجديدة.");
+}else if(session){
+ await redirectUser();
 }
 </script>
+
 </body>
 </html>
