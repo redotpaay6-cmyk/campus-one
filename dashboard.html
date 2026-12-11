@@ -517,7 +517,7 @@ header{
 .header-menu a,.header-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#e5f1ff;text-decoration:none;font:13px Arial,sans-serif;cursor:pointer}
 .header-menu a:active,.header-menu button:active{background:#174477}
 .bottom-nav{
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:0;
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:0;
  position:fixed;left:0;right:0;bottom:0;z-index:150;
  background:linear-gradient(180deg,rgba(7,29,64,.96),rgba(3,17,42,.99));
  border-top:1px solid rgba(74,139,220,.38);padding:9px 3px calc(8px + env(safe-area-inset-bottom));
@@ -702,21 +702,24 @@ header{
  <a class="active" href="dashboard.html" data-page="dashboard" aria-label="الرئيسية">
   <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span>
  </a>
+ <a href="community.html" data-page="community" aria-label="المجتمع">
+  <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg><span>المجتمع</span>
+ </a>
  <a href="search.html" data-page="search" aria-label="البحث">
   <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><span>البحث</span>
  </a>
  <button class="nav-create" id="addPostNavBtn" type="button" data-page="create" aria-label="إضافة منشور">
   <span class="plus-circle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة منشور</span>
  </button>
+ <a href="messages.html" data-page="messages" aria-label="الرسائل">
+  <svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg><span>الرسائل</span>
+ </a>
  <a href="notifications.html" data-page="notifications" aria-label="الإشعارات">
   <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
   <span>الإشعارات</span><span id="navNotificationCount" class="nav-badge hidden">0</span>
  </a>
- <a href="messages.html" data-page="messages" aria-label="الرسائل">
-  <svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg><span>الرسائل</span>
- </a>
- <a href="student.html" data-page="student" aria-label="الملف الشخصي">
-  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>الملف الشخصي</span>
+ <a href="student.html" data-page="student" aria-label="حسابي">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>حسابي</span>
  </a>
 </nav>
 
@@ -1975,7 +1978,7 @@ async function loadDashboard(){
   });
   document.getElementById('publishDashboardPostBtn').addEventListener('click',publishDashboardPost);
 
-  document.getElementById('refreshFeed').addEventListener('click',loadPosts);
+  document.getElementById('refreshFeed')?.addEventListener('click',loadPosts);
   setupFeedInteractions();
 
   await loadSavedPostIds();
