@@ -335,12 +335,267 @@ header{
  .story-viewer-panel{height:100dvh;min-height:0;width:100%;border-radius:0}
  .story-modal{padding:10px}
 }
+
+
+/* =========================================================
+   CAMPUS ONE — واجهة الصفحة الرئيسية الجديدة
+   ========================================================= */
+:root{
+ --bg:#03142f;--text:#f4f8ff;--muted:#a8bddb;--border:#244a7a;
+ --navy:#061b3c;--blue:#1677ff;--light-blue:#123665;--red:#ef3340;
+ --glass:rgba(12,39,78,.78);--glass-strong:rgba(9,31,66,.94);
+}
+html{scroll-behavior:smooth;background:#03142f}
+body{
+ background:
+  radial-gradient(ellipse at 12% 5%,rgba(18,94,205,.28),transparent 35%),
+  radial-gradient(ellipse at 95% 35%,rgba(13,82,177,.22),transparent 32%),
+  linear-gradient(155deg,#061a3a 0%,#03132d 52%,#061d43 100%);
+ color:var(--text);padding-bottom:108px;min-height:100vh;
+}
+header{
+ position:sticky;top:0;z-index:120;padding:15px 18px 12px;
+ background:linear-gradient(110deg,rgba(5,27,62,.97),rgba(2,17,43,.95));
+ border-bottom:1px solid rgba(76,145,255,.15);
+ box-shadow:0 7px 24px rgba(0,0,0,.2);backdrop-filter:blur(18px);
+}
+.logo-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+.logo-mark{width:49px;height:45px;display:grid;place-items:center;color:#50a6ff;filter:drop-shadow(0 0 10px #1677ff70);flex-shrink:0}
+.logo-mark svg{width:49px;height:45px}
+.logo-copy{min-width:0}
+.logo-copy .logo{font-size:20px;line-height:1.1;letter-spacing:.2px;color:#f7fbff}
+.logo-tagline{color:#69aaff;font-size:11px;margin-top:5px;letter-spacing:.35px}
+.header-actions{gap:10px}
+.icon-button{
+ width:43px;height:43px;border-radius:50%;border:1px solid rgba(48,131,255,.65);
+ background:linear-gradient(145deg,rgba(22,93,188,.22),rgba(6,28,67,.72));
+ color:#eef6ff;box-shadow:0 0 12px rgba(24,113,255,.22);cursor:pointer;
+}
+.icon-button svg{width:22px;height:22px}
+.badge-count{border-color:#061b3c}
+.container{max-width:760px;margin:0 auto;padding:17px 14px 26px}
+.dashboard-tools{display:grid;gap:12px;margin-bottom:17px}
+.wilaya-select-wrap{display:flex;justify-content:center}
+.wilaya-select-box{
+ display:flex;align-items:center;gap:10px;width:min(100%,255px);height:48px;
+ padding:0 15px;border:1px solid #1e68bc;border-radius:28px;
+ background:linear-gradient(120deg,rgba(15,53,103,.88),rgba(4,26,60,.95));
+ box-shadow:0 0 18px rgba(19,105,234,.16);color:#fff;
+}
+.wilaya-select-box svg{width:21px;height:21px;color:#3c99ff;flex-shrink:0}
+.wilaya-select-box select{
+ flex:1;min-width:0;border:0;outline:0;background:transparent;color:#fff;
+ font:600 14px Arial,sans-serif;appearance:none;direction:rtl;cursor:pointer;
+}
+.wilaya-select-box select option{background:#08234b;color:#fff}
+.select-chevron{color:#bcd8ff;font-size:18px;line-height:1}
+.dashboard-search{
+ height:58px;border:1px solid rgba(81,143,221,.38);border-radius:19px;
+ background:linear-gradient(120deg,rgba(24,58,104,.95),rgba(14,43,83,.95));
+ display:flex;align-items:center;gap:12px;padding:0 17px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 7px 18px rgba(0,0,0,.12);
+}
+.dashboard-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#f6faff;font:14px Arial,sans-serif;text-align:right}
+.dashboard-search input::placeholder{color:#9ab2d2}
+.dashboard-search svg{width:25px;height:25px;color:#9bcaff;flex-shrink:0}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 17px}
+.quick-card{
+ min-width:0;min-height:112px;border-radius:22px;padding:13px 5px 11px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;
+ color:#f6faff;text-decoration:none;text-align:center;font-size:12px;font-weight:700;
+ border:1px solid rgba(67,146,255,.72);background:linear-gradient(150deg,rgba(20,87,177,.95),rgba(7,37,92,.98));
+ box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.12);
+ position:relative;overflow:hidden;transition:transform .16s,border-color .16s;
+}
+.quick-card:active{transform:scale(.96)}
+.quick-card svg{width:31px;height:31px;stroke-width:1.9;color:#e9f4ff;filter:drop-shadow(0 2px 8px rgba(255,255,255,.13))}
+.quick-card.community{background:linear-gradient(145deg,#5148e9,#191c83);border-color:#7469ff;box-shadow:0 0 19px #554bfc42}
+.quick-card.posts{background:linear-gradient(145deg,#05a88f,#00605f);border-color:#00b99d;box-shadow:0 0 18px #00b99d35}
+.quick-card.notices{background:linear-gradient(145deg,#126bde,#082d7d);border-color:#328dff}
+.quick-card.events{background:linear-gradient(145deg,#164aa9,#09275f);border-color:#347bff}
+.quick-card .quick-count{position:absolute;top:7px;right:9px;min-width:23px;height:23px;padding:0 5px;border-radius:20px;background:#ec263b;color:white;display:grid;place-items:center;font-size:12px;border:1px solid #ff7180}
+.quick-card .quick-label{line-height:1.5}
+.stories-section{
+ background:linear-gradient(135deg,rgba(8,31,68,.9),rgba(12,46,91,.86));
+ border:1px solid rgba(61,128,213,.36);border-radius:21px;padding:13px 12px 10px;
+ margin:0 0 16px;box-shadow:0 9px 25px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.stories-heading{margin-bottom:11px}
+.stories-heading h2{font-size:14px;color:#f2f7ff}
+.stories-heading span{color:#9ab5d7}
+.stories-list{gap:14px;padding:2px 3px 8px}
+.story-item{color:#e4efff;min-width:64px;max-width:68px}
+.story-ring{background:linear-gradient(135deg,#26a7ff,#4b56ff,#11d4cb);padding:3px}
+.story-ring.seen{background:#456080}
+.story-ring.own{background:linear-gradient(135deg,#2e92ff,#21d2c5)}
+.story-avatar{border-color:#0b2b56;background:#123967;color:#dceeff}
+.story-name{color:#dbeaff;font-size:10px}
+.story-add{background:linear-gradient(145deg,#103c75,#0b2853);border:2px dashed #368ff0;color:#9bcaff}
+.story-add-plus{background:#1877f2;border-color:#09264f}
+.section-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 1px 12px}
+.section-heading-row h2{font-size:19px;font-weight:800;color:#f3f8ff}
+.section-heading-row .heading-icon{font-size:21px}
+.section-pill{border:1px solid #235e9d;background:linear-gradient(130deg,#103c76,#092958);color:#dbeeff;border-radius:22px;padding:9px 14px;font-size:12px;text-decoration:none;white-space:nowrap}
+.wilayas-panel{
+ background:linear-gradient(145deg,rgba(5,27,61,.95),rgba(9,39,81,.94));
+ border:1px solid rgba(55,122,204,.42);border-radius:22px;padding:14px 12px 12px;
+ box-shadow:0 9px 24px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.wilayas-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;margin-bottom:13px}
+.wilayas-head h2{font-size:18px;color:#f3f8ff}
+.wilayas-head p{font-size:11px;color:#b6cce7;margin-top:5px;line-height:1.6}
+.wilayas-pin{font-size:21px;color:#17d0c4}
+.wilaya-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-columns:1fr;gap:9px;overflow-x:auto;scrollbar-width:none;padding:2px 1px 5px;direction:rtl}
+.wilaya-strip::-webkit-scrollbar{display:none}
+.wilaya-card{
+ min-width:0;height:128px;border:1px solid rgba(79,139,211,.55);border-radius:16px;overflow:hidden;
+ padding:0;background:#0d3d78;color:white;cursor:pointer;position:relative;text-align:center;
+ box-shadow:0 5px 14px rgba(0,0,0,.22);transition:.18s;
+}
+.wilaya-card.selected{border:2px solid #22baff;box-shadow:0 0 0 2px rgba(34,186,255,.16),0 0 18px rgba(20,142,255,.35)}
+.wilaya-card:active{transform:scale(.97)}
+.wilaya-art{height:88px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(160deg,#42a5f5,#1761b6 58%,#08396e)}
+.wilaya-art:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,29,67,.02),rgba(3,20,47,.52))}
+.wilaya-art svg{position:relative;z-index:1;width:90%;height:78%;color:#f0d9a1;filter:drop-shadow(0 5px 4px rgba(0,0,0,.3))}
+.wilaya-card:nth-child(2) .wilaya-art{background:linear-gradient(160deg,#73c6ff,#1f73c9 58%,#092c67)}
+.wilaya-card:nth-child(3) .wilaya-art{background:linear-gradient(160deg,#6fb6ed,#315f9c 58%,#0b3872)}
+.wilaya-card:nth-child(4) .wilaya-art{background:linear-gradient(160deg,#54b9e7,#0d70ad 58%,#063e77)}
+.wilaya-card-name{display:block;padding:7px 2px 6px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:linear-gradient(180deg,#102e59,#092044)}
+.wilaya-card-check{display:none;position:absolute;top:7px;left:7px;width:21px;height:21px;border-radius:50%;background:#12b9d7;color:white;z-index:3;place-items:center;font-size:14px;font-weight:bold}
+.wilaya-card.selected .wilaya-card-check{display:grid}
+.feed-section{margin-top:18px}
+.feed-header{margin-bottom:11px;display:flex;align-items:center;justify-content:space-between}
+.feed-header .section-title{margin:0;font-size:19px;color:#f4f8ff}
+.refresh-feed{background:linear-gradient(130deg,#103f80,#0b2b59);border:1px solid #2763a4;color:#e7f2ff;border-radius:22px;padding:9px 14px}
+.post-card{
+ background:linear-gradient(145deg,rgba(17,52,99,.96),rgba(7,31,68,.97));
+ border:1px solid rgba(72,137,218,.42);border-radius:21px;padding:15px;
+ margin-bottom:13px;color:#f3f8ff;box-shadow:0 8px 22px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.post-top{margin-bottom:10px}
+.post-avatar{background:linear-gradient(145deg,#174a85,#09284f);border:1px solid #3b82d4;color:#e6f3ff;width:45px;height:45px}
+.post-author{color:#f5f9ff}
+.post-date{color:#a8c0df}
+.post-space{background:#123c70;color:#a9d5ff}
+.post-content{color:#e9f2ff;font-size:14px}
+.post-image{max-height:390px;border-radius:13px;border:1px solid rgba(109,166,234,.26)}
+.post-footer{border-top:1px solid rgba(144,181,223,.2)}
+.post-action{color:#c0d1e8;font-size:10px}
+.post-action.active{color:#69b5ff;background:rgba(26,116,218,.2)}
+.post-action.liked{color:#ff8091;background:rgba(239,68,68,.13)}
+.comments-area{border-color:rgba(144,181,223,.2)}
+.comment-item{background:rgba(3,22,49,.55);border:1px solid rgba(92,145,204,.2)}
+.comment-name{color:#dcecff}
+.comment-text{color:#eff6ff}
+.comment-date{color:#9bb5d6}
+.comment-input{background:#09264d;border-color:#285784;color:white}
+.comment-input::placeholder{color:#9bb5d6}
+.comment-input:focus{background:#0b2e5c}
+.empty-feed,.feed-error,.notice{
+ background:linear-gradient(145deg,rgba(13,44,84,.95),rgba(7,29,62,.96));
+ border:1px solid rgba(72,137,218,.38);color:#dcecff;border-radius:18px;
+}
+.empty-feed{border-style:dashed}
+.notice{padding:17px;margin-top:12px}
+.notice h3{color:#f4f8ff}.notice p{color:#b6cce7}
+.admin-link{color:#7dbdff}
+.loading{color:#b4c9e5}
+.logout{background:rgba(124,31,50,.25);border:1px solid #9b4057;color:#ffd6df}
+.events-panel{
+ margin-top:20px;background:linear-gradient(135deg,rgba(10,39,80,.96),rgba(6,27,60,.97));
+ border:1px solid rgba(67,133,208,.35);border-radius:18px;padding:16px;
+}
+.events-panel h3{font-size:15px;margin-bottom:7px;color:#f3f8ff}
+.events-panel p{font-size:12px;color:#b5cbe7;line-height:1.8}
+.header-menu{
+ display:none;position:absolute;top:68px;left:15px;z-index:130;min-width:180px;
+ padding:8px;border-radius:15px;background:#0a2852;border:1px solid #2c65a4;
+ box-shadow:0 14px 35px rgba(0,0,0,.35)
+}
+.header-menu.open{display:grid;gap:4px}
+.header-menu [hidden]{display:none!important}
+.header-menu a,.header-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:#e5f1ff;text-decoration:none;font:13px Arial,sans-serif;cursor:pointer}
+.header-menu a:active,.header-menu button:active{background:#174477}
+.bottom-nav{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;gap:0;
+ position:fixed;left:0;right:0;bottom:0;z-index:150;
+ background:linear-gradient(180deg,rgba(7,29,64,.96),rgba(3,17,42,.99));
+ border-top:1px solid rgba(74,139,220,.38);padding:9px 3px calc(8px + env(safe-area-inset-bottom));
+ box-shadow:0 -8px 28px rgba(0,0,0,.25);backdrop-filter:blur(18px);direction:rtl;
+}
+.bottom-nav a,.bottom-nav button{
+ appearance:none;text-decoration:none;color:#c2d2e9;font:10px Arial,sans-serif;text-align:center;
+ line-height:1.4;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;
+ gap:5px;border:0;background:transparent;padding:2px 0;position:relative;cursor:pointer;
+}
+.bottom-nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav a.active{color:#66b5ff;font-weight:800;text-shadow:0 0 12px rgba(44,139,255,.5)}
+.bottom-nav a.active svg{filter:drop-shadow(0 0 7px #258aff)}
+.bottom-nav .nav-create{transform:translateY(-5px);color:#fff;font-weight:700}
+.bottom-nav .nav-create .plus-circle{
+ width:49px;height:49px;margin-top:-16px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(145deg,#328eff,#0752dc);border:2px solid #67caff;
+ box-shadow:0 0 0 4px rgba(23,112,255,.13),0 0 21px rgba(27,124,255,.6);
+}
+.bottom-nav .nav-create .plus-circle svg{width:27px;height:27px;stroke-width:2.4}
+.nav-badge{top:-3px;right:calc(50% - 22px);border:2px solid #09234b;background:#f02f42}
+.story-modal-backdrop,.story-viewer-backdrop{background:rgba(0,8,22,.86)}
+.story-compose{background:linear-gradient(145deg,#123866,#071d3d);border:1px solid #3676bc;color:#f4f8ff}
+.story-compose-head h3{color:#f6faff}
+.story-close{background:#244b78;color:white}
+.story-type-btn{background:#0b2c55;color:#bdd2ec;border-color:#315b88}
+.story-type-btn.active{background:#1458a2;color:#fff;border-color:#43a1ff}
+.story-text-input{background:#082449;color:white;border-color:#315d8e}
+.story-text-input::placeholder{color:#9db7d8}
+.story-file-label{background:#0a2b54;color:#a9d4ff;border-color:#3676b5}
+.story-file-name,.story-hint{color:#b4c9e5}
+.story-viewers-list{background:#0b2a50;color:#eaf3ff;border:1px solid #3978b8}
+.story-viewer-person{border-color:#244b76}
+.story-viewer-person-initial{background:#164d86;color:#dceeff}
+@media(max-width:420px){
+ header{padding:12px 13px 10px}
+ .logo-copy .logo{font-size:18px}
+ .logo-mark,.logo-mark svg{width:43px;height:41px}
+ .container{padding:14px 11px 25px}
+ .quick-grid{gap:7px}
+ .quick-card{min-height:103px;border-radius:18px;font-size:10px;padding:10px 3px}
+ .quick-card svg{width:28px;height:28px}
+ .wilaya-card{height:118px}
+ .wilaya-art{height:80px}
+ .wilaya-card-name{font-size:10px}
+ .section-heading-row h2{font-size:17px}
+ .bottom-nav{padding-top:8px}
+ .bottom-nav a,.bottom-nav button{font-size:9px}
+ .bottom-nav svg{width:22px;height:22px}
+ .bottom-nav .nav-create .plus-circle{width:45px;height:45px}
+}
+@media(min-width:700px){
+ .container{padding-left:20px;padding-right:20px}
+ .quick-card{min-height:120px}
+ .wilaya-card{height:144px}
+ .wilaya-art{height:99px}
+}
+
 </style>
 </head>
 
 <body>
 <header>
- <div class="logo">CAMPUS ONE</div>
+ <div class="logo-wrap">
+  <div class="logo-mark" aria-hidden="true">
+   <svg viewBox="0 0 64 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M4 17 31 5l29 12-29 13L4 17Z" fill="#1686ff" stroke="#66b8ff" stroke-width="2"/>
+    <path d="M13 23v13c0 5 10 10 19 13 9-3 19-8 19-13V23L32 32 13 23Z" fill="#0d3c82" stroke="#4ca7ff" stroke-width="2"/>
+    <path d="M59 18v16" stroke="#79c7ff" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M55 37c0-3 2-5 4-5s4 2 4 5l-4 5-4-5Z" fill="#4ca7ff"/>
+    <path d="M22 15.5 31 11l12 5" stroke="#d8f0ff" stroke-width="1.8" stroke-linecap="round"/>
+   </svg>
+  </div>
+  <div class="logo-copy">
+   <div class="logo">CAMPUS ONE</div>
+   <div class="logo-tagline">Connect · Share · Grow</div>
+  </div>
+ </div>
  <div class="header-actions">
   <button class="icon-button" aria-label="الإشعارات" onclick="location.href='notifications.html'">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -348,17 +603,41 @@ header{
    </svg>
    <span id="notificationCount" class="badge-count hidden">0</span>
   </button>
-  <button class="icon-button" aria-label="حسابي" onclick="location.href='student.html'">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/>
-   </svg>
+  <button class="icon-button" id="menuToggleBtn" aria-label="المزيد" type="button">
+   <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
   </button>
+ </div>
+ <div class="header-menu" id="headerMenu">
+  <a href="student.html">الملف الشخصي</a>
+  <a href="messages.html">الرسائل</a>
+  <a href="notifications.html">الإشعارات</a>
+  <a href="admin.html" id="adminMenuLink" hidden>لوحة الإدارة</a>
+  <button id="logoutBtn" type="button">تسجيل الخروج</button>
  </div>
 </header>
 
 <main class="container" id="mainContent">
  <div class="loading">جارٍ تحميل حسابك...</div>
 </main>
+
+<!-- نافذة إنشاء منشور من الشريط السفلي -->
+<div class="story-modal" id="postComposeModal">
+ <div class="story-modal-backdrop" data-close-post></div>
+ <section class="story-compose">
+  <div class="story-compose-head">
+   <h3>إنشاء منشور جديد</h3>
+   <button class="story-close" type="button" data-close-post>×</button>
+  </div>
+  <textarea id="dashboardPostText" class="story-text-input" maxlength="3000" placeholder="ماذا تريد أن تشارك مع مجتمع CAMPUS ONE؟"></textarea>
+  <label class="story-file-label" for="dashboardPostImage" style="margin-top:12px;min-height:90px">
+   <span><div style="font-size:24px;margin-bottom:6px">▧</div><div>إضافة صورة للمنشور (اختياري)</div></span>
+  </label>
+  <input id="dashboardPostImage" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
+  <div class="story-file-name" id="dashboardPostFileName">لم يتم اختيار صورة</div>
+  <button class="story-submit" id="publishDashboardPostBtn" type="button">نشر المنشور</button>
+  <p class="story-hint">يمكنك نشر نص أو صورة أو كليهما معًا.</p>
+ </section>
+</div>
 
 <!-- نافذة إنشاء قصة -->
 <div class="story-modal" id="storyComposeModal">
@@ -420,24 +699,24 @@ header{
 </div>
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
- <a class="active" href="dashboard.html" data-page="dashboard">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>الرئيسية
+ <a class="active" href="dashboard.html" data-page="dashboard" aria-label="الرئيسية">
+  <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span>
  </a>
- <a href="community.html" data-page="community">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5a3.5 3.5 0 0 1 0 7m2 2a5.5 5.5 0 0 1 3.5 5.1V20"/></svg>المجتمع
+ <a href="search.html" data-page="search" aria-label="البحث">
+  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><span>البحث</span>
  </a>
- <a href="search.html" data-page="search">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>البحث
+ <button class="nav-create" id="addPostNavBtn" type="button" data-page="create" aria-label="إضافة منشور">
+  <span class="plus-circle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة منشور</span>
+ </button>
+ <a href="notifications.html" data-page="notifications" aria-label="الإشعارات">
+  <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+  <span>الإشعارات</span><span id="navNotificationCount" class="nav-badge hidden">0</span>
  </a>
- <a href="messages.html" data-page="messages">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H9l-5 4z"/></svg>الرسائل
+ <a href="messages.html" data-page="messages" aria-label="الرسائل">
+  <svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg><span>الرسائل</span>
  </a>
- <a href="notifications.html" data-page="notifications">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-  الإشعارات<span id="navNotificationCount" class="nav-badge hidden">0</span>
- </a>
- <a href="student.html" data-page="student">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>حسابي
+ <a href="student.html" data-page="student" aria-label="الملف الشخصي">
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>الملف الشخصي</span>
  </a>
 </nav>
 
@@ -546,9 +825,13 @@ async function updateNotificationCount(){
   notificationCount.classList.remove('hidden');
   navNotificationCount.textContent = label;
   navNotificationCount.classList.remove('hidden');
+  const quickCount=document.getElementById('quickNotificationCount');
+  if(quickCount){quickCount.textContent=label;quickCount.hidden=false;}
  }else{
   notificationCount.classList.add('hidden');
   navNotificationCount.classList.add('hidden');
+  const quickCount=document.getElementById('quickNotificationCount');
+  if(quickCount)quickCount.hidden=true;
  }
 }
 
@@ -1468,6 +1751,59 @@ function setupFeedInteractions(){
 }
 
 /* =========================
+   منشور جديد من زر (+) السفلي
+========================= */
+function openPostComposer(){
+ const modal=document.getElementById('postComposeModal');
+ if(!modal)return;
+ document.getElementById('dashboardPostText').value='';
+ document.getElementById('dashboardPostImage').value='';
+ document.getElementById('dashboardPostFileName').textContent='لم يتم اختيار صورة';
+ modal.classList.add('show');
+ document.body.classList.add('modal-open');
+}
+
+function closePostComposer(){
+ document.getElementById('postComposeModal')?.classList.remove('show');
+ document.body.classList.remove('modal-open');
+}
+
+async function publishDashboardPost(){
+ const button=document.getElementById('publishDashboardPostBtn');
+ const content=document.getElementById('dashboardPostText').value.trim();
+ const file=document.getElementById('dashboardPostImage').files[0];
+ if(!content && !file){alert('اكتب شيئًا أو اختر صورة قبل النشر.');return;}
+ if(file){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('اختر صورة JPG أو PNG أو WEBP.');return;}
+  if(file.size>5*1024*1024){alert('حجم الصورة يجب ألا يتجاوز 5 MB.');return;}
+ }
+ button.disabled=true;button.textContent='جارٍ النشر...';
+ let imagePath=null;
+ try{
+  if(file){
+   const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   imagePath=`${currentUserId}/${crypto.randomUUID()}.${extension}`;
+   const {error:uploadError}=await supabase.storage.from('community-media').upload(imagePath,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+  }
+  const {error:insertError}=await supabase.from('posts').insert({author_id:currentUserId,content:content||null,image_path:imagePath});
+  if(insertError){
+   if(imagePath)await supabase.storage.from('community-media').remove([imagePath]);
+   throw insertError;
+  }
+  closePostComposer();
+  await loadPosts();
+  document.getElementById('latestPostsSection').scrollIntoView({behavior:'smooth',block:'start'});
+  alert('تم نشر منشورك بنجاح ✓');
+ }catch(error){
+  console.error('Dashboard post publishing error:',error);
+  alert('تعذر نشر المنشور. تحقق من صلاحيات جدول posts ومجلد community-media ثم حاول مجددًا.');
+ }finally{
+  button.disabled=false;button.textContent='نشر المنشور';
+ }
+}
+
+/* =========================
    تحميل الصفحة الرئيسية
 ========================= */
 
@@ -1496,10 +1832,41 @@ async function loadDashboard(){
   const role=profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي';
 
   main.innerHTML=`
-   <section class="welcome">
-    <h1>مرحباً، ${escapeHTML(name)} ${verified?'🔵':''}</h1>
-    <p>${escapeHTML(role)} · ${escapeHTML(profile.university||'الجامعة')}</p>
-    <p>${escapeHTML(profile.specialty||'التخصص غير محدد')}</p>
+   <section class="dashboard-tools">
+    <div class="wilaya-select-wrap">
+     <label class="wilaya-select-box" aria-label="اختر ولايتك">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+      <select id="wilayaSelect">
+       <option value="">اختر ولايتك</option>
+       <option>أدرار</option><option>الشلف</option><option>الأغواط</option><option>أم البواقي</option><option>باتنة</option><option>بجاية</option><option>بسكرة</option><option>بشار</option><option>البليدة</option><option>البويرة</option><option>تمنراست</option><option>تبسة</option><option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option><option>الجزائر</option><option>الجلفة</option><option>جيجل</option><option>سطيف</option><option>سعيدة</option><option>سكيكدة</option><option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option><option>قسنطينة</option><option>المدية</option><option>مستغانم</option><option>المسيلة</option><option>معسكر</option><option>ورقلة</option><option>وهران</option><option>البيض</option><option>إليزي</option><option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option><option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option><option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option><option>ميلة</option><option>عين الدفلى</option><option>النعامة</option><option>عين تموشنت</option><option>غرداية</option><option>غليزان</option><option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option><option>بني عباس</option><option>عين صالح</option><option>عين قزام</option><option>تقرت</option><option>جانت</option><option>المغير</option><option>المنيعة</option>
+      </select>
+      <span class="select-chevron">⌄</span>
+     </label>
+    </div>
+    <label class="dashboard-search">
+     <input id="dashboardSearchInput" type="search" placeholder="ابحث في المنشورات..." autocomplete="off">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+    </label>
+   </section>
+
+   <section class="quick-grid" aria-label="اختصارات CAMPUS ONE">
+    <a class="quick-card community" href="community.html">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2 20v-1.2A5.8 5.8 0 0 1 7.8 13h2.4a5.8 5.8 0 0 1 5.8 5.8V20H2Zm15.5-7h-1.1a7 7 0 0 1 3.6 6v1h2v-1.3a5.7 5.7 0 0 0-4.5-5.7Z"/></svg>
+     <span class="quick-label">المجتمع<br>الجامعي</span>
+    </a>
+    <a class="quick-card posts" href="my-posts.html">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.3 3.2 5.8L4.5 21l4.2-2.1c1 .3 2.1.5 3.3.5 5.5 0 10-3.6 10-8.4S17.5 3 12 3Zm-4 9.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg>
+     <span class="quick-label">المنشورات</span>
+    </a>
+    <a class="quick-card notices" href="notifications.html">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.5-2.5v11a6 6 0 0 0 0-11ZM14 3v2a9 9 0 0 1 0 18v-2a7 7 0 0 0 0-14V3Z"/></svg>
+     <span class="quick-count" id="quickNotificationCount" hidden>0</span>
+     <span class="quick-label">الإشعارات</span>
+    </a>
+    <a class="quick-card events" href="#eventsSection">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 2h2v3h6V2h2v3h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3V2Zm13 8H4v10h16V10ZM7 13h3v3H7v-3Zm5 0h3v3h-3v-3Zm5 0h2v3h-2v-3Z"/></svg>
+     <span class="quick-label">الأحداث</span>
+    </a>
    </section>
 
    <section class="stories-section">
@@ -1512,42 +1879,30 @@ async function loadDashboard(){
     </div>
    </section>
 
-   <h2 class="section-title">مساحتك الجامعية</h2>
-   <section class="grid">
-    <a class="card" href="student.html">
-     <div class="card-icon">${svgIcon('profile',24)}</div>
-     <h3>الملف الشخصي</h3><p>معلوماتك وصورتك وحالة التوثيق</p>
-    </a>
-    <a class="card" href="my-posts.html">
-     <div class="card-icon">${svgIcon('posts',24)}</div>
-     <h3>منشوراتي</h3><p>جميع منشوراتك الجامعية</p>
-    </a>
-    <a class="card" href="notifications.html">
-     <div class="card-icon">${svgIcon('bell',24)}</div>
-     <h3>الإشعارات</h3><p>تابع آخر التنبيهات والتحديثات</p>
-    </a>
-    <a class="card" href="community.html">
-     <div class="card-icon">${svgIcon('community',24)}</div>
-     <h3>المجتمع الجامعي</h3><p>تواصل مع مجتمع الطلبة</p>
-    </a>
-    <a class="card" href="messages.html">
-     <div class="card-icon">${svgIcon('message',24)}</div>
-     <h3>الرسائل الخاصة</h3><p>تواصل مباشرة مع زملائك</p>
-    </a>
+   <section class="wilayas-panel">
+    <div class="wilayas-head">
+     <div><h2>الولايات المتاحة <span class="wilayas-pin">●</span></h2><p>اختر ولايتك لتخصيص مساحتك الجامعية</p></div>
+     <span class="wilayas-pin" aria-hidden="true">⌖</span>
+    </div>
+    <div class="wilaya-strip" id="wilayaCards">
+     <button class="wilaya-card" type="button" data-wilaya="وهران"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M38 65V20h9v45M34 26h17M34 33h17M34 40h17M43 12l4 8H38l5-8ZM65 65V37h12v28M62 43h18M68 37l3-10 3 10" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M0 59c18-8 26 3 42-2s31-5 58 1" stroke="#b9e9ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">وهران</span></button>
+     <button class="wilaya-card" type="button" data-wilaya="الجزائر"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M26 63 34 24h8l8 39M30 40h16M28 50h20M34 24l4-12 4 12M58 64V34h19v30M56 39h23M62 34l5-9 5 9" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M0 60c20-5 35 2 50-1s30-4 50 2" stroke="#d7f4ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">الجزائر العاصمة</span></button>
+     <button class="wilaya-card" type="button" data-wilaya="قسنطينة"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M0 50h100M10 50l15-17 15 17M60 50l15-17 15 17M20 50v12m10-12v12m35-12v12m10-12v12" stroke="currentColor" stroke-width="2.8"/><path d="M20 34 30 28l10 6M65 34l10-6 10 6" stroke="#f4deb2" stroke-width="3"/><path d="M0 58c20-3 32 4 50 0s34-3 50 0" stroke="#d7f4ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">قسنطينة</span></button>
+     <button class="wilaya-card" type="button" data-wilaya="عنابة"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#0d4d76"/><path d="M0 59c14-5 28 4 43 0s30-4 57 0" stroke="#b7edff" stroke-width="2"/><path d="M16 57V39h10v18M31 57V30h10v27M48 57V43h12v14M70 57V35h15v22" stroke="currentColor" stroke-width="2.5"/><path d="M31 30h10l-5-8-5 8M70 35h15l-7-8-8 8" stroke="#f6dfb5" stroke-width="2"/></svg></span><span class="wilaya-card-name">عنابة</span></button>
+    </div>
    </section>
 
-   <section class="feed-section">
+   <section class="feed-section" id="latestPostsSection">
     <div class="feed-header">
-     <h2 class="section-title">آخر منشورات الطلبة</h2>
-     <button class="refresh-feed" id="refreshFeed">تحديث ↻</button>
+     <h2 class="section-title">أحدث المنشورات <span>🔥</span></h2>
+     <a class="section-pill" href="community.html">عرض الكل</a>
     </div>
     <div id="postsFeed"><div class="loading">جارٍ تحميل المنشورات...</div></div>
    </section>
 
-   <h2 class="section-title">آخر المستجدات</h2>
-   <section class="notice">
-    <h3>${svgIcon('megaphone',18)} إعلانات CAMPUS ONE</h3>
-    <p>ستظهر هنا الإعلانات والأخبار الجامعية المهمة.</p>
+   <section class="events-panel" id="eventsSection">
+    <h3>الأحداث والإعلانات الجامعية</h3>
+    <p>ستظهر هنا الفعاليات والإعلانات المهمة الخاصة بالمجتمع الجامعي.</p>
    </section>
 
    ${profile.role==='admin'?`
@@ -1556,9 +1911,9 @@ async function loadDashboard(){
      <p>إدارة حسابات الطلبة ومحتوى المنصة.</p>
      <a class="admin-link" href="admin.html">الانتقال إلى لوحة الإدارة ←</a>
     </section>`:''}
-
-   <button class="logout" id="logoutBtn">تسجيل الخروج</button>
   `;
+
+  if(profile.role==='admin')document.getElementById('adminMenuLink').hidden=false;
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
    const {error}=await supabase.auth.signOut();
@@ -1570,6 +1925,55 @@ async function loadDashboard(){
 
    location.replace('auth.html');
   });
+
+  document.getElementById('addPostNavBtn').addEventListener('click',openPostComposer);
+  document.getElementById('menuToggleBtn').addEventListener('click',()=>{
+   document.getElementById('headerMenu').classList.toggle('open');
+  });
+  document.addEventListener('click',event=>{
+   const menu=document.getElementById('headerMenu');
+   if(menu && !menu.contains(event.target) && !event.target.closest('#menuToggleBtn'))menu.classList.remove('open');
+  });
+
+  const wilayaSelect=document.getElementById('wilayaSelect');
+  const savedWilaya=localStorage.getItem('campus_one_wilaya')||'';
+  if(savedWilaya && [...wilayaSelect.options].some(option=>option.value===savedWilaya || option.textContent===savedWilaya)){
+   wilayaSelect.value=savedWilaya;
+  }
+  const syncWilayaCards=()=>{
+   document.querySelectorAll('[data-wilaya]').forEach(card=>card.classList.toggle('selected',card.dataset.wilaya===wilayaSelect.value));
+  };
+  wilayaSelect.addEventListener('change',()=>{
+   localStorage.setItem('campus_one_wilaya',wilayaSelect.value);
+   syncWilayaCards();
+  });
+  document.querySelectorAll('[data-wilaya]').forEach(card=>card.addEventListener('click',()=>{
+   wilayaSelect.value=card.dataset.wilaya;
+   localStorage.setItem('campus_one_wilaya',card.dataset.wilaya);
+   syncWilayaCards();
+  }));
+  syncWilayaCards();
+
+  const dashboardSearch=document.getElementById('dashboardSearchInput');
+  dashboardSearch.addEventListener('input',()=>{
+   const query=dashboardSearch.value.trim().toLocaleLowerCase('ar');
+   document.querySelectorAll('#postsFeed .post-card').forEach(card=>{
+    card.hidden=query!=='' && !card.innerText.toLocaleLowerCase('ar').includes(query);
+   });
+  });
+  dashboardSearch.addEventListener('keydown',event=>{
+   if(event.key==='Enter'){
+    const query=dashboardSearch.value.trim();
+    location.href='search.html'+(query?'?q='+encodeURIComponent(query):'');
+   }
+  });
+
+  document.querySelectorAll('[data-close-post]').forEach(element=>element.addEventListener('click',closePostComposer));
+  document.getElementById('dashboardPostImage').addEventListener('change',event=>{
+   const file=event.target.files[0];
+   document.getElementById('dashboardPostFileName').textContent=file?file.name:'لم يتم اختيار صورة';
+  });
+  document.getElementById('publishDashboardPostBtn').addEventListener('click',publishDashboardPost);
 
   document.getElementById('refreshFeed').addEventListener('click',loadPosts);
   setupFeedInteractions();
@@ -1619,6 +2023,8 @@ document.addEventListener('keydown',event=>{
  if(event.key==='Escape'){
   closeStoryComposer();
   closeStoryViewer();
+  closePostComposer();
+  document.getElementById('headerMenu')?.classList.remove('open');
  }
 
  if(document.getElementById('storyViewer').classList.contains('show')){
