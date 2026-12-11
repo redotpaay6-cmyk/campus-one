@@ -4,1814 +4,1277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b46">
-<title>CAMPUS ONE | الرسائل</title>
+<meta name="theme-color" content="#102b50">
+<title>CAMPUS ONE | المجتمع</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box}
 :root{
- --navy:#102b46;--blue:#2563eb;--purple:#7652f5;
- --bg:#f3f6fb;--text:#172b4d;--muted:#718096;
- --border:#e7edf5;--chat-bg:#101114;--chat-panel:#18191d;
- --incoming:#292a2f;--outgoing:linear-gradient(135deg,#2563eb,#7048ef);
- --glow-blue:#3b82f6;--glow-cyan:#38bdf8;
+ --navy:#102b50;--blue:#2563eb;--bg:#f4f7fb;
+ --text:#172b46;--muted:#8490a2;--border:#e9eef5;
+ --red:#ef4444;--green:#16a34a;
 }
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:100px}
-button,input,textarea{font-family:inherit}
-button{cursor:pointer}
-header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
-.logo{font-size:20px;font-weight:900}
-.header-actions{display:flex;gap:10px}
-.icon-button{width:40px;height:40px;display:grid;place-items:center;background:#ffffff12;border:1px solid #ffffff18;color:white;border-radius:13px}
-.icon-button svg{width:21px;height:21px}
-.container{max-width:1100px;margin:auto;padding:20px 14px}
-.page-title{font-size:23px;font-weight:900;margin-bottom:6px}
-.page-subtitle{color:var(--muted);font-size:13px;margin-bottom:18px}
-.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:15px;align-items:start}
-.panel{background:white;border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #102b4608}
-.panel-header{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.panel-header h2{font-size:16px}
-.search-area{padding:13px}
-.search-input{width:100%;border:1px solid var(--border);background:#f8fafc;padding:13px;border-radius:12px;outline:none;font-size:14px}
-.search-input:focus{border-color:var(--blue);background:white}
-.conversation-list{max-height:500px;overflow-y:auto}
-.conversation-item{display:flex;align-items:center;gap:11px;padding:14px;border-bottom:1px solid #f0f3f8;cursor:pointer}
-.conversation-item:hover,.conversation-item.selected{background:#eff6ff}
-.avatar{width:45px;height:45px;min-width:45px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#60a5fa);color:white;display:grid;place-items:center;font-size:18px;font-weight:bold}
-.conversation-info{min-width:0;flex:1}
-.conversation-name{font-size:14px;font-weight:800;margin-bottom:6px}
-.conversation-preview{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{text-align:center;padding:25px 15px;color:var(--muted);font-size:13px;line-height:1.9}
-.chat-panel{min-height:620px;display:flex;flex-direction:column;background:var(--chat-panel);border-color:#292a30;color:#fff}
-.chat-header{padding:13px 15px;border-bottom:1px solid #303137;display:flex;align-items:center;gap:11px;min-height:75px;background:#111216;color:#fff}
-.chat-header .avatar{width:43px;height:43px;min-width:43px}
-.chat-header-info{flex:1;min-width:0}
-.chat-header-name{font-size:15px;font-weight:900}
-.chat-header-status{color:#a4a6af;font-size:11px;margin-top:5px;min-height:13px}
-.back-button{display:none;border:0;background:#25262c;color:white;border-radius:50%;width:36px;height:36px;font-size:22px}
-.chat-placeholder{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:35px 20px;color:#a4a6af}
-.placeholder-icon{width:75px;height:75px;border-radius:50%;display:grid;place-items:center;background:#252a36;color:#7da5ff;margin-bottom:15px}
-.placeholder-icon svg{width:35px;height:35px}
-.chat-placeholder h3{color:white;font-size:17px;margin-bottom:8px}
-.chat-placeholder p{font-size:13px;line-height:1.8;max-width:260px}
-.messages-area{
- flex:1;padding:18px 14px 12px;overflow-y:auto;display:flex;
- flex-direction:column;gap:9px;min-height:390px;max-height:520px;
- background:var(--chat-bg);scroll-behavior:auto;
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+header{
+ background:#fff;border-bottom:1px solid var(--border);
+ padding:14px 20px;display:flex;align-items:center;
+ justify-content:space-between;position:sticky;top:0;z-index:20;
 }
-.message-row{width:100%;display:flex;align-items:flex-end;gap:7px}
-.message-row.mine{justify-content:flex-start}
-.message-row.theirs{justify-content:flex-end}
-.message-avatar{width:29px;height:29px;min-width:29px;border-radius:50%;background:linear-gradient(135deg,#102b46,#2563eb);color:white;border:1px solid #60a5fa;box-shadow:0 0 9px #2563eb70;display:grid;place-items:center;font-size:11px;font-weight:bold}
-.message{max-width:min(78%,390px);min-width:55px;padding:10px 13px;border-radius:19px;font-size:14px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;position:relative;user-select:text;-webkit-user-select:text;touch-action:pan-y}
-.message.mine{background:var(--outgoing);color:white;border-bottom-left-radius:6px}
-.message.theirs{background:var(--incoming);color:#f7f7fa;border-bottom-right-radius:6px}
-.message-time{display:block;font-size:10px;margin-top:5px;opacity:.65;text-align:left;line-height:1.2}
-.message.media-message{padding:6px 7px 5px;min-width:0;background:#171c27;border:1px solid #344c70;box-shadow:0 0 13px #2563eb20}
-.message-image{
- display:block;width:100%;max-width:280px;max-height:360px;
- object-fit:cover;border-radius:17px;cursor:pointer;
- border:1px solid #527cb4;
- box-shadow:0 0 0 2px #2563eb22,0 5px 18px #0006;
+.logo{font-size:20px;font-weight:900;color:var(--navy)}
+.header-sub{font-size:12px;color:var(--muted);margin-top:4px}
+.header-btn{
+ color:var(--navy);text-decoration:none;background:#f1f5f9;
+ padding:10px 13px;border-radius:12px;font-size:13px;
 }
-.message-audio{display:block;width:230px;max-width:100%;height:42px}
-
-/* فقاعة الصوت الخارجية */
-.message.media-message.audio-bubble{
- width:168px;
- max-width:min(168px,78%);
- min-width:0;
- flex:0 0 auto;
- padding:2px 3px;
- background:transparent;
- border:0;
- box-shadow:none;
- border-radius:0;
+.layout{
+ max-width:1100px;margin:24px auto;padding:0 14px 100px;
+ display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;
 }
-
-/* المشغل الداخلي يتكيف مع عرض الفقاعة */
-.audio-message{
- width:100%;
- max-width:100%;
- min-width:0;
- min-height:38px;
- display:flex;
- align-items:center;
- gap:6px;
- direction:ltr;
- padding:0;
- border-radius:0;
- background:transparent;
- border:0;
- box-shadow:none;
+.sidebar{position:sticky;top:85px;align-self:start}
+.side-card,.panel,.space-card,.post,.empty{
+ background:#fff;border:1px solid var(--border);border-radius:18px;
 }
-.audio-message audio{display:none}
-
-.audio-play{
- width:32px;
- height:32px;
- min-width:32px;
- border:0;
- border-radius:50%;
- display:grid;
- place-items:center;
- color:white;
- background:linear-gradient(135deg,#2563eb,#38bdf8);
- box-shadow:0 0 9px #2563eb65;
+.side-card{padding:16px}
+.side-title{font-weight:bold;margin-bottom:13px}
+.side-link{
+ display:flex;align-items:center;gap:10px;text-decoration:none;
+ color:var(--text);padding:12px 10px;border-radius:11px;font-size:14px;
 }
-.audio-play svg{
- width:16px;
- height:16px;
- fill:white;
- stroke:none;
+.side-link.active,.side-link:hover{background:#eff6ff;color:var(--blue)}
+.main{min-width:0}
+.page-heading,.section-heading{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;margin-bottom:17px;
 }
-.audio-content{flex:1;min-width:0}
-.audio-top{
- display:flex;
- align-items:center;
- width:100%;
+.page-heading h2{margin:0;font-size:22px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.primary{
+ background:var(--blue);color:white;border-radius:11px;
+ padding:11px 17px;font-weight:bold;
 }
-.audio-wave{
- height:34px;
- flex:1;
- min-width:0;
- display:flex;
- align-items:center;
- justify-content:center;
- gap:2px;
- overflow:hidden;
+.secondary{
+ background:#eff6ff;color:#1d4ed8;border-radius:11px;
+ padding:10px 14px;font-weight:bold;
 }
-.audio-wave span{
- display:block;
- width:2px;
- min-width:2px;
- max-height:28px;
- border-radius:5px;
- background:linear-gradient(180deg,#38bdf8 0%,#2563eb 55%,#8b5cf6 100%);
- opacity:.9;
- transition:opacity .15s,background .15s;
+.ghost{
+ background:#f1f5f9;color:#475569;border-radius:10px;
+ padding:9px 12px;font-size:12px;
 }
-.audio-wave span.played{
- background:linear-gradient(180deg,#fff,#60a5fa);
- opacity:1;
+button:disabled{opacity:.55;cursor:wait}
+.section-heading{margin:26px 0 13px}
+.section-heading h3{margin:0;font-size:17px}
+.spaces-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;
 }
-
-.message-file-error{font-size:12px;color:#ffb4b4}
-.load-older{align-self:center;border:1px solid #344b70;background:#202b40;color:#bfdbfe;padding:9px 15px;border-radius:20px;font-size:12px;font-weight:bold;min-height:36px}
-.load-older:disabled{opacity:.5}
-.chat-note{margin:9px 12px 0;padding:10px 12px;border-radius:12px;background:#202b40;border:1px solid #34496d;font-size:12px;color:#d9e6ff;line-height:1.7}
-.chat-note strong{margin-left:5px}
-.chat-form{display:flex;align-items:center;gap:8px;padding:11px 12px;border-top:1px solid #303137;background:#111216}
-.message-input-wrap{flex:1;min-width:0;display:flex;align-items:center;background:#25262c;border:1px solid #373941;border-radius:25px;padding:0 14px;min-height:47px}
-.chat-form input[type=text]{flex:1;min-width:0;border:0;background:transparent;color:white;outline:none;font-size:14px;padding:12px 3px}
-.chat-form input::placeholder{color:#a3a5ae}
-.action-button{width:39px;height:39px;min-width:39px;border:0;border-radius:50%;background:transparent;color:#e7e8ee;display:grid;place-items:center;font-size:21px}
-.action-button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.action-button:hover{background:#343640}
-.send-button{width:40px;height:40px;min-width:40px;border:0;border-radius:50%;background:#2563eb;color:white;font-size:19px;display:grid;place-items:center}
-.send-button:disabled{opacity:.45}
-.recording{background:#b42336!important;color:white!important;animation:pulse 1.1s infinite}
-@keyframes pulse{50%{opacity:.55}}
-.recording-label{font-size:11px;color:#ff8d9b;white-space:nowrap;padding:0 5px}
-.search-results{padding:0 13px 13px}
-.result-item{display:flex;align-items:center;gap:10px;padding:11px 5px;border-bottom:1px solid var(--border)}
-.result-info{flex:1;min-width:0}
-.result-name{font-size:13px;font-weight:bold}
-.result-username{color:var(--muted);font-size:11px;margin-top:4px}
-.start-button{border:0;background:#eff6ff;color:var(--blue);padding:9px 12px;border-radius:10px;font-size:12px;font-weight:bold}
+.space-card{
+ padding:17px;cursor:pointer;transition:.18s;
+ min-width:0;box-shadow:0 3px 14px #102b5007;
+}
+.space-card:hover{
+ transform:translateY(-2px);border-color:#bfdbfe;
+ box-shadow:0 8px 22px #2563eb12;
+}
+.space-icon{
+ width:48px;height:48px;border-radius:15px;
+ background:#eff6ff;color:#2563eb;
+ display:flex;align-items:center;justify-content:center;margin-bottom:13px;
+}
+.space-icon svg{width:25px;height:25px}
+.space-name{font-weight:800;font-size:14px;line-height:1.6}
+.space-description{font-size:12px;color:var(--muted);line-height:1.7;margin-top:5px;min-height:40px}
+.space-meta{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:7px;margin-top:13px;padding-top:11px;border-top:1px solid var(--border);
+ font-size:11px;color:var(--muted);
+}
+.space-arrow{color:var(--blue);font-size:17px}
+.pending-list{display:grid;gap:9px;margin-top:12px}
+.pending-item{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;background:#fff;border:1px solid var(--border);
+ padding:12px 14px;border-radius:13px;
+}
+.pending-label{
+ color:#b45309;background:#fffbeb;padding:5px 8px;
+ border-radius:8px;font-size:10px;white-space:nowrap;
+}
 .hidden{display:none!important}
-
-/* Notes */
-.notes-section{padding:13px;border-bottom:1px solid var(--border)}
-.notes-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.notes-heading strong{font-size:13px}
-.notes-heading button{border:0;background:#eff6ff;color:var(--blue);padding:7px 10px;border-radius:9px;font-size:11px;font-weight:bold}
-.notes-list{display:flex;gap:12px;overflow-x:auto;padding:3px 2px 8px}
-.note-item{width:66px;min-width:66px;text-align:center;cursor:pointer}
-.note-avatar-wrap{position:relative;width:53px;height:53px;margin:0 auto 6px}
-.note-avatar{width:53px;height:53px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#60a5fa);border:2px solid white;outline:2px solid #bfdbfe;display:grid;place-items:center;color:white;font-size:18px;font-weight:bold}
-.note-bubble{position:absolute;top:-8px;right:-12px;max-width:75px;background:white;border:1px solid var(--border);border-radius:10px;padding:4px 6px;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 7px #102b4615}
-.note-name{font-size:10px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.note-own .note-avatar{outline-color:var(--blue)}
-.note-empty{font-size:11px;color:var(--muted);padding:7px 0}
-.note-modal,.media-modal{position:fixed;inset:0;background:#05070bd9;z-index:300;display:flex;align-items:center;justify-content:center;padding:18px}
-.note-dialog,.media-dialog{background:white;color:#172b4d;width:100%;max-width:370px;border-radius:20px;padding:20px;box-shadow:0 15px 50px #0005}
-.note-dialog h3{font-size:17px;margin-bottom:7px}
-.note-dialog p{font-size:12px;color:var(--muted);margin-bottom:15px;line-height:1.7}
-.note-dialog textarea{width:100%;height:90px;resize:none;border:1px solid var(--border);border-radius:12px;padding:12px;font:14px Arial;outline:none}
-.emoji-picker{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.emoji-choice{width:38px;height:38px;border:1px solid var(--border);background:#f8fafc;border-radius:10px;font-size:19px}
-.emoji-choice.active{border:2px solid var(--blue);background:#eff6ff}
-.note-actions{display:flex;gap:9px;margin-top:13px}
-.note-actions button{flex:1;border:0;padding:12px;border-radius:11px;font-weight:bold}
-.note-save{background:var(--blue);color:white}
-.note-cancel{background:#eff6ff;color:var(--blue)}
-.note-delete{background:#f1f5f9;color:#475569}
-.media-dialog{max-width:440px}
-.media-dialog h3{margin-bottom:12px;font-size:16px}
-#imagePreview{display:block;width:100%;max-height:55vh;object-fit:contain;border-radius:12px;background:#111}
-.media-actions{display:flex;gap:9px;margin-top:14px}
-.media-actions button{flex:1;border:0;padding:12px;border-radius:12px;font-weight:bold}
-.media-send{background:#2563eb;color:white}
-.media-cancel{background:#edf1f7;color:#34445d}
-.online-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#16a34a;margin-left:5px}
-
-/* قائمة الرسالة بأسلوب Instagram */
-.message-context-overlay{
- position:fixed;inset:0;z-index:400;
- background:rgba(0,0,0,.72);
- backdrop-filter:blur(6px);
- display:flex;align-items:center;justify-content:center;
- padding:18px;opacity:0;visibility:hidden;
- transition:opacity .2s ease,visibility .2s ease;
+.back-btn{
+ background:#fff;border:1px solid var(--border);color:var(--navy);
+ border-radius:10px;padding:9px 12px;font-size:13px;
 }
-.message-context-overlay.active{opacity:1;visibility:visible}
-.message-context-content{
- width:min(100%,390px);display:flex;flex-direction:column;
- gap:12px;transform:translateY(18px) scale(.97);
- transition:transform .22s cubic-bezier(.2,.8,.2,1);
+.space-banner{
+ background:linear-gradient(125deg,#102b50,#1e4d86);
+ border-radius:19px;color:#fff;padding:20px;margin-bottom:18px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-.message-context-overlay.active .message-context-content{
- transform:translateY(0) scale(1);
+.space-banner h2{margin:0 0 7px;font-size:20px}
+.space-banner p{margin:0;color:#dbeafe;font-size:12px;line-height:1.7}
+.space-banner .space-icon{
+ background:#ffffff20;color:white;margin:0;width:55px;height:55px;
 }
-.message-context-preview{
- display:flex;justify-content:center;align-items:center;
- padding:12px 0;pointer-events:none;min-height:60px;
+.member-btn{
+ background:#fff;color:#1d4ed8;border-radius:10px;
+ padding:10px 13px;font-weight:bold;font-size:12px;white-space:nowrap;
 }
-.message-context-preview .message{
- max-width:85%;box-shadow:0 12px 35px #0008;
- outline:1px solid #ffffff30;max-height:45vh;overflow:hidden;
+.composer{
+ background:#fff;border:1px solid var(--border);
+ border-radius:18px;padding:16px;margin-bottom:20px;
 }
-.message-context-preview .message-image{
- max-width:240px;max-height:35vh;object-fit:contain;
+.composer-top{display:flex;gap:11px;align-items:center;margin-bottom:13px}
+.avatar{
+ width:43px;height:43px;min-width:43px;border-radius:50%;
+ object-fit:cover;background:#e7edf5;
 }
-.context-audio-preview{
- background:#202b40;color:#dbeafe;border:1px solid #49648d;
- padding:15px 20px;border-radius:16px;font-size:14px;
+textarea{
+ width:100%;min-height:85px;resize:vertical;
+ border:1px solid var(--border);border-radius:13px;
+ padding:12px;font:inherit;outline:none;line-height:1.8;background:#fafbfd;
 }
-.message-reactions{
- display:flex;align-items:center;justify-content:space-around;
- gap:5px;padding:12px 9px;border:1px solid #ffffff16;
- border-radius:25px;background:#25262c;box-shadow:0 10px 35px #0005;
- direction:ltr;
+textarea:focus,input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb12}
+.composer-tools{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin-top:12px;flex-wrap:wrap;
 }
-.message-reactions button{
- width:42px;height:42px;border:0;border-radius:50%;
- background:transparent;font-size:25px;display:grid;place-items:center;
- transition:transform .15s,background .15s;
+.upload-label{
+ display:inline-flex;align-items:center;gap:7px;
+ background:#eff6ff;color:#1d4ed8;padding:10px 13px;
+ border-radius:11px;font-size:13px;cursor:pointer;
 }
-.message-reactions button:active{transform:scale(1.2);background:#ffffff18}
-.message-actions-sheet{
- background:#202127;border:1px solid #ffffff15;
- border-radius:20px;padding:7px;box-shadow:0 15px 45px #0007;overflow:hidden;
+#imageInput{display:none}
+.preview-wrap{display:none;margin-top:12px;position:relative}
+.preview-wrap img{
+ width:100%;max-height:260px;object-fit:contain;
+ border-radius:13px;background:#f1f5f9;
 }
-.message-action{
- width:100%;min-height:51px;padding:0 15px;border:0;
- border-radius:12px;background:transparent;color:#f4f5f8;
- display:flex;align-items:center;gap:13px;text-align:right;
- font-size:14px;font-weight:600;
+.remove-preview{
+ position:absolute;top:8px;left:8px;background:#172b46;
+ color:white;border-radius:50%;width:30px;height:30px;
 }
-.message-action:active{background:#ffffff12}
-.message-action-icon{
- width:32px;height:32px;display:grid;place-items:center;
- border-radius:10px;background:#ffffff0d;font-size:17px;
+.feed-heading{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
+.feed-heading h3{margin:0;font-size:17px}
+.post{
+ overflow:hidden;margin-bottom:16px;box-shadow:0 4px 18px #102b5008;
 }
-.message-action.danger{color:#ff6b78}
-.message-action.danger .message-action-icon{background:#ff45551c}
-.message-action-divider{height:1px;background:#ffffff13;margin:5px 8px}
-.message-context-close{
- width:100%;height:48px;border:1px solid #ffffff16;
- border-radius:15px;background:#292a30;color:#e5e7eb;
- font-size:14px;font-weight:700;
+.post-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;padding:14px 15px 9px;
 }
-.message-context-close:active{background:#383941}
-.context-hint{
- color:#aeb5c4;text-align:center;font-size:10px;
- margin-top:-5px;
+.actor{display:flex;align-items:center;gap:10px;min-width:0}
+.actor-info{min-width:0}
+.actor-name{
+ font-weight:750;color:var(--text);text-decoration:none;font-size:14px;
 }
-.message-context-toast{
- position:fixed;z-index:500;bottom:100px;left:50%;
- transform:translateX(-50%) translateY(15px);
- background:#292a30;color:white;border:1px solid #ffffff20;
- border-radius:25px;padding:11px 18px;font-size:12px;
- box-shadow:0 8px 25px #0005;opacity:0;visibility:hidden;
- transition:.2s;white-space:nowrap;pointer-events:none;
+.actor-name:hover{color:var(--blue)}
+.verified{color:#2563eb}
+.post-date{font-size:11px;color:#9aa4b2;margin-top:5px}
+.more-btn{background:#f4f6f9;color:#64748b;border-radius:9px;padding:8px 11px;font-size:12px}
+.space-tag{
+ display:inline-flex;align-items:center;gap:5px;
+ margin:4px 16px 5px;background:#eff6ff;color:#1d4ed8;
+ border-radius:8px;padding:5px 9px;font-size:11px;
 }
-.message-context-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
-
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;align-items:center;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -5px 25px #102b4608}
-.nav-item{position:relative;color:#8995a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:600;text-decoration:none;flex:1;min-width:0;padding:6px 0;border-radius:13px}
-.nav-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto}
-.nav-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav-item.active{color:var(--blue);background:#eff6ff}
-.nav-item.active .nav-icon svg{stroke-width:2.4}
-.nav-label{white-space:nowrap;letter-spacing:-.2px}
-@media(max-width:380px){.nav-item{font-size:8px;gap:3px}.nav-icon{width:22px;height:22px}.nav-icon svg{width:20px;height:20px}}
-
+.post-content{
+ white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;
+ font-size:15px;padding:8px 17px 15px;
+}
+.post-image{display:block;width:100%;max-height:540px;object-fit:contain;background:#f4f6f9}
+.post-stats{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;flex-wrap:wrap;color:#778397;font-size:12px;padding:12px 15px 10px;
+}
+.heart-dot{color:var(--red);font-size:17px}
+.post-actions{
+ display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ border-top:1px solid var(--border);margin:0 10px;padding:5px 0;
+}
+.action-btn{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;background:transparent;color:#667085;padding:9px 2px;
+ border-radius:10px;min-width:0;
+}
+.action-btn:hover{background:#f7f8fa}
+.action-btn .symbol{font-size:24px;line-height:1.2}
+.action-btn small{font-size:10px;color:#8a94a3}
+.action-btn.liked,.action-btn.liked .symbol{color:var(--red)}
+.action-btn.saved,.action-btn.reposted{color:var(--blue)}
+.comments-area{display:none;border-top:1px solid var(--border);margin:0 15px;padding:13px 0 15px}
+.comment-row{display:flex;gap:9px;margin:12px 0;align-items:flex-start}
+.comment-body{flex:1;background:#f5f7fa;border-radius:13px;padding:10px 12px;min-width:0}
+.comment-author{font-size:13px;font-weight:bold;text-decoration:none;color:var(--text)}
+.comment-text{font-size:13px;line-height:1.7;overflow-wrap:anywhere;margin-top:5px;white-space:pre-wrap}
+.comment-date{font-size:10px;color:#94a3b8;margin-top:5px}
+.delete-comment{color:#dc2626;background:transparent;font-size:11px;padding:5px}
+.comment-form{display:flex;gap:8px;margin-top:12px}
+.comment-form input{
+ flex:1;min-width:0;border:1px solid var(--border);
+ border-radius:11px;padding:11px;font:inherit;outline:none;
+}
+.comment-form button{background:var(--blue);color:white;border-radius:10px;padding:0 15px;font-weight:bold}
+.empty,.status{
+ padding:30px 15px;text-align:center;color:var(--muted);line-height:1.9;
+}
+.empty-icon{font-size:35px;margin-bottom:10px}
+.modal-backdrop{
+ position:fixed;inset:0;background:#0f172a88;z-index:60;
+ display:none;align-items:center;justify-content:center;padding:15px;
+}
+.modal{
+ background:#fff;border-radius:19px;padding:20px;width:100%;
+ max-width:440px;box-shadow:0 20px 70px #0003;
+}
+.modal h3{margin:0 0 8px}
+.modal input,.modal textarea,.modal select{
+ width:100%;border:1px solid var(--border);border-radius:11px;
+ padding:12px;margin-top:10px;outline:none;background:#fafbfd;
+}
+.modal textarea{min-height:85px}
+.modal-actions{display:flex;gap:9px;margin-top:14px}
+.modal-actions button{flex:1}
+.toast{
+ position:fixed;bottom:82px;left:50%;transform:translateX(-50%);
+ background:#102b50;color:white;padding:12px 18px;border-radius:12px;
+ z-index:80;display:none;font-size:13px;max-width:90%;text-align:center;
+}
+.bottom-nav{
+ display:flex;justify-content:space-around;position:fixed;
+ bottom:0;left:0;right:0;background:#fff;
+ border-top:1px solid var(--border);padding:8px 3px;z-index:20;
+}
+.bottom-nav a{
+ text-decoration:none;color:#7b8797;font-size:10px;
+ text-align:center;line-height:1.5;flex:1;
+ display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.bottom-nav svg{width:21px;height:21px}
+.bottom-nav a.active{color:var(--blue);font-weight:bold}
+@media(max-width:850px){
+ .spaces-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media(max-width:700px){
- body{padding-bottom:82px}
- .container{padding:12px 8px}
- .page-title,.page-subtitle{display:none}
- .layout{display:block}
- .panel{border-radius:15px}
- .chat-panel{display:none;min-height:calc(100dvh - 165px);height:calc(100dvh - 165px);border-radius:0;border-left:0;border-right:0}
- .layout.chat-open .list-panel{display:none}
- .layout.chat-open .chat-panel{display:flex}
- .back-button{display:block}
- .messages-area{flex:1;min-height:0;max-height:none;padding:15px 10px}
- .chat-form{padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
- .message{max-width:82%;font-size:14px}
- .message-image{max-width:235px;max-height:320px}
-
- /* تثبيت عرض فقاعة الصوت على الهاتف */
- .message.media-message.audio-bubble{
-  width:168px;
-  max-width:min(168px,82%);
-  flex:0 0 auto;
-  padding:2px 3px;
- }
-
- .audio-message{
-  width:100%;
-  max-width:100%;
-  min-width:0;
-  min-height:38px;
-  padding:0;
- }
-
- .conversation-list{max-height:none}
- .conversation-item{padding:13px}
- .message-context-content{width:min(100%,360px)}
- .message-reactions button{width:39px;height:39px;font-size:23px}
+ .layout{display:block;margin:16px auto}
+ .sidebar{display:none}
+ header{padding:13px 14px}
+ .page-heading h2{font-size:19px}
+ .spaces-grid{gap:10px}
+ .space-card{padding:13px}
+ .space-description{min-height:55px}
+ .space-banner{padding:16px}
+ .space-banner h2{font-size:17px}
+ .composer{padding:13px}
+ .post-head{padding:13px 13px 8px}
+ .post-content{padding:8px 14px 13px;font-size:14px}
+ .post-stats{padding:11px 13px 9px}
+ .action-btn .symbol{font-size:22px}
+ .action-btn small{font-size:9px}
 }
-@media(min-width:701px){
- .bottom-nav{max-width:650px;left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:calc(100% - 30px);border:1px solid var(--border);border-radius:20px;padding:9px;box-shadow:0 8px 35px #102b4620}
+@media(max-width:370px){
+ .spaces-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 
 <body>
 <header>
- <div class="logo">🎓 CAMPUS ONE</div>
- <div class="header-actions">
-  <button class="icon-button" aria-label="الإشعارات" onclick="location.href='notifications.html'">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>
-  </button>
-  <button class="icon-button" aria-label="حسابي" onclick="location.href='student.html'">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
-  </button>
+ <div>
+  <div class="logo">CAMPUS ONE</div>
+  <div class="header-sub">المجتمع الجامعي</div>
  </div>
+ <a class="header-btn" href="notifications.html">الإشعارات</a>
 </header>
 
-<main class="container">
- <h1 class="page-title">الرسائل الخاصة</h1>
- <p class="page-subtitle">تواصل مع زملائك في CAMPUS ONE</p>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-card">
+   <div class="side-title">مساحة الطالب</div>
+   <a class="side-link" href="dashboard.html">⌂ الرئيسية</a>
+   <a class="side-link active" href="community.html">◈ المجتمع</a>
+   <a class="side-link" href="search.html">⌕ البحث عن الطلاب</a>
+   <a class="side-link" href="messages.html">✉ الرسائل</a>
+   <a class="side-link" href="notifications.html">♧ الإشعارات</a>
+   <a class="side-link" href="student.html">◉ ملفي الشخصي</a>
+  </div>
+ </aside>
 
- <div class="layout" id="layout">
-  <section class="panel list-panel">
-   <div class="panel-header"><h2>المحادثات</h2><span style="color:#2563eb;font-size:12px">رسائلك</span></div>
+ <main class="main">
 
-   <div class="notes-section">
-    <div class="notes-heading">
-     <strong>✨ ملاحظات الأصدقاء</strong>
-     <button id="addNoteButton">＋ أضف ملاحظة</button>
+  <!-- دليل المساحات -->
+  <section id="directoryView">
+   <div class="page-heading">
+    <div>
+     <h2>المجتمع الجامعي</h2>
+     <div class="muted">اكتشف المساحات، وانضم إلى المجتمعات التي تهمك</div>
     </div>
-    <div id="notesList" class="notes-list">
-     <div class="note-empty">جارٍ تحميل الملاحظات...</div>
-    </div>
+    <button class="secondary" id="requestSpaceBtn">＋ اقترح مساحة</button>
    </div>
 
-   <div class="search-area"><input id="studentSearch" class="search-input" type="search" placeholder="ابحث عن طالب لبدء محادثة..." autocomplete="off"></div>
-   <div id="searchResults" class="search-results hidden"></div>
-   <div id="conversationList" class="conversation-list"><div class="empty">جارٍ تحميل المحادثات...</div></div>
+   <div class="section-heading">
+    <h3>استكشف المساحات</h3>
+    <span class="muted" id="spacesCount">جارٍ التحميل...</span>
+   </div>
+
+   <div id="spacesGrid" class="spaces-grid">
+    <div class="status">جارٍ تحميل المساحات...</div>
+   </div>
+
+   <div id="myPendingSection" class="hidden">
+    <div class="section-heading">
+     <h3>اقتراحاتي قيد المراجعة</h3>
+    </div>
+    <div id="pendingSpaces" class="pending-list"></div>
+   </div>
   </section>
 
-  <section class="panel chat-panel">
-   <div class="chat-header">
-    <button id="backButton" class="back-button">‹</button>
-    <div id="chatAvatar" class="avatar">C</div>
-    <div class="chat-header-info">
-     <div id="chatName" class="chat-header-name">الرسائل</div>
-     <div id="chatStatus" class="chat-header-status">اختر محادثة للبدء</div>
-    </div>
+  <!-- داخل المساحة -->
+  <section id="spaceView" class="hidden">
+   <div class="page-heading">
+    <button class="back-btn" id="backToDirectory">← كل المساحات</button>
+    <button class="ghost" id="refreshBtn">↻ تحديث</button>
    </div>
 
-   <div id="partnerNote" class="chat-note hidden"></div>
-
-   <div id="chatPlaceholder" class="chat-placeholder">
-    <div class="placeholder-icon">
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/></svg>
+   <div class="space-banner">
+    <div style="display:flex;align-items:center;gap:13px;min-width:0">
+     <div class="space-icon" id="activeSpaceIcon"></div>
+     <div>
+      <h2 id="activeSpaceName"></h2>
+      <p id="activeSpaceDescription"></p>
+     </div>
     </div>
-    <h3>محادثاتك الجامعية</h3>
-    <p>اختر محادثة من القائمة أو ابحث عن طالب لبدء محادثة جديدة.</p>
+    <button class="member-btn" id="joinSpaceBtn">＋ انضمام</button>
    </div>
 
-   <div id="messagesArea" class="messages-area hidden"></div>
-
-   <form id="messageForm" class="chat-form hidden">
-    <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
-    <div class="message-input-wrap">
-     <button type="button" id="imageButton" class="action-button" aria-label="إرسال صورة">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-     </button>
-     <input id="messageInput" type="text" maxlength="5000" placeholder="Message..." autocomplete="off">
-     <span id="recordingLabel" class="recording-label hidden">جارٍ التسجيل...</span>
-     <button type="button" id="recordButton" class="action-button" aria-label="تسجيل صوت">
-      <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
-     </button>
+   <section class="composer" id="composer">
+    <div class="composer-top">
+     <img class="avatar" id="myAvatar" alt="">
+     <div>
+      <strong id="myName">مرحباً بك</strong>
+      <div class="muted">شارك منشوراً مع أعضاء هذه المساحة</div>
+     </div>
     </div>
-    <button id="sendButton" class="send-button" type="submit" aria-label="إرسال">➤</button>
-   </form>
+
+    <textarea id="postText" maxlength="5000" placeholder="ماذا تريد أن تشارك مع أعضاء المساحة؟"></textarea>
+
+    <div class="preview-wrap" id="previewWrap">
+     <button class="remove-preview" id="removePreview" type="button">×</button>
+     <img id="previewImage" alt="معاينة الصورة">
+    </div>
+
+    <div class="composer-tools">
+     <label class="upload-label" for="imageInput">＋ إضافة صورة</label>
+     <input id="imageInput" type="file" accept="image/jpeg,image/png,image/webp">
+     <button class="primary" id="publishBtn">نشر في المساحة</button>
+    </div>
+    <div class="muted" style="margin-top:8px">يمكنك نشر نص أو صورة. الحد الأقصى للصورة 5 ميغابايت.</div>
+   </section>
+
+   <div class="feed-heading">
+    <h3>منشورات المساحة</h3>
+    <span class="muted">الأحدث أولاً</span>
+   </div>
+   <div id="feed" class="status">جارٍ تحميل المنشورات...</div>
   </section>
- </div>
-</main>
 
-<div id="noteModal" class="note-modal hidden">
- <div class="note-dialog">
-  <h3>ملاحظتك الجديدة ✨</h3>
-  <p>اكتب شيئًا قصيرًا ليظهر لأصدقائك لمدة 24 ساعة.</p>
-  <textarea id="noteContent" maxlength="80" placeholder="بماذا تفكر؟"></textarea>
-  <div class="emoji-picker" id="emojiPicker">
-   <button type="button" class="emoji-choice active">💙</button>
-   <button type="button" class="emoji-choice">📚</button>
-   <button type="button" class="emoji-choice">☕</button>
-   <button type="button" class="emoji-choice">🎓</button>
-   <button type="button" class="emoji-choice">✨</button>
-   <button type="button" class="emoji-choice">🔥</button>
-   <button type="button" class="emoji-choice">🌙</button>
-   <button type="button" class="emoji-choice">😊</button>
-  </div>
-  <div class="note-actions">
-   <button type="button" id="saveNoteButton" class="note-save">نشر الملاحظة</button>
-   <button type="button" id="cancelNoteButton" class="note-cancel">إلغاء</button>
-  </div>
-  <div id="deleteNoteArea" class="note-actions hidden">
-   <button type="button" id="deleteNoteButton" class="note-delete">حذف ملاحظتي الحالية</button>
-  </div>
- </div>
+ </main>
 </div>
 
-<div id="mediaModal" class="media-modal hidden">
- <div class="media-dialog">
-  <h3>معاينة الصورة</h3>
-  <img id="imagePreview" alt="معاينة الصورة">
-  <div class="media-actions">
-   <button type="button" id="sendImageButton" class="media-send">إرسال الصورة</button>
-   <button type="button" id="cancelImageButton" class="media-cancel">إلغاء</button>
-  </div>
- </div>
-</div>
-
-<div id="imageViewer" class="media-modal hidden">
- <img id="viewerImage" alt="الصورة" style="max-width:100%;max-height:90vh;object-fit:contain;border-radius:12px">
-</div>
-
-<!-- قائمة خيارات الرسالة -->
-<div id="messageContextOverlay" class="message-context-overlay" aria-hidden="true">
- <div class="message-context-content">
-  <div id="messageContextPreview" class="message-context-preview"></div>
-
-  <div class="message-reactions">
-   <button type="button" data-reaction="❤️" aria-label="قلب">❤️</button>
-   <button type="button" data-reaction="😂" aria-label="ضحك">😂</button>
-   <button type="button" data-reaction="😮" aria-label="اندهاش">😮</button>
-   <button type="button" data-reaction="😢" aria-label="حزن">😢</button>
-   <button type="button" data-reaction="👍" aria-label="إعجاب">👍</button>
-   <button type="button" data-reaction="🔥" aria-label="نار">🔥</button>
-  </div>
-
-  <div class="message-actions-sheet">
-   <button type="button" class="message-action" id="contextCopy">
-    <span class="message-action-icon">📋</span>
-    <span>نسخ الرسالة</span>
-   </button>
-   <div class="message-action-divider"></div>
-   <button type="button" class="message-action danger" id="contextDelete">
-    <span class="message-action-icon">🗑️</span>
-    <span id="contextDeleteLabel">حذف الرسالة</span>
-   </button>
-  </div>
-
-  <div class="context-hint">اضغط على أحد الخيارات لتنفيذه</div>
-  <button type="button" id="contextClose" class="message-context-close">إلغاء</button>
- </div>
-</div>
-
-<div id="messageContextToast" class="message-context-toast"></div>
-
-<nav class="bottom-nav" aria-label="التنقل الرئيسي">
- <a class="nav-item" href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span class="nav-label">الرئيسية</span></a>
- <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-label">المجتمع</span></a>
- <a class="nav-item" href="search.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="nav-label">البحث</span></a>
- <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="nav-label">إضافة منشور</span></a>
- <a class="nav-item active" href="messages.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="nav-label">الرسائل</span></a>
- <a class="nav-item" href="notifications.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span class="nav-label">الإشعارات</span></a>
- <a class="nav-item" href="student.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span class="nav-label">حسابي</span></a>
+<nav class="bottom-nav">
+ <a href="dashboard.html">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+  الرئيسية
+ </a>
+ <a href="community.html" class="active">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5a3.5 3.5 0 0 1 0 7m2 2a5.5 5.5 0 0 1 3.5 5.1V20"/></svg>
+  المجتمع
+ </a>
+ <a href="search.html">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+  البحث
+ </a>
+ <a href="messages.html">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H9l-5 4z"/></svg>
+  الرسائل
+ </a>
+ <a href="notifications.html">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+  الإشعارات
+ </a>
+ <a href="student.html">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+  حسابي
+ </a>
 </nav>
 
+<!-- نافذة اقتراح مساحة -->
+<div class="modal-backdrop" id="requestModal">
+ <div class="modal">
+  <h3>اقتراح مساحة جديدة</h3>
+  <div class="muted">اقترح مجتمعاً جامعياً غير موجود. ستراجعه الإدارة قبل نشره.</div>
+
+  <input id="spaceNameInput" maxlength="80" placeholder="اسم المساحة">
+  <select id="spaceCategoryInput">
+   <option value="">اختر تصنيف المساحة</option>
+   <option value="club">الأندية الطلابية</option>
+   <option value="organization">المنظمات الطلابية</option>
+   <option value="university">الجامعات</option>
+   <option value="residence">الإقامات الجامعية</option>
+   <option value="students">مجتمع طلابي</option>
+   <option value="study">الدراسة والمراجعة</option>
+   <option value="events">الفعاليات</option>
+   <option value="initiatives">المبادرات</option>
+   <option value="marketplace">السوق الطلابي</option>
+   <option value="opportunities">الفرص الطلابية</option>
+   <option value="lost_found">المفقودات والموجودات</option>
+   <option value="transport">النقل الطلابي</option>
+  </select>
+  <textarea id="spaceDescriptionInput" maxlength="500" placeholder="اشرح هدف المساحة وما الذي سيستفيده الطلاب منها"></textarea>
+
+  <div class="modal-actions">
+   <button class="ghost" id="cancelRequest">إلغاء</button>
+   <button class="primary" id="submitRequest">إرسال الاقتراح</button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script type="module">
-import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const supabase=createClient(
- 'https://rpvoajlzkoynimfowzgl.supabase.co',
- 'sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552'
-);
-
+const SUPABASE_URL='https://rpvoajlzkoynimfowzgl.supabase.co';
+const SUPABASE_KEY='sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-const PAGE_SIZE=10;
-const MEDIA_BUCKET='message-media';
-const MAX_MEDIA_SIZE=20*1024*1024;
 
 let currentUser=null;
-let currentConversation=null;
-let currentPartner=null;
-let messageChannel=null;
-let presenceChannel=null;
-let notesChannel=null;
-let searchTimer=null;
-let profilesMap=new Map();
-let conversationsData=[];
-let typingTimer=null;
-let remoteTypingTimer=null;
-let lastTypingSent=0;
-let selectedEmoji='💙';
-let myNote=null;
-let notesMap=new Map();
-let presenceUsers=new Set();
-let loadedMessages=[];
-let oldestMessageTime=null;
-let loadingOlder=false;
-let hasMoreMessages=false;
-let loadingInitialMessages=false;
-let selectedImageFile=null;
-let mediaRecorder=null;
-let audioChunks=[];
-let recordingStream=null;
-let isRecording=false;
-let renderingToken=0;
-let signedUrlCache=new Map();
+let myProfile=null;
+let selectedImage=null;
+let profiles={};
+let spaces=[];
+let activeSpace=null;
+let memberIds=new Set();
 
-let selectedContextMessage=null;
-let longPressTimer=null;
-let longPressTriggered=false;
-let contextToastTimer=null;
+const categoryNames={
+ club:'الأندية الطلابية',
+ organization:'المنظمات الطلابية',
+ university:'الجامعات',
+ residence:'الإقامات الجامعية',
+ students:'مجتمع طلابي',
+ study:'الدراسة والمراجعة',
+ events:'الفعاليات',
+ initiatives:'المبادرات',
+ marketplace:'السوق الطلابي',
+ opportunities:'الفرص الطلابية',
+ lost_found:'المفقودات والموجودات',
+ transport:'النقل الطلابي'
+};
 
-function escapeHTML(value){
- return String(value??'').replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+const icons={
+ club:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 14.5 8l5.5.8-4 3.9.9 5.5-4.9-2.6L7.1 18.2l.9-5.5-4-3.9L9.5 8z"/></svg>',
+ organization:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="17" r="2.5"/><circle cx="19" cy="17" r="2.5"/><path d="M10 9.5 6.5 14.5m7.5-5 3.5 5"/></svg>',
+ university:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-6 10 6-10 6zM5 11v7m4-5v5m6-5v5m4-7v7M3 21h18"/></svg>',
+ residence:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5l8-3 8 3v16M8 8h2m4 0h2M8 12h2m4 0h2M10 21v-5h4v5"/></svg>',
+ students:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0m1-5a5 5 0 0 1 5 5"/></svg>',
+ study:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 4.5v16.5M8 7h8m-8 4h8"/></svg>',
+ events:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h4"/></svg>',
+ initiatives:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM9 22h6m-3-19v3m-8 4h3m13 0h-3"/></svg>',
+ marketplace:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h18l-2-6H5zM5 9v12h14V9M9 21v-7h6v7"/></svg>',
+ opportunities:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3m-13 5h18m-11 0v2h4v-2"/></svg>',
+ lost_found:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 9a2.5 2.5 0 1 1 4.5 1.5c-1 1-2 1-2 2.5m0 3h.01"/></svg>',
+ transport:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v11M3 17h18l-2 3H5z"/><path d="M7 8h10M7 12h10M7 17v-1m10 1v-1"/></svg>'
+};
+
+function toast(message){
+ const box=$('toast');
+ box.textContent=message;
+ box.style.display='block';
+ clearTimeout(toast.timer);
+ toast.timer=setTimeout(()=>box.style.display='none',3000);
 }
 
-function initials(name){
- return String(name||'ط').trim().charAt(0).toUpperCase()||'ط';
+function dateText(value){
+ if(!value)return '';
+ return new Date(value).toLocaleString('ar-DZ',{dateStyle:'medium',timeStyle:'short'});
 }
 
-function formatTime(value){
- const date=new Date(value);
- return Number.isNaN(date.getTime())?'':date.toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'});
+async function signedImage(path){
+ if(!path)return null;
+ const {data,error}=await supabase.storage.from('community-media').createSignedUrl(path,3600);
+ if(error)return null;
+ return data?.signedUrl||null;
 }
 
-function formatAudioTime(seconds){
- if(!Number.isFinite(seconds))return '0:00';
- const minutes=Math.floor(seconds/60);
- const remaining=Math.floor(seconds%60);
- return minutes+':'+String(remaining).padStart(2,'0');
+function makeAvatar(profile,size=43){
+ const img=document.createElement('img');
+ img.className='avatar';
+ img.style.width=size+'px';
+ img.style.height=size+'px';
+ img.style.minWidth=size+'px';
+ img.alt='الصورة الشخصية';
+ if(profile?.profile_avatar_path){
+  signedImage(profile.profile_avatar_path).then(url=>{if(url)img.src=url});
+ }
+ img.onerror=()=>{img.style.display='none'};
+ return img;
 }
 
-/* تحميل بيانات الطلبة */
-async function loadPublicProfiles(){
+function profileLink(profile){
+ const link=document.createElement('a');
+ link.className='actor-name';
+ link.href='student.html?user='+encodeURIComponent(profile.id);
+ link.textContent=profile.full_name||'طالب';
+ if(profile.verification_status==='approved'){
+  const check=document.createElement('span');
+  check.className='verified';
+  check.textContent=' ✓';
+  link.appendChild(check);
+ }
+ return link;
+}
+
+async function loadProfiles(ids){
+ const unique=[...new Set((ids||[]).filter(Boolean))];
+ if(!unique.length)return;
  const {data,error}=await supabase.rpc('get_public_profiles');
  if(error){console.error(error);return}
- profilesMap=new Map((data||[]).map(p=>[p.id,p]));
+ for(const p of(data||[]))profiles[p.id]=p;
+ if(myProfile)profiles[currentUser.id]=myProfile;
 }
 
-/* الملاحظات */
-async function loadNotes(){
- const {data,error}=await supabase.from('user_notes')
-  .select('id,user_id,content,emoji,created_at,expires_at')
-  .gt('expires_at',new Date().toISOString())
-  .order('created_at',{ascending:false});
+async function start(){
+ const {data,error}=await supabase.auth.getUser();
+ if(error||!data.user){
+  $('spacesGrid').textContent='يجب تسجيل الدخول أولاً.';
+  $('requestSpaceBtn').disabled=true;
+  return;
+ }
+ currentUser=data.user;
 
- if(error){
-  console.error('Notes loading error:',error);
-  $('notesList').innerHTML='<div class="note-empty">تعذر تحميل الملاحظات.</div>';
+ const {data:profile,error:profileError}=await supabase
+  .from('profiles')
+  .select('id,full_name,role,verification_status,profile_avatar_path')
+  .eq('id',currentUser.id)
+  .maybeSingle();
+
+ if(profileError||!profile){
+  $('spacesGrid').textContent='تعذر تحميل حسابك.';
+  return;
+ }
+ myProfile=profile;
+ profiles[currentUser.id]=profile;
+
+ const approved=profile.verification_status==='approved'||profile.role==='admin';
+ if(!approved){
+  $('spacesGrid').innerHTML='<div class="empty">حسابك قيد المراجعة. ستتمكن من استخدام المجتمع بعد توثيق حسابك.</div>';
+  $('requestSpaceBtn').disabled=true;
   return;
  }
 
- notesMap=new Map();
- (data||[]).forEach(note=>{
-  if(!notesMap.has(note.user_id))notesMap.set(note.user_id,note);
- });
-
- myNote=notesMap.get(currentUser.id)||null;
- renderNotes();
- renderPartnerNote();
-}
-
-function renderNotes(){
- const list=$('notesList');
- const entries=[...notesMap.values()].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-
- if(!entries.length){
-  list.innerHTML='<div class="note-empty">لا توجد ملاحظات بعد. أضف أول ملاحظة!</div>';
-  return;
+ $('myName').textContent=profile.full_name||'طالب CAMPUS ONE';
+ if(profile.profile_avatar_path){
+  const url=await signedImage(profile.profile_avatar_path);
+  if(url)$('myAvatar').src=url;
  }
 
- list.innerHTML=entries.map(note=>{
-  const profile=profilesMap.get(note.user_id)||{};
-  const name=note.user_id===currentUser.id?'ملاحظتي':(profile.full_name||'طالب');
-  const own=note.user_id===currentUser.id;
+ await loadSpaces();
 
-  return `<div class="note-item ${own?'note-own':''}" data-note-user="${note.user_id}">
-   <div class="note-avatar-wrap">
-    <div class="note-avatar">${escapeHTML(initials(profile.full_name||name))}</div>
-    <div class="note-bubble">${escapeHTML(note.emoji||'💙')} ${escapeHTML(note.content)}</div>
-   </div>
-   <div class="note-name">${escapeHTML(name)}</div>
-  </div>`;
- }).join('');
-
- list.querySelectorAll('.note-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-   const id=item.dataset.noteUser;
-   if(id===currentUser.id)openNoteModal();
-   else{
-    const note=notesMap.get(id);
-    if(note)alert((note.emoji||'💙')+' '+note.content);
-   }
-  });
- });
-}
-
-function renderPartnerNote(){
- if(!currentPartner)return;
- const note=notesMap.get(currentPartner.id);
- const box=$('partnerNote');
-
- if(!note){
-  box.classList.add('hidden');
-  box.textContent='';
-  return;
- }
-
- box.innerHTML='<strong>'+escapeHTML(note.emoji||'💙')+'</strong>'+escapeHTML(note.content);
- box.classList.remove('hidden');
-}
-
-function openNoteModal(){
- $('noteContent').value=myNote?.content||'';
- selectedEmoji=myNote?.emoji||'💙';
- document.querySelectorAll('.emoji-choice').forEach(button=>{
-  button.classList.toggle('active',button.textContent===selectedEmoji);
- });
- $('deleteNoteArea').classList.toggle('hidden',!myNote);
- $('noteModal').classList.remove('hidden');
-}
-
-function closeNoteModal(){$('noteModal').classList.add('hidden')}
-
-async function saveNote(){
- const content=$('noteContent').value.trim();
- if(!content){alert('اكتب ملاحظة أولاً.');return}
-
- $('saveNoteButton').disabled=true;
- $('saveNoteButton').textContent='جارٍ النشر...';
-
- try{
-  const now=new Date();
-  const expires=new Date(now.getTime()+24*60*60*1000);
-  let result;
-
-  if(myNote){
-   result=await supabase.from('user_notes').update({
-    content,emoji:selectedEmoji,
-    created_at:now.toISOString(),
-    expires_at:expires.toISOString()
-   }).eq('id',myNote.id).eq('user_id',currentUser.id).select('id').maybeSingle();
-
-   if(result.error)throw result.error;
-   if(!result.data)throw new Error('لم يتم تحديث الملاحظة.');
-  }else{
-   result=await supabase.from('user_notes').insert({
-    user_id:currentUser.id,content,emoji:selectedEmoji,
-    created_at:now.toISOString(),expires_at:expires.toISOString()
-   });
-   if(result.error)throw result.error;
-  }
-
-  closeNoteModal();
-  await loadNotes();
- }catch(error){
-  console.error(error);
-  alert('تعذر نشر الملاحظة:\n'+(error.message||'خطأ غير معروف')+'\nCode: '+(error.code||'غير متوفر'));
- }finally{
-  $('saveNoteButton').disabled=false;
-  $('saveNoteButton').textContent='نشر الملاحظة';
+ const params=new URLSearchParams(location.search);
+ const requestedSpace=params.get('space');
+ if(requestedSpace){
+  const match=spaces.find(s=>s.id===requestedSpace&&s.status==='approved');
+  if(match)await openSpace(match);
  }
 }
 
-async function deleteNote(){
- if(!myNote||!confirm('هل تريد حذف ملاحظتك؟'))return;
- $('deleteNoteButton').disabled=true;
+async function loadSpaces(){
+ $('spacesGrid').innerHTML='<div class="status">جارٍ تحميل المساحات...</div>';
 
- const {error}=await supabase.from('user_notes').delete()
-  .eq('id',myNote.id).eq('user_id',currentUser.id);
-
- $('deleteNoteButton').disabled=false;
- if(error){alert('تعذر حذف الملاحظة:\n'+error.message);return}
- closeNoteModal();
- await loadNotes();
-}
-
-/* الحضور والاتصال */
-function startPresence(){
- presenceChannel=supabase.channel('campus-presence',{
-  config:{presence:{key:currentUser.id}}
- });
-
- presenceChannel
-  .on('presence',{event:'sync'},()=>{
-   presenceUsers=new Set(Object.keys(presenceChannel.presenceState()));
-   updateChatPresence();
-  })
-  .subscribe(async status=>{
-   if(status==='SUBSCRIBED'){
-    await presenceChannel.track({user_id:currentUser.id,online_at:new Date().toISOString()});
-   }
-  });
-}
-
-function updateChatPresence(){
- if(!currentPartner||$('chatStatus').textContent==='يكتب الآن...')return;
- $('chatStatus').innerHTML=presenceUsers.has(currentPartner.id)
-  ?'<span class="online-dot"></span>متصل الآن'
-  :'غير متصل';
-}
-
-/* المحادثات */
-function getPartner(conversation){
- const id=conversation.user_one===currentUser.id?conversation.user_two:conversation.user_one;
- return profilesMap.get(id)||{id,full_name:'طالب CAMPUS ONE',username:''};
-}
-
-async function loadConversations(){
- $('conversationList').innerHTML='<div class="empty">جارٍ تحميل المحادثات...</div>';
-
- const {data,error}=await supabase.from('conversations')
-  .select('id,user_one,user_two,created_at,last_message_at')
-  .or(`user_one.eq.${currentUser.id},user_two.eq.${currentUser.id}`)
-  .order('last_message_at',{ascending:false});
+ const {data,error}=await supabase
+  .from('community_spaces')
+  .select('id,name,category,description,created_by,status,created_at')
+  .order('name',{ascending:true});
 
  if(error){
   console.error(error);
-  $('conversationList').innerHTML='<div class="empty">تعذر تحميل المحادثات.</div>';
+  $('spacesGrid').innerHTML='<div class="empty">تعذر تحميل المساحات. حاول تحديث الصفحة.</div>';
   return;
  }
 
- conversationsData=data||[];
- if(!conversationsData.length){
-  $('conversationList').innerHTML='<div class="empty">لا توجد محادثات بعد.<br>ابحث عن طالب وابدأ أول محادثة.</div>';
-  return;
- }
+ spaces=data||[];
+ const approved=spaces.filter(s=>s.status==='approved');
+ const pending=spaces.filter(s=>s.status==='pending'&&s.created_by===currentUser.id);
 
- const ids=conversationsData.map(c=>c.id);
- const {data:messages,error:msgError}=await supabase.from('messages')
-  .select('conversation_id,content,message_type,image_path,created_at')
-  .in('conversation_id',ids)
-  .order('created_at',{ascending:false});
+ $('spacesCount').textContent=approved.length+' مساحة';
+ $('spacesGrid').innerHTML='';
 
- if(msgError)console.error(msgError);
-
- const latest=new Map();
- (messages||[]).forEach(m=>{
-  if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m);
- });
-
- $('conversationList').innerHTML=conversationsData.map(c=>{
-  const p=getPartner(c);
-  const last=latest.get(c.id);
-  let preview='ابدأ المحادثة الآن';
-
-  if(last){
-   if(last.message_type==='image')preview='📷 صورة';
-   else if(last.message_type==='audio')preview='🎤 رسالة صوتية';
-   else preview=last.content;
-  }
-
-  return `<div class="conversation-item" data-conversation="${c.id}">
-   <div class="avatar">${escapeHTML(initials(p.full_name))}</div>
-   <div class="conversation-info">
-    <div class="conversation-name">${escapeHTML(p.full_name)}</div>
-    <div class="conversation-preview">${escapeHTML(preview)}</div>
-   </div>
-  </div>`;
- }).join('');
-
- document.querySelectorAll('.conversation-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-   const c=conversationsData.find(x=>x.id===item.dataset.conversation);
-   if(c)openConversation(c);
-  });
- });
-}
-
-async function startConversation(partner){
- if(!partner||partner.id===currentUser.id)return;
-
- const filter=`and(user_one.eq.${currentUser.id},user_two.eq.${partner.id}),and(user_one.eq.${partner.id},user_two.eq.${currentUser.id})`;
- const {data:existing,error}=await supabase.from('conversations')
-  .select('id,user_one,user_two,created_at,last_message_at')
-  .or(filter).maybeSingle();
-
- if(error){console.error(error);alert('تعذر التحقق من المحادثة.');return}
-
- let conversation=existing;
- if(!conversation){
-  const {data:newConversation,error:createError}=await supabase.from('conversations')
-   .insert({user_one:currentUser.id,user_two:partner.id}).select().single();
-
-  if(createError){
-   const {data:retry}=await supabase.from('conversations')
-    .select('id,user_one,user_two,created_at,last_message_at').or(filter).maybeSingle();
-
-   if(!retry){console.error(createError);alert('تعذر إنشاء المحادثة.');return}
-   conversation=retry;
-  }else conversation=newConversation;
- }
-
- await loadConversations();
- await openConversation(conversation);
-}
-
-/* فتح المحادثة */
-async function openConversation(conversation){
- closeMessageContext();
-
- if(messageChannel){
-  await supabase.removeChannel(messageChannel);
-  messageChannel=null;
- }
-
- clearTimeout(typingTimer);
- clearTimeout(remoteTypingTimer);
-
- currentConversation=conversation;
- currentPartner=getPartner(conversation);
- loadedMessages=[];
- oldestMessageTime=null;
- hasMoreMessages=false;
- loadingOlder=false;
- renderingToken++;
-
- $('layout').classList.add('chat-open');
- $('chatPlaceholder').classList.add('hidden');
- $('messagesArea').classList.remove('hidden');
- $('messageForm').classList.remove('hidden');
- $('chatName').textContent=currentPartner.full_name||'طالب';
- $('chatAvatar').textContent=initials(currentPartner.full_name);
- $('chatStatus').textContent='جارٍ الاتصال...';
-
- renderPartnerNote();
-
- document.querySelectorAll('.conversation-item').forEach(item=>{
-  item.classList.toggle('selected',item.dataset.conversation===conversation.id);
- });
-
- await loadMessages();
- if(currentConversation?.id!==conversation.id)return;
- subscribeToMessages();
- updateChatPresence();
-}
-
-/* روابط الملفات الخاصة */
-async function getMediaUrl(path){
- if(!path)return null;
- if(signedUrlCache.has(path))return signedUrlCache.get(path);
-
- const {data,error}=await supabase.storage.from(MEDIA_BUCKET).createSignedUrl(path,3600);
- if(error){
-  console.error('Signed URL error:',error);
-  return null;
- }
-
- signedUrlCache.set(path,data.signedUrl);
- return data.signedUrl;
-}
-
-function mediaPathFromMessage(message){
- return String(message?.image_path||message?.content||'').trim();
-}
-
-/* تحميل آخر 10 رسائل */
-async function loadMessages(){
- if(!currentConversation||loadingInitialMessages)return;
- loadingInitialMessages=true;
-
- const conversationId=currentConversation.id;
- const area=$('messagesArea');
- area.innerHTML='<div class="empty" style="color:#aaa">جارٍ تحميل الرسائل...</div>';
-
- const {data,error}=await supabase.from('messages')
-  .select('id,sender_id,content,message_type,image_path,created_at')
-  .eq('conversation_id',conversationId)
-  .order('created_at',{ascending:false})
-  .limit(PAGE_SIZE+1);
-
- loadingInitialMessages=false;
-
- if(error){
-  console.error(error);
-  area.innerHTML='<div class="empty" style="color:#aaa">تعذر تحميل الرسائل.</div>';
-  return;
- }
-
- if(currentConversation?.id!==conversationId)return;
-
- const rows=data||[];
- hasMoreMessages=rows.length>PAGE_SIZE;
- loadedMessages=rows.slice(0,PAGE_SIZE).reverse();
- oldestMessageTime=loadedMessages.length?loadedMessages[0].created_at:null;
-
- await renderMessages(true);
-}
-
-/* تحميل 10 رسائل أقدم عند الضغط على الزر */
-async function loadOlderMessages(){
- if(loadingOlder||!hasMoreMessages||!oldestMessageTime||!currentConversation)return;
-
- loadingOlder=true;
- const conversationId=currentConversation.id;
- const area=$('messagesArea');
- const button=$('loadOlderTop');
-
- if(button){
-  button.disabled=true;
-  button.textContent='جارٍ التحميل...';
- }
-
- const oldHeight=area.scrollHeight;
- const oldTop=area.scrollTop;
- const previousOldest=oldestMessageTime;
-
- const {data,error}=await supabase.from('messages')
-  .select('id,sender_id,content,message_type,image_path,created_at')
-  .eq('conversation_id',conversationId)
-  .lt('created_at',previousOldest)
-  .order('created_at',{ascending:false})
-  .limit(PAGE_SIZE+1);
-
- if(error){
-  console.error(error);
-  loadingOlder=false;
-
-  if(button){
-   button.disabled=false;
-   button.textContent='تحميل الرسائل الأقدم';
-  }
-
-  alert('تعذر تحميل الرسائل القديمة. حاول مجدداً.');
-  return;
- }
-
- if(currentConversation?.id!==conversationId){
-  loadingOlder=false;
-  return;
- }
-
- const rows=data||[];
- hasMoreMessages=rows.length>PAGE_SIZE;
- const older=rows.slice(0,PAGE_SIZE).reverse();
-
- if(older.length){
-  const existingIds=new Set(loadedMessages.map(m=>m.id));
-  const uniqueOlder=older.filter(m=>!existingIds.has(m.id));
-
-  loadedMessages=[...uniqueOlder,...loadedMessages];
-  oldestMessageTime=loadedMessages.length?loadedMessages[0].created_at:null;
- }
-
- await renderMessages(false);
- area.scrollTop=area.scrollHeight-oldHeight+oldTop;
- loadingOlder=false;
-}
-
-/* موجات الصوت */
-const waveformHeights=[
- 13,22,30,18,34,25,15,29,36,21,14,27,
- 33,19,29,37,23,15,31,25,36,20,13,28,
- 34,22,16,30,37,24,14,27,32,19,12,23
-];
-
-function waveformHTML(){
- return waveformHeights.map(height=>`<span style="height:${height}px"></span>`).join('');
-}
-
-/* المشغل يحتوي فقط على زر التشغيل والتمويجات */
-function audioPlayerHTML(url){
- return `<div class="audio-message">
-  <audio class="audio-source" preload="metadata" src="${escapeHTML(url)}"></audio>
-  <button type="button" class="audio-play" aria-label="تشغيل الصوت">
-   <svg viewBox="0 0 24 24"><path d="M7 4.8c0-1.1 1.2-1.8 2.2-1.2l11 6.4a2.3 2.3 0 0 1 0 4L9.2 20.4C8.2 21 7 20.3 7 19.2V4.8Z"/></svg>
-  </button>
-  <div class="audio-content">
-   <div class="audio-top">
-    <div class="audio-wave">${waveformHTML()}</div>
-   </div>
-  </div>
- </div>`;
-}
-
-function setAudioPlayIcon(button,playing){
- if(playing){
-  button.innerHTML='<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>';
-  button.setAttribute('aria-label','إيقاف مؤقت');
+ if(!approved.length){
+  $('spacesGrid').innerHTML='<div class="empty">لا توجد مساحات متاحة حالياً.</div>';
  }else{
-  button.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 4.8c0-1.1 1.2-1.8 2.2-1.2l11 6.4a2.3 2.3 0 0 1 0 4L9.2 20.4C8.2 21 7 20.3 7 19.2V4.8Z"/></svg>';
-  button.setAttribute('aria-label','تشغيل الصوت');
+  for(const space of approved){
+   $('spacesGrid').appendChild(createSpaceCard(space));
+  }
+ }
+
+ if(pending.length){
+  $('myPendingSection').classList.remove('hidden');
+  $('pendingSpaces').innerHTML='';
+  for(const space of pending){
+   const item=document.createElement('div');
+   item.className='pending-item';
+   const name=document.createElement('strong');
+   name.textContent=space.name;
+   const label=document.createElement('span');
+   label.className='pending-label';
+   label.textContent='قيد مراجعة الإدارة';
+   item.append(name,label);
+   $('pendingSpaces').appendChild(item);
+  }
+ }else{
+  $('myPendingSection').classList.add('hidden');
  }
 }
 
-/* تقدم الصوت يظهر على التمويجات نفسها */
-function updateAudioPlayer(player){
- const audio=player.querySelector('.audio-source');
- const bars=[...player.querySelectorAll('.audio-wave span')];
+function createSpaceCard(space){
+ const card=document.createElement('article');
+ card.className='space-card';
+ card.tabIndex=0;
 
- if(!audio||!bars.length)return;
+ const icon=document.createElement('div');
+ icon.className='space-icon';
+ icon.innerHTML=icons[space.category]||icons.students;
 
- const total=audio.duration||0;
- const current=audio.currentTime||0;
- const percent=total?current/total:0;
- const played=total?Math.floor(percent*bars.length):0;
+ const name=document.createElement('div');
+ name.className='space-name';
+ name.textContent=space.name;
 
- bars.forEach((bar,index)=>{
-  bar.classList.toggle('played',index<played);
+ const description=document.createElement('div');
+ description.className='space-description';
+ description.textContent=space.description||'اكتشف المنشورات وتواصل مع الطلاب';
+
+ const meta=document.createElement('div');
+ meta.className='space-meta';
+
+ const category=document.createElement('span');
+ category.textContent=categoryNames[space.category]||'مجتمع طلابي';
+
+ const arrow=document.createElement('span');
+ arrow.className='space-arrow';
+ arrow.textContent='←';
+
+ meta.append(category,arrow);
+ card.append(icon,name,description,meta);
+
+ card.addEventListener('click',()=>openSpace(space));
+ card.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();openSpace(space)}
  });
+ return card;
 }
 
-function setupAudioPlayers(){
- $('messagesArea').querySelectorAll('.audio-message').forEach(player=>{
-  const audio=player.querySelector('.audio-source');
-  const playButton=player.querySelector('.audio-play');
+async function openSpace(space){
+ activeSpace=space;
+ $('directoryView').classList.add('hidden');
+ $('spaceView').classList.remove('hidden');
 
-  if(!audio||player.dataset.ready==='yes')return;
-  player.dataset.ready='yes';
+ $('activeSpaceIcon').innerHTML=icons[space.category]||icons.students;
+ $('activeSpaceName').textContent=space.name;
+ $('activeSpaceDescription').textContent=space.description||'مساحة للتواصل وتبادل المنشورات بين الطلاب';
 
-  audio.addEventListener('loadedmetadata',()=>updateAudioPlayer(player));
-  audio.addEventListener('timeupdate',()=>updateAudioPlayer(player));
-  audio.addEventListener('durationchange',()=>updateAudioPlayer(player));
+ history.replaceState(null,'','?space='+encodeURIComponent(space.id));
 
-  audio.addEventListener('ended',()=>{
-   setAudioPlayIcon(playButton,false);
-   audio.currentTime=0;
-   updateAudioPlayer(player);
-  });
-
-  audio.addEventListener('pause',()=>{
-   if(audio.ended||audio.currentTime===0)setAudioPlayIcon(playButton,false);
-  });
-
-  playButton.addEventListener('click',async()=>{
-   if(audio.paused){
-    document.querySelectorAll('.audio-source').forEach(other=>{
-     if(other!==audio){
-      other.pause();
-      const otherPlayer=other.closest('.audio-message');
-      if(otherPlayer)setAudioPlayIcon(otherPlayer.querySelector('.audio-play'),false);
-     }
-    });
-
-    try{
-     await audio.play();
-     setAudioPlayIcon(playButton,true);
-    }catch(error){
-     console.error('Audio playback error:',error);
-     alert('تعذر تشغيل التسجيل الصوتي.');
-    }
-   }else{
-    audio.pause();
-    setAudioPlayIcon(playButton,false);
-   }
-  });
-
-  updateAudioPlayer(player);
- });
+ await loadMembership();
+ await loadFeed();
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* إظهار رسالة التنبيه الصغيرة */
-function showContextToast(message){
- const toast=$('messageContextToast');
- toast.textContent=message;
- toast.classList.add('show');
- clearTimeout(contextToastTimer);
- contextToastTimer=setTimeout(()=>toast.classList.remove('show'),2200);
+function returnDirectory(){
+ activeSpace=null;
+ $('spaceView').classList.add('hidden');
+ $('directoryView').classList.remove('hidden');
+ history.replaceState(null,'',location.pathname);
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* إغلاق قائمة الرسالة */
-function closeMessageContext(){
- clearTimeout(longPressTimer);
- longPressTimer=null;
- selectedContextMessage=null;
+async function loadMembership(){
+ const {data,error}=await supabase
+  .from('community_space_members')
+  .select('id')
+  .eq('space_id',activeSpace.id)
+  .eq('user_id',currentUser.id)
+  .maybeSingle();
 
- const overlay=$('messageContextOverlay');
- overlay.classList.remove('active');
- overlay.setAttribute('aria-hidden','true');
- $('messageContextPreview').innerHTML='';
+ if(error)console.error('Membership check:',error);
+ const joined=!!data;
+ $('joinSpaceBtn').textContent=joined?'✓ عضو في المساحة':'＋ انضمام';
+ $('joinSpaceBtn').style.background=joined?'#dcfce7':'#fff';
+ $('joinSpaceBtn').style.color=joined?'#166534':'#1d4ed8';
+ $('joinSpaceBtn').dataset.joined=joined?'true':'false';
 }
 
-/* فتح قائمة الرسالة */
-function openMessageContext(message,bubble){
- if(!message||!bubble)return;
-
- selectedContextMessage=message;
-
- const preview=$('messageContextPreview');
- preview.innerHTML='';
-
- const clone=bubble.cloneNode(true);
- clone.removeAttribute('data-message-id');
- clone.removeAttribute('data-message-type');
-
- const audioMessage=clone.querySelector('.audio-message');
- if(audioMessage){
-  audioMessage.replaceWith(Object.assign(document.createElement('div'),{
-   className:'context-audio-preview',
-   textContent:'🎤 رسالة صوتية'
-  }));
- }
-
- clone.querySelectorAll('button,input,audio').forEach(el=>el.remove());
- clone.querySelectorAll('[data-view-image]').forEach(img=>{
-  img.removeAttribute('data-view-image');
- });
- preview.appendChild(clone);
-
- const copyButton=$('contextCopy');
- copyButton.disabled=message.message_type!=='text';
- copyButton.style.opacity=message.message_type==='text'?'1':'.4';
- copyButton.title=message.message_type==='text'?'نسخ الرسالة':'النسخ متاح للرسائل النصية فقط';
-
- $('contextDeleteLabel').textContent=
-  message.sender_id===currentUser.id
-   ?'حذف لدى الجميع'
-   :'إزالة من محادثتي';
-
- const overlay=$('messageContextOverlay');
- overlay.classList.add('active');
- overlay.setAttribute('aria-hidden','false');
-}
-
-/* نسخ نص الرسالة */
-async function copySelectedMessage(){
- const message=selectedContextMessage;
- if(!message||message.message_type!=='text')return;
-
- const text=String(message.content||'');
- if(!text)return;
+async function toggleMembership(){
+ const joined=$('joinSpaceBtn').dataset.joined==='true';
+ $('joinSpaceBtn').disabled=true;
 
  try{
-  if(navigator.clipboard&&window.isSecureContext){
-   await navigator.clipboard.writeText(text);
+  if(joined){
+   const {error}=await supabase.from('community_space_members')
+    .delete().eq('space_id',activeSpace.id).eq('user_id',currentUser.id);
+   if(error)throw error;
+   toast('غادرت المساحة.');
   }else{
-   const textarea=document.createElement('textarea');
-   textarea.value=text;
-   textarea.style.position='fixed';
-   textarea.style.opacity='0';
-   document.body.appendChild(textarea);
-   textarea.select();
-   const copied=document.execCommand('copy');
-   textarea.remove();
-   if(!copied)throw new Error('تعذر النسخ');
+   const {error}=await supabase.from('community_space_members')
+    .insert({space_id:activeSpace.id,user_id:currentUser.id});
+   if(error&&error.code!=='23505')throw error;
+   toast('أصبحت عضواً في المساحة.');
+  }
+  await loadMembership();
+ }catch(error){
+  console.error(error);
+  toast('تعذرت العملية. حاول مرة أخرى.');
+ }finally{
+  $('joinSpaceBtn').disabled=false;
+ }
+}
+
+async function loadFeed(){
+ if(!activeSpace)return;
+ $('feed').textContent='جارٍ تحميل المنشورات...';
+
+ const {data:posts,error}=await supabase
+  .from('posts')
+  .select('id,author_id,content,image_path,created_at,space_id')
+  .eq('space_id',activeSpace.id)
+  .order('created_at',{ascending:false})
+  .limit(40);
+
+ if(error){
+  console.error(error);
+  $('feed').textContent='حدث خطأ أثناء تحميل المنشورات.';
+  return;
+ }
+
+ const postList=posts||[];
+ if(!postList.length){
+  $('feed').innerHTML='<div class="empty"><div class="empty-icon">🌱</div><strong>بداية مساحة جديدة!</strong><br>لا توجد منشورات بعد. شارك أول منشور مع الأعضاء.</div>';
+  return;
+ }
+
+ await loadProfiles(postList.map(p=>p.author_id));
+ const ids=postList.map(p=>p.id);
+
+ const [likesResult,commentsResult,repostsResult]=await Promise.all([
+  supabase.from('post_likes').select('id,post_id,user_id').in('post_id',ids),
+  supabase.from('comments').select('id,post_id').in('post_id',ids),
+  supabase.from('reposts').select('id,post_id,author_id').in('post_id',ids)
+ ]);
+
+ if(likesResult.error)console.error(likesResult.error);
+ if(commentsResult.error)console.error(commentsResult.error);
+ if(repostsResult.error)console.error('Reposts:',repostsResult.error);
+
+ const likesByPost={},commentsByPost={},repostsByPost={};
+
+ for(const item of(likesResult.data||[])){
+  (likesByPost[item.post_id]||=[]).push(item);
+ }
+ for(const item of(commentsResult.data||[])){
+  commentsByPost[item.post_id]=(commentsByPost[item.post_id]||0)+1;
+ }
+ for(const item of(repostsResult.data||[])){
+  (repostsByPost[item.post_id]||=[]).push(item);
+ }
+
+ $('feed').innerHTML='';
+ for(const post of postList){
+  $('feed').appendChild(createPostCard(
+   post,
+   likesByPost[post.id]||[],
+   commentsByPost[post.id]||0,
+   repostsByPost[post.id]||[]
+  ));
+ }
+}
+
+function createAction(symbol,label,extraClass=''){
+ const btn=document.createElement('button');
+ btn.type='button';
+ btn.className='action-btn '+extraClass;
+ const icon=document.createElement('span');
+ icon.className='symbol';
+ icon.textContent=symbol;
+ const caption=document.createElement('small');
+ caption.textContent=label;
+ btn.append(icon,caption);
+ return btn;
+}
+
+function createPostCard(post,likes,commentCount,reposts){
+ const card=document.createElement('article');
+ card.className='post';
+ card.id='post-'+post.id;
+
+ const author=profiles[post.author_id]||{id:post.author_id,full_name:'طالب CAMPUS ONE'};
+ const head=document.createElement('div');
+ head.className='post-head';
+
+ const actor=document.createElement('div');
+ actor.className='actor';
+ actor.appendChild(makeAvatar(author));
+
+ const info=document.createElement('div');
+ info.className='actor-info';
+ info.appendChild(profileLink(author));
+
+ const date=document.createElement('div');
+ date.className='post-date';
+ date.textContent=dateText(post.created_at);
+ info.appendChild(date);
+ actor.appendChild(info);
+ head.appendChild(actor);
+
+ if(post.author_id===currentUser.id||myProfile.role==='admin'){
+  const more=document.createElement('button');
+  more.className='more-btn';
+  more.textContent='حذف';
+  more.addEventListener('click',()=>deletePost(post));
+  head.appendChild(more);
+ }
+ card.appendChild(head);
+
+ const tag=document.createElement('div');
+ tag.className='space-tag';
+ tag.textContent='◈ '+activeSpace.name;
+ card.appendChild(tag);
+
+ if(post.content){
+  const text=document.createElement('div');
+  text.className='post-content';
+  text.textContent=post.content;
+  card.appendChild(text);
+ }
+
+ if(post.image_path){
+  const img=document.createElement('img');
+  img.className='post-image';
+  img.alt='صورة المنشور';
+  img.loading='lazy';
+  card.appendChild(img);
+  signedImage(post.image_path).then(url=>{if(url)img.src=url});
+ }
+
+ const myLike=likes.some(l=>l.user_id===currentUser.id);
+ const myRepost=reposts.some(r=>r.author_id===currentUser.id);
+
+ const stats=document.createElement('div');
+ stats.className='post-stats';
+
+ const likeCount=document.createElement('span');
+ likeCount.innerHTML='<span class="heart-dot">♥</span> ';
+ const likeNumber=document.createElement('span');
+ likeNumber.textContent=likes.length+' إعجاب';
+ likeCount.appendChild(likeNumber);
+
+ const commentCountText=document.createElement('span');
+ commentCountText.textContent=commentCount+' تعليق';
+
+ const repostCountText=document.createElement('span');
+ repostCountText.textContent=reposts.length+' إعادة نشر';
+
+ stats.append(likeCount,commentCountText,repostCountText);
+ card.appendChild(stats);
+
+ const actions=document.createElement('div');
+ actions.className='post-actions';
+
+ const likeBtn=createAction(myLike?'♥':'♡','إعجاب',myLike?'liked':'');
+ const commentBtn=createAction('▢','تعليق');
+ const repostBtn=createAction('⇄',myRepost?'تمت إعادة النشر':'إعادة نشر',myRepost?'reposted':'');
+ const shareBtn=createAction('➤','مشاركة');
+ const saveBtn=createAction('♧','حفظ');
+
+ const savedKey='campus_saved_posts';
+
+ function isSaved(){
+  try{return JSON.parse(localStorage.getItem(savedKey)||'[]').includes(post.id)}
+  catch{return false}
+ }
+
+ function updateSaveButton(){
+  const saved=isSaved();
+  saveBtn.classList.toggle('saved',saved);
+  saveBtn.querySelector('.symbol').textContent=saved?'▣':'♧';
+  saveBtn.querySelector('small').textContent=saved?'محفوظ':'حفظ';
+ }
+ updateSaveButton();
+
+ likeBtn.addEventListener('click',async()=>{
+  likeBtn.disabled=true;
+  if(myLike){
+   const {error}=await supabase.from('post_likes').delete()
+    .eq('post_id',post.id).eq('user_id',currentUser.id);
+   if(error)toast('تعذر إلغاء الإعجاب.');
+  }else{
+   const {error}=await supabase.from('post_likes')
+    .insert({post_id:post.id,user_id:currentUser.id});
+   if(error&&error.code!=='23505')toast('تعذر تسجيل الإعجاب.');
+  }
+  await loadFeed();
+ });
+
+ const commentsArea=document.createElement('div');
+ commentsArea.className='comments-area';
+
+ commentBtn.addEventListener('click',async()=>{
+  const opening=commentsArea.style.display!=='block';
+  commentsArea.style.display=opening?'block':'none';
+  if(opening)await loadComments(post.id,commentsArea);
+ });
+
+ repostBtn.addEventListener('click',async()=>{
+  repostBtn.disabled=true;
+  try{
+   const {data:existing,error:checkError}=await supabase
+    .from('reposts').select('id')
+    .eq('post_id',post.id).eq('author_id',currentUser.id).maybeSingle();
+
+   if(checkError)throw checkError;
+
+   if(existing){
+    const {data,error}=await supabase.from('reposts')
+     .delete().eq('id',existing.id).select('id');
+    if(error)throw error;
+    if(!data||!data.length)throw new Error('لم يتم تأكيد إلغاء إعادة النشر.');
+    toast('تم إلغاء إعادة النشر.');
+   }else{
+    const {data,error}=await supabase.from('reposts')
+     .insert({post_id:post.id,author_id:currentUser.id})
+     .select('id').single();
+    if(error)throw error;
+    if(!data?.id)throw new Error('لم يتم تأكيد إعادة النشر.');
+    toast('تمت إعادة نشر المنشور.');
+   }
+   await loadFeed();
+  }catch(error){
+   console.error('Repost error:',error);
+   toast('تعذرت إعادة النشر: '+(error.message||'خطأ غير معروف'));
+   repostBtn.disabled=false;
+  }
+ });
+
+ shareBtn.addEventListener('click',async()=>{
+  const url=location.origin+location.pathname+'?space='+activeSpace.id+'#post-'+post.id;
+  try{
+   if(navigator.share){
+    await navigator.share({title:'CAMPUS ONE',text:'شاهد هذا المنشور',url});
+   }else{
+    await navigator.clipboard.writeText(url);
+    toast('تم نسخ رابط المنشور.');
+   }
+  }catch(error){
+   if(error.name!=='AbortError'){
+    try{
+     await navigator.clipboard.writeText(url);
+     toast('تم نسخ رابط المنشور.');
+    }catch{toast('تعذرت المشاركة من هذا المتصفح.')}
+   }
+  }
+ });
+
+ saveBtn.addEventListener('click',()=>{
+  let saved=[];
+  try{saved=JSON.parse(localStorage.getItem(savedKey)||'[]')}catch{}
+  if(saved.includes(post.id)){
+   saved=saved.filter(id=>id!==post.id);
+   toast('تمت إزالة المنشور من المحفوظات.');
+  }else{
+   saved.push(post.id);
+   toast('تم حفظ المنشور على هذا الجهاز.');
+  }
+  localStorage.setItem(savedKey,JSON.stringify(saved));
+  updateSaveButton();
+ });
+
+ actions.append(likeBtn,commentBtn,repostBtn,shareBtn,saveBtn);
+ card.append(actions,commentsArea);
+ return card;
+}
+
+async function loadComments(postId,area){
+ area.innerHTML='<div class="status">جارٍ تحميل التعليقات...</div>';
+
+ const {data:comments,error}=await supabase.from('comments')
+  .select('id,post_id,author_id,content,created_at')
+  .eq('post_id',postId).order('created_at',{ascending:true});
+
+ if(error){
+  area.textContent='تعذر تحميل التعليقات.';
+  return;
+ }
+
+ await loadProfiles((comments||[]).map(c=>c.author_id));
+ area.innerHTML='';
+
+ if(!comments?.length){
+  const empty=document.createElement('div');
+  empty.className='muted';
+  empty.textContent='لا توجد تعليقات بعد. كن أول من يعلق.';
+  area.appendChild(empty);
+ }
+
+ for(const comment of(comments||[])){
+  const row=document.createElement('div');
+  row.className='comment-row';
+
+  const profile=profiles[comment.author_id]||{id:comment.author_id,full_name:'طالب'};
+  row.appendChild(makeAvatar(profile,36));
+
+  const body=document.createElement('div');
+  body.className='comment-body';
+  body.appendChild(profileLink(profile));
+
+  const text=document.createElement('div');
+  text.className='comment-text';
+  text.textContent=comment.content;
+  body.appendChild(text);
+
+  const date=document.createElement('div');
+  date.className='comment-date';
+  date.textContent=dateText(comment.created_at);
+  body.appendChild(date);
+
+  row.appendChild(body);
+
+  if(comment.author_id===currentUser.id||myProfile.role==='admin'){
+   const del=document.createElement('button');
+   del.className='delete-comment';
+   del.textContent='حذف';
+   del.addEventListener('click',async()=>{
+    const {error}=await supabase.from('comments').delete().eq('id',comment.id);
+    if(error)toast('تعذر حذف التعليق.');
+    else{
+     toast('تم حذف التعليق.');
+     await loadComments(postId,area);
+     await loadFeed();
+    }
+   });
+   row.appendChild(del);
+  }
+  area.appendChild(row);
+ }
+
+ const form=document.createElement('form');
+ form.className='comment-form';
+
+ const input=document.createElement('input');
+ input.placeholder='اكتب تعليقاً...';
+ input.maxLength=1500;
+ input.required=true;
+
+ const send=document.createElement('button');
+ send.type='submit';
+ send.textContent='إرسال';
+
+ form.append(input,send);
+
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const value=input.value.trim();
+  if(!value)return;
+  send.disabled=true;
+
+  const {error}=await supabase.from('comments').insert({
+   post_id:postId,author_id:currentUser.id,content:value
+  });
+
+  if(error){
+   toast('تعذر إضافة التعليق.');
+   send.disabled=false;
+   return;
   }
 
-  closeMessageContext();
-  showContextToast('تم نسخ الرسالة');
- }catch(error){
-  console.error('Copy error:',error);
-  alert('تعذر نسخ الرسالة. حاول مرة أخرى.');
- }
+  toast('تم نشر تعليقك.');
+  await loadComments(postId,area);
+  await loadFeed();
+ });
+ area.appendChild(form);
 }
 
-/* حذف الرسالة من خلال RPC */
-async function deleteSelectedMessage(){
- const message=selectedContextMessage;
- if(!message||!currentUser)return;
+async function publishPost(){
+ if(!activeSpace)return;
+ const text=$('postText').value.trim();
+ const file=selectedImage;
 
- const isMine=message.sender_id===currentUser.id;
- const question=isMine
-  ?'هل تريد حذف هذه الرسالة لدى الطرفين؟ لن يتمكن أي منكما من رؤيتها بعد الحذف.'
-  :'هل تريد إزالة هذه الرسالة من محادثتك فقط؟ ستبقى ظاهرة لدى المرسل.';
+ if(!text&&!file){
+  toast('اكتب شيئاً أو أضف صورة أولاً.');
+  return;
+ }
 
- if(!confirm(question))return;
-
- const messageId=message.id;
- const conversationId=message.conversation_id;
- const deleteButton=$('contextDelete');
-
- deleteButton.disabled=true;
- deleteButton.style.opacity='.5';
+ const btn=$('publishBtn');
+ btn.disabled=true;
+ btn.textContent='جارٍ النشر...';
+ let imagePath=null;
 
  try{
-  const {data,error}=await supabase.rpc('delete_message',{
-   p_message_id:messageId
+  if(file){
+   const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   imagePath=currentUser.id+'/posts/'+Date.now()+'.'+ext;
+
+   const {error:uploadError}=await supabase.storage.from('community-media')
+    .upload(imagePath,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+  }
+
+  const {error}=await supabase.from('posts').insert({
+   author_id:currentUser.id,
+   content:text,
+   image_path:imagePath,
+   space_id:activeSpace.id
   });
 
   if(error)throw error;
 
-  if(data!=='deleted_for_everyone'&&data!=='hidden_for_me'){
-   throw new Error('استجابة غير متوقعة من عملية الحذف.');
-  }
+  $('postText').value='';
+  clearImage();
+  toast('تم نشر منشورك داخل المساحة بنجاح.');
+  await loadFeed();
 
-  closeMessageContext();
-
-  if(currentConversation?.id===conversationId){
-   loadedMessages=loadedMessages.filter(item=>item.id!==messageId);
-   await renderMessages(false);
-  }
-
-  await loadConversations();
-
-  showContextToast(
-   data==='deleted_for_everyone'
-    ?'تم حذف الرسالة لدى الطرفين'
-    :'تمت إزالة الرسالة من محادثتك'
-  );
  }catch(error){
-  console.error('Delete message error:',error);
-  alert('تعذر حذف الرسالة:\n'+(error.message||'خطأ غير معروف')+'\nCode: '+(error.code||'غير متوفر'));
+  console.error(error);
+  if(imagePath)await supabase.storage.from('community-media').remove([imagePath]);
+  toast('تعذر النشر. تحقق من الاتصال والصلاحيات.');
  }finally{
-  deleteButton.disabled=false;
-  deleteButton.style.opacity='1';
+  btn.disabled=false;
+  btn.textContent='نشر في المساحة';
  }
 }
 
-/* الضغط المطوّل على الرسالة */
-function bindMessageContextMenu(){
- const area=$('messagesArea');
+async function deletePost(post){
+ if(!confirm('هل أنت متأكد أنك تريد حذف هذا المنشور؟'))return;
 
- area.querySelectorAll('.message[data-message-id]').forEach(bubble=>{
-  const message=loadedMessages.find(item=>item.id===bubble.dataset.messageId);
-  if(!message)return;
-
-  let pointerStarted=false;
-
-  bubble.addEventListener('pointerdown',event=>{
-   if(event.target.closest('button,input,.audio-message'))return;
-   if(event.pointerType==='mouse')return;
-
-   pointerStarted=true;
-   longPressTriggered=false;
-   clearTimeout(longPressTimer);
-
-   longPressTimer=setTimeout(()=>{
-    if(!pointerStarted)return;
-    longPressTriggered=true;
-    openMessageContext(message,bubble);
-   },520);
-  });
-
-  const cancelLongPress=()=>{
-   pointerStarted=false;
-   clearTimeout(longPressTimer);
-  };
-
-  bubble.addEventListener('pointerup',cancelLongPress);
-  bubble.addEventListener('pointercancel',cancelLongPress);
-  bubble.addEventListener('pointerleave',cancelLongPress);
-
-  bubble.addEventListener('contextmenu',event=>{
-   event.preventDefault();
-   if(event.target.closest('button,input,.audio-message'))return;
-   openMessageContext(message,bubble);
-  });
- });
-}
-
-/* التفاعلات - واجهة مؤقتة حتى ربطها بقاعدة البيانات */
-document.querySelectorAll('.message-reactions button').forEach(button=>{
- button.addEventListener('click',()=>{
-  const reaction=button.dataset.reaction;
-  if(!selectedContextMessage)return;
-  closeMessageContext();
-  showContextToast('التفاعل '+reaction+' سيُفعّل في المرحلة القادمة');
- });
-});
-
-$('contextCopy').addEventListener('click',copySelectedMessage);
-$('contextDelete').addEventListener('click',deleteSelectedMessage);
-$('contextClose').addEventListener('click',closeMessageContext);
-
-$('messageContextOverlay').addEventListener('click',event=>{
- if(event.target===$('messageContextOverlay'))closeMessageContext();
-});
-
-document.addEventListener('keydown',event=>{
- if(event.key==='Escape'&&$('messageContextOverlay').classList.contains('active')){
-  closeMessageContext();
- }
-});
-
-/* بناء الرسائل */
-async function renderMessages(scrollToBottom=true){
- const area=$('messagesArea');
- const conversationId=currentConversation?.id;
- const token=++renderingToken;
-
- let html='';
-
- if(hasMoreMessages){
-  html+='<button type="button" id="loadOlderTop" class="load-older">تحميل الرسائل الأقدم</button>';
- }
-
- if(!loadedMessages.length){
-  html+='<div class="empty" style="color:#999">هذه بداية المحادثة.<br>أرسل أول رسالة الآن.</div>';
- }else{
-  const rendered=await Promise.all(loadedMessages.map(async m=>{
-   const mine=m.sender_id===currentUser.id;
-   const side=mine?'mine':'theirs';
-   const time=formatTime(m.created_at);
-   let body='';
-   const isAudio=m.message_type==='audio';
-   const isMedia=m.message_type==='image'||isAudio;
-
-   if(m.message_type==='image'){
-    const url=await getMediaUrl(mediaPathFromMessage(m));
-    body=url
-     ?`<img class="message-image" src="${escapeHTML(url)}" alt="صورة مرسلة" data-view-image="${escapeHTML(url)}">`
-     :'<span class="message-file-error">تعذر تحميل الصورة</span>';
-   }else if(isAudio){
-    const url=await getMediaUrl(mediaPathFromMessage(m));
-    body=url
-     ?audioPlayerHTML(url)
-     :'<span class="message-file-error">تعذر تحميل التسجيل الصوتي</span>';
-   }else{
-    body=escapeHTML(m.content);
-   }
-
-   const avatar=mine?'':`<div class="message-avatar">${escapeHTML(initials(currentPartner?.full_name))}</div>`;
-   const audioClass=isAudio?' audio-bubble':'';
-
-   return `<div class="message-row ${side}">
-    ${avatar}
-    <div class="message ${side} ${isMedia?'media-message':''}${audioClass}"
-     data-message-id="${escapeHTML(m.id)}"
-     data-message-type="${escapeHTML(m.message_type||'text')}">${body}<span class="message-time">${time}</span></div>
-   </div>`;
-  }));
-
-  html+=rendered.join('');
- }
-
- if(currentConversation?.id!==conversationId||token!==renderingToken)return;
-
- area.innerHTML=html;
-
- const olderButton=$('loadOlderTop');
- if(olderButton)olderButton.addEventListener('click',loadOlderMessages);
-
- area.querySelectorAll('[data-view-image]').forEach(img=>{
-  img.addEventListener('click',()=>{
-   $('viewerImage').src=img.dataset.viewImage;
-   $('imageViewer').classList.remove('hidden');
-  });
- });
-
- setupAudioPlayers();
- bindMessageContextMenu();
-
- if(scrollToBottom){
-  area.scrollTop=area.scrollHeight;
- }
-}
-
-/* Realtime */
-function subscribeToMessages(){
- if(!currentConversation)return;
- const id=currentConversation.id;
-
- messageChannel=supabase.channel('messages-'+id,{
-  config:{broadcast:{self:false}}
- });
-
- messageChannel
-  .on('postgres_changes',{
-   event:'INSERT',schema:'public',table:'messages',
-   filter:'conversation_id=eq.'+id
-  },async payload=>{
-   if(currentConversation?.id!==id)return;
-   const newMessage=payload.new;
-
-   if(!loadedMessages.some(m=>m.id===newMessage.id)){
-    const area=$('messagesArea');
-    const wasAtBottom=area.scrollHeight-area.scrollTop-area.clientHeight<100;
-    loadedMessages.push(newMessage);
-    await renderMessages(wasAtBottom);
-   }
-   await loadConversations();
-  })
-  .on('broadcast',{event:'typing'},({payload})=>{
-   if(!payload||payload.user_id===currentUser.id)return;
-
-   if(payload.is_typing){
-    $('chatStatus').textContent='يكتب الآن...';
-    clearTimeout(remoteTypingTimer);
-    remoteTypingTimer=setTimeout(updateChatPresence,2500);
-   }else{
-    clearTimeout(remoteTypingTimer);
-    updateChatPresence();
-   }
-  })
-  .subscribe(status=>{
-   console.log('REALTIME STATUS:',status);
-   if(status==='SUBSCRIBED')updateChatPresence();
-   if(status==='CHANNEL_ERROR')$('chatStatus').textContent='تعذر الاتصال المباشر';
-   if(status==='TIMED_OUT')$('chatStatus').textContent='انتهت مهلة الاتصال';
-   if(status==='CLOSED')$('chatStatus').textContent='انقطع الاتصال المباشر';
-  });
-}
-
-async function sendTypingStatus(isTyping){
- if(!messageChannel||messageChannel.state!=='joined')return;
- try{
-  await messageChannel.send({
-   type:'broadcast',event:'typing',
-   payload:{user_id:currentUser.id,is_typing:isTyping}
-  });
- }catch(error){console.error(error)}
-}
-
-function handleTyping(){
- if(!currentConversation||!messageChannel)return;
- const input=$('messageInput');
-
- if(!input.value.trim()){
-  clearTimeout(typingTimer);
-  sendTypingStatus(false);
-  return;
- }
-
- const now=Date.now();
- if(now-lastTypingSent>1000){
-  lastTypingSent=now;
-  sendTypingStatus(true);
- }
-
- clearTimeout(typingTimer);
- typingTimer=setTimeout(()=>sendTypingStatus(false),1800);
-}
-
-/* إرسال رسالة نصية */
-async function sendMessage(event){
- event.preventDefault();
- if(!currentConversation||!currentUser)return;
-
- const input=$('messageInput');
- const content=input.value.trim();
- if(!content)return;
-
- const conversationId=currentConversation.id;
- clearTimeout(typingTimer);
- sendTypingStatus(false);
-
- $('sendButton').disabled=true;
- input.disabled=true;
-
- const {error}=await supabase.from('messages').insert({
-  conversation_id:conversationId,
-  sender_id:currentUser.id,
-  content,
-  message_type:'text'
- });
-
- $('sendButton').disabled=false;
- input.disabled=false;
+ const {error}=await supabase.from('posts')
+  .delete().eq('id',post.id).eq('author_id',post.author_id);
 
  if(error){
-  console.error(error);
-  alert('لم يتم إرسال الرسالة. حاول مجدداً.');
+  toast('تعذر حذف المنشور.');
   return;
  }
 
- input.value='';
- if(currentConversation?.id===conversationId){
-  await loadMessages();
-  await loadConversations();
+ if(post.image_path){
+  await supabase.storage.from('community-media').remove([post.image_path]);
  }
- input.focus();
+
+ toast('تم حذف المنشور.');
+ await loadFeed();
 }
 
-/* رفع ملف إلى Storage ثم إنشاء رسالة */
-async function uploadMessageMedia(file,type){
- if(!currentConversation||!currentUser)return;
- if(!file)return;
-
- if(file.size>MAX_MEDIA_SIZE){
-  alert('حجم الملف أكبر من 20 MB.');
-  return;
- }
-
- const conversationId=currentConversation.id;
- const extension=(file.name.split('.').pop()|| (type==='image'?'jpg':'webm')).toLowerCase();
- const safeExtension=extension.replace(/[^a-z0-9]/g,'')||'bin';
- const path=`${conversationId}/${currentUser.id}/${crypto.randomUUID()}.${safeExtension}`;
-
- const sendButton=$('sendButton');
- const imageButton=$('imageButton');
- const recordButton=$('recordButton');
-
- sendButton.disabled=true;
- imageButton.disabled=true;
- recordButton.disabled=true;
-
- try{
-  const {error:uploadError}=await supabase.storage.from(MEDIA_BUCKET).upload(path,file,{
-   contentType:file.type||'application/octet-stream',
-   cacheControl:'3600',
-   upsert:false
-  });
-
-  if(uploadError)throw uploadError;
-
-  const {error:messageError}=await supabase.from('messages').insert({
-   conversation_id:conversationId,
-   sender_id:currentUser.id,
-   content:path,
-   message_type:type,
-   image_path:type==='image'?path:null
-  });
-
-  if(messageError)throw messageError;
-
-  signedUrlCache.delete(path);
-  if(currentConversation?.id===conversationId){
-   await loadMessages();
-   await loadConversations();
-  }
- }catch(error){
-  console.error('Media upload error:',error);
-  alert('تعذر إرسال الملف:\n'+(error.message||'خطأ غير معروف')+'\nCode: '+(error.code||'غير متوفر'));
- }finally{
-  sendButton.disabled=false;
-  imageButton.disabled=false;
-  recordButton.disabled=false;
- }
-}
-
-/* اختيار صورة ومعاينتها */
-function chooseImage(){
- if(!currentConversation){alert('اختر محادثة أولاً.');return}
- $('imageInput').click();
-}
-
-$('imageInput').addEventListener('change',event=>{
- const file=event.target.files?.[0];
- if(!file)return;
-
- if(!file.type.startsWith('image/')){
-  alert('اختر ملف صورة صالحاً.');
-  event.target.value='';
-  return;
- }
-
- if(file.size>MAX_MEDIA_SIZE){
-  alert('حجم الصورة أكبر من 20 MB.');
-  event.target.value='';
-  return;
- }
-
- selectedImageFile=file;
- $('imagePreview').src=URL.createObjectURL(file);
- $('mediaModal').classList.remove('hidden');
-});
-
-function closeImagePreview(){
- $('mediaModal').classList.add('hidden');
- $('imagePreview').removeAttribute('src');
- selectedImageFile=null;
+function clearImage(){
+ selectedImage=null;
  $('imageInput').value='';
+ $('previewImage').src='';
+ $('previewWrap').style.display='none';
 }
 
-$('sendImageButton').addEventListener('click',async()=>{
- if(!selectedImageFile)return;
- const file=selectedImageFile;
- $('sendImageButton').disabled=true;
- $('sendImageButton').textContent='جارٍ الإرسال...';
- closeImagePreview();
- await uploadMessageMedia(file,'image');
- $('sendImageButton').disabled=false;
- $('sendImageButton').textContent='إرسال الصورة';
-});
-
-$('cancelImageButton').addEventListener('click',closeImagePreview);
-
-/* التسجيل الصوتي */
-function chooseAudioMime(){
- const types=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'];
- for(const type of types){
-  if(window.MediaRecorder&&MediaRecorder.isTypeSupported(type))return type;
- }
- return '';
+function openRequestModal(){
+ $('requestModal').style.display='flex';
+}
+function closeRequestModal(){
+ $('requestModal').style.display='none';
+ $('spaceNameInput').value='';
+ $('spaceCategoryInput').value='';
+ $('spaceDescriptionInput').value='';
 }
 
-async function startRecording(){
- if(!currentConversation){alert('اختر محادثة أولاً.');return}
- if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
-  alert('التسجيل الصوتي غير مدعوم في هذا المتصفح. جرّب متصفح Chrome حديثاً.');
+async function submitSpaceRequest(){
+ const name=$('spaceNameInput').value.trim();
+ const category=$('spaceCategoryInput').value;
+ const description=$('spaceDescriptionInput').value.trim();
+
+ if(name.length<2){
+  toast('اسم المساحة يجب أن يتكون من حرفين على الأقل.');
   return;
  }
+ if(!category){
+  toast('اختر تصنيف المساحة.');
+  return;
+ }
+ if(description.length<5){
+  toast('اكتب وصفاً قصيراً للمساحة.');
+  return;
+ }
+
+ const btn=$('submitRequest');
+ btn.disabled=true;
+ btn.textContent='جارٍ الإرسال...';
 
  try{
-  recordingStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const mimeType=chooseAudioMime();
-  mediaRecorder=mimeType
-   ?new MediaRecorder(recordingStream,{mimeType})
-   :new MediaRecorder(recordingStream);
-
-  audioChunks=[];
-  mediaRecorder.ondataavailable=event=>{
-   if(event.data&&event.data.size>0)audioChunks.push(event.data);
-  };
-
-  mediaRecorder.onstop=async()=>{
-   const blob=new Blob(audioChunks,{type:mediaRecorder.mimeType||'audio/webm'});
-   const extension=blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm';
-   const file=new File([blob],`voice-${Date.now()}.${extension}`,{type:blob.type||'audio/webm'});
-
-   if(recordingStream){
-    recordingStream.getTracks().forEach(track=>track.stop());
-    recordingStream=null;
-   }
-
-   isRecording=false;
-   $('recordButton').classList.remove('recording');
-   $('recordButton').innerHTML='<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>';
-   $('recordingLabel').classList.add('hidden');
-
-   if(file.size>0)await uploadMessageMedia(file,'audio');
-   else alert('لم يتم تسجيل صوت.');
-  };
-
-  mediaRecorder.start();
-  isRecording=true;
-  $('recordButton').classList.add('recording');
-  $('recordButton').innerHTML='■';
-  $('recordingLabel').classList.remove('hidden');
- }catch(error){
-  console.error(error);
-  alert('لم نتمكن من تشغيل الميكروفون. تحقق من إذن الميكروفون في المتصفح.');
-  if(recordingStream){
-   recordingStream.getTracks().forEach(track=>track.stop());
-   recordingStream=null;
-  }
- }
-}
-
-function stopRecording(){
- if(mediaRecorder&&isRecording&&mediaRecorder.state!=='inactive'){
-  mediaRecorder.stop();
- }
-}
-
-$('recordButton').addEventListener('click',()=>{
- if(isRecording)stopRecording();
- else startRecording();
-});
-
-/* البحث عن الطلبة */
-async function searchStudents(term){
- const results=$('searchResults');
- if(term.length<2){
-  results.classList.add('hidden');
-  results.innerHTML='';
-  return;
- }
-
- results.classList.remove('hidden');
- results.innerHTML='<div class="empty">جارٍ البحث...</div>';
-
- const {data,error}=await supabase.rpc('search_students',{search_term:term});
- if(error){
-  console.error(error);
-  results.innerHTML='<div class="empty">تعذر البحث عن الطلبة.</div>';
-  return;
- }
-
- const students=(data||[]).filter(s=>s.id!==currentUser.id);
- if(!students.length){
-  results.innerHTML='<div class="empty">لم يتم العثور على طالب.</div>';
-  return;
- }
-
- results.innerHTML=students.map(s=>`
-  <div class="result-item">
-   <div class="avatar">${escapeHTML(initials(s.full_name))}</div>
-   <div class="result-info">
-    <div class="result-name">${escapeHTML(s.full_name)}</div>
-    <div class="result-username">${s.username?'@'+escapeHTML(s.username):'طالب CAMPUS ONE'}</div>
-   </div>
-   <button class="start-button" data-student="${s.id}">مراسلة</button>
-  </div>`).join('');
-
- results.querySelectorAll('.start-button').forEach(button=>{
-  button.addEventListener('click',async()=>{
-   const student=students.find(s=>s.id===button.dataset.student);
-   if(!student)return;
-   results.classList.add('hidden');
-   $('studentSearch').value='';
-   await startConversation(student);
+  const {error}=await supabase.from('community_spaces').insert({
+   name,category,description,
+   created_by:currentUser.id,
+   status:'pending'
   });
- });
+
+  if(error){
+   if(error.code==='23505'){
+    toast('توجد مساحة بهذا الاسم والتصنيف بالفعل.');
+   }else{
+    console.error(error);
+    toast('تعذر إرسال الاقتراح.');
+   }
+   return;
+  }
+
+  closeRequestModal();
+  toast('تم إرسال اقتراحك للإدارة للمراجعة.');
+  await loadSpaces();
+
+ }finally{
+  btn.disabled=false;
+  btn.textContent='إرسال الاقتراح';
+ }
 }
 
-/* الأحداث */
-$('studentSearch').addEventListener('input',event=>{
- clearTimeout(searchTimer);
- const term=event.target.value.trim();
- searchTimer=setTimeout(()=>searchStudents(term),400);
+$('requestSpaceBtn').addEventListener('click',openRequestModal);
+$('cancelRequest').addEventListener('click',closeRequestModal);
+$('submitRequest').addEventListener('click',submitSpaceRequest);
+$('backToDirectory').addEventListener('click',returnDirectory);
+$('joinSpaceBtn').addEventListener('click',toggleMembership);
+$('refreshBtn').addEventListener('click',async()=>{
+ if(activeSpace)await loadFeed();
+ else await loadSpaces();
 });
+$('publishBtn').addEventListener('click',publishPost);
+$('removePreview').addEventListener('click',clearImage);
 
-$('messageInput').addEventListener('input',handleTyping);
-$('messageInput').addEventListener('blur',()=>{
- clearTimeout(typingTimer);
- sendTypingStatus(false);
-});
-$('messageForm').addEventListener('submit',sendMessage);
-$('imageButton').addEventListener('click',chooseImage);
+$('imageInput').addEventListener('change',e=>{
+ const file=e.target.files?.[0];
+ if(!file)return;
+ const allowed=['image/jpeg','image/png','image/webp'];
 
-$('backButton').addEventListener('click',()=>{
- clearTimeout(typingTimer);
- clearTimeout(remoteTypingTimer);
- sendTypingStatus(false);
- closeMessageContext();
- $('layout').classList.remove('chat-open');
-});
-
-$('addNoteButton').addEventListener('click',openNoteModal);
-$('cancelNoteButton').addEventListener('click',closeNoteModal);
-$('saveNoteButton').addEventListener('click',saveNote);
-$('deleteNoteButton').addEventListener('click',deleteNote);
-
-document.querySelectorAll('.emoji-choice').forEach(button=>{
- button.addEventListener('click',()=>{
-  selectedEmoji=button.textContent;
-  document.querySelectorAll('.emoji-choice').forEach(item=>item.classList.remove('active'));
-  button.classList.add('active');
- });
-});
-
-$('noteModal').addEventListener('click',event=>{
- if(event.target===$('noteModal'))closeNoteModal();
-});
-
-$('imageViewer').addEventListener('click',()=>{
- $('imageViewer').classList.add('hidden');
- $('viewerImage').removeAttribute('src');
-});
-
-/* لا يوجد تحميل تلقائي عند الصعود.
-   الرسائل الأقدم تحمل بالضغط على الزر فقط. */
-
-/* تحديث الملاحظات مباشرة */
-function subscribeToNotes(){
- notesChannel=supabase.channel('campus-user-notes')
-  .on('postgres_changes',{
-   event:'*',schema:'public',table:'user_notes'
-  },()=>loadNotes())
-  .subscribe();
-}
-
-/* تشغيل الصفحة */
-async function init(){
- const {data:{user},error}=await supabase.auth.getUser();
-
- if(error||!user){
-  location.replace('auth.html');
+ if(!allowed.includes(file.type)){
+  toast('اختر صورة JPG أو PNG أو WEBP.');
+  clearImage();
+  return;
+ }
+ if(file.size>5*1024*1024){
+  toast('حجم الصورة يجب ألا يتجاوز 5 ميغابايت.');
+  clearImage();
   return;
  }
 
- currentUser=user;
+ selectedImage=file;
+ $('previewImage').src=URL.createObjectURL(file);
+ $('previewWrap').style.display='block';
+});
 
- const {data:profile,error:profileError}=await supabase.from('profiles')
-  .select('role,verification_status')
-  .eq('id',user.id).single();
+$('requestModal').addEventListener('click',e=>{
+ if(e.target===$('requestModal'))closeRequestModal();
+});
 
- if(profileError||!profile){
-  $('conversationList').innerHTML='<div class="empty">تعذر التحقق من حسابك.</div>';
-  return;
- }
-
- if(profile.verification_status!=='approved'&&profile.role!=='admin'){
-  $('conversationList').innerHTML='<div class="empty">الرسائل متاحة للحسابات المعتمدة فقط.</div>';
-  return;
- }
-
- await loadPublicProfiles();
- await loadNotes();
- await loadConversations();
- startPresence();
- subscribeToNotes();
-}
-
-init();
+start().catch(error=>{
+ console.error(error);
+ $('spacesGrid').textContent='حدث خطأ غير متوقع أثناء تحميل المجتمع.';
+});
 </script>
 </body>
 </html>
