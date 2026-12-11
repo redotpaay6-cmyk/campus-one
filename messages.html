@@ -299,13 +299,14 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
 }
 .message-context-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;align-items:center;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -5px 25px #102b4608}
-.nav-item{position:relative;color:#8995a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;text-decoration:none;flex:1;min-width:0;padding:6px 1px;border-radius:13px}
-.nav-icon{width:25px;height:25px;display:grid;place-items:center}
-.nav-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e5eaf1;display:flex;justify-content:space-around;align-items:center;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -5px 25px #102b4608}
+.nav-item{position:relative;color:#8995a7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9px;font-weight:600;text-decoration:none;flex:1;min-width:0;padding:6px 0;border-radius:13px}
+.nav-icon{width:24px;height:24px;display:grid;place-items:center;flex:0 0 auto}
+.nav-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav-item.active{color:var(--blue);background:#eff6ff}
 .nav-item.active .nav-icon svg{stroke-width:2.4}
-.nav-label{white-space:nowrap}
+.nav-label{white-space:nowrap;letter-spacing:-.2px}
+@media(max-width:380px){.nav-item{font-size:8px;gap:3px}.nav-icon{width:22px;height:22px}.nav-icon svg{width:20px;height:20px}}
 
 @media(max-width:700px){
  body{padding-bottom:82px}
@@ -502,6 +503,7 @@ header{background:var(--navy);color:white;padding:15px 5%;display:flex;align-ite
  <a class="nav-item" href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span class="nav-label">الرئيسية</span></a>
  <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-label">المجتمع</span></a>
  <a class="nav-item" href="search.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="nav-label">البحث</span></a>
+ <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="nav-label">إضافة منشور</span></a>
  <a class="nav-item active" href="messages.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="nav-label">الرسائل</span></a>
  <a class="nav-item" href="notifications.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span class="nav-label">الإشعارات</span></a>
  <a class="nav-item" href="student.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span class="nav-label">حسابي</span></a>
