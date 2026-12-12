@@ -273,6 +273,195 @@ textarea:focus,input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb12}
 @media(max-width:370px){
  .spaces-grid{grid-template-columns:1fr}
 }
+
+/* CAMPUS ONE — unified modern community theme */
+:root{
+ --navy:#102b50;--blue:#2563eb;--bg:#f4f7fb;
+ --text:#172b46;--muted:#8490a2;--border:#e9eef5;
+ --red:#ef4444;--green:#16a34a;
+}
+body{
+ background:
+   radial-gradient(circle at 8% 2%,rgba(37,99,235,.055),transparent 25rem),
+   var(--bg);
+ color:var(--text);
+}
+header{
+ background:linear-gradient(110deg,#102b50 0%,#173e70 62%,#2563eb 140%);
+ color:#fff;border:0;padding:15px max(18px,calc((100% - 1100px)/2));
+ box-shadow:0 8px 26px rgba(16,43,80,.13);
+}
+.logo{color:#fff;letter-spacing:.35px}
+.header-sub{color:#dbeafe}
+.header-btn{
+ color:#fff;background:rgba(255,255,255,.13);
+ border:1px solid rgba(255,255,255,.18);
+ transition:.2s;
+}
+.header-btn:hover{background:rgba(255,255,255,.22)}
+.layout{max-width:1160px;margin:25px auto;padding-bottom:112px;gap:22px}
+.side-card,.panel,.space-card,.post,.empty{
+ border-color:rgba(226,234,244,.95);
+ box-shadow:0 8px 28px rgba(16,43,80,.045);
+}
+.side-card{padding:17px;border-radius:20px}
+.side-title{color:var(--navy);font-size:14px}
+.side-link{border-radius:12px;transition:.18s}
+.side-link.active,.side-link:hover{background:#eaf2ff;color:var(--blue)}
+.community-hero{
+ position:relative;overflow:hidden;isolation:isolate;
+ min-height:218px;margin:0 0 25px;padding:27px 30px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px;
+ color:#fff;border-radius:25px;
+ background:linear-gradient(112deg,#102b50 0%,#174477 65%,#2563eb 135%);
+ box-shadow:0 16px 38px rgba(16,43,80,.17);
+}
+.community-hero:before{
+ content:"";position:absolute;z-index:-1;width:310px;height:310px;
+ border:1px solid rgba(255,255,255,.11);border-radius:50%;
+ left:18%;top:-190px;box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 58px rgba(255,255,255,.02);
+}
+.hero-copy{max-width:590px;position:relative;z-index:2}
+.hero-kicker{display:inline-flex;font-size:10px;font-weight:800;letter-spacing:1.6px;color:#bfdbfe;margin-bottom:12px}
+.community-hero h1{font-size:clamp(23px,3vw,31px);line-height:1.35;margin:0 0 9px;font-weight:900}
+.community-hero p{font-size:13px;line-height:1.9;color:#dbeafe;max-width:520px;margin:0}
+.hero-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}
+.hero-primary,.hero-secondary{
+ border-radius:12px;padding:11px 16px;font-weight:800;font-size:12px;
+ transition:transform .18s,background .18s;
+}
+.hero-primary{background:#fff;color:var(--navy)}
+.hero-primary span{margin-right:8px}
+.hero-primary:hover,.hero-secondary:hover{transform:translateY(-2px)}
+.hero-secondary{color:#fff;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25)}
+.hero-art{position:relative;width:220px;height:165px;min-width:180px;display:grid;place-items:center}
+.hero-orbit{position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%;transform:rotate(-25deg)}
+.orbit-one{width:205px;height:112px}
+.orbit-two{width:155px;height:150px;transform:rotate(35deg)}
+.hero-glass-card{
+ width:154px;height:112px;border-radius:20px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+ background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+ border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);
+ box-shadow:0 15px 35px rgba(4,20,45,.18);transform:rotate(-5deg)
+}
+.hero-art-icon{font-size:26px;color:#bfdbfe}
+.hero-glass-card strong{font-size:12px}
+.hero-glass-card small{font-size:10px;color:#dbeafe}
+.hero-bubble{position:absolute;display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--blue);font-weight:900;box-shadow:0 8px 18px #061a3633}
+.bubble-one{width:32px;height:32px;top:8px;right:15px}
+.bubble-two{width:25px;height:25px;bottom:10px;left:8px}
+.page-heading{margin-bottom:20px}
+.page-heading h2{color:var(--navy);font-size:21px;font-weight:900}
+.section-heading{margin-top:24px}
+.section-heading h3,.feed-heading h3{color:var(--navy);font-weight:850}
+.primary{
+ background:linear-gradient(110deg,#2563eb,#1d4ed8);
+ box-shadow:0 6px 15px rgba(37,99,235,.16);
+ transition:.18s;
+}
+.primary:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(37,99,235,.22)}
+.secondary,.upload-label{background:#eaf2ff;color:#1d4ed8}
+.ghost{background:#f1f5f9}
+.spaces-grid{gap:15px}
+.space-card{
+ position:relative;overflow:hidden;padding:18px;border-radius:20px;
+ transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.space-card:after{
+ content:"";position:absolute;top:-35px;left:-35px;width:95px;height:95px;
+ border-radius:50%;background:rgba(37,99,235,.035);pointer-events:none;
+}
+.space-card:hover{transform:translateY(-4px);border-color:#bfdbfe;box-shadow:0 14px 30px rgba(37,99,235,.10)}
+.space-icon{
+ background:linear-gradient(145deg,#eaf2ff,#dbeafe);color:#2563eb;
+ border:1px solid #dbeafe;border-radius:16px;
+}
+.space-name{font-size:14px;color:var(--navy)}
+.space-description{min-height:42px}
+.space-meta{border-color:#edf1f7}
+.space-arrow{font-weight:900}
+.pending-item{border-radius:15px;box-shadow:0 4px 15px rgba(16,43,80,.035)}
+.space-banner{
+ background:linear-gradient(115deg,#102b50,#174477 72%,#2563eb);
+ border-radius:22px;box-shadow:0 12px 28px rgba(16,43,80,.13);
+}
+.composer{border-radius:20px;box-shadow:0 8px 25px rgba(16,43,80,.045)}
+textarea,.comment-form input,.modal input,.modal textarea,.modal select{
+ background:#fbfcfe;border-color:#e5ebf3;border-radius:13px;
+}
+textarea:focus,input:focus,select:focus{border-color:#93c5fd;box-shadow:0 0 0 4px rgba(37,99,235,.08)}
+.post{border-radius:20px}
+.post-head{padding:16px 17px 10px}
+.post-content{line-height:1.95}
+.post-image{background:#f1f5f9}
+.post-actions{margin:0 13px}
+.action-btn{transition:background .16s,color .16s}
+.action-btn:hover{background:#eff6ff;color:var(--blue)}
+.action-btn .symbol{font-size:22px}
+.comment-body{background:#f2f6fc}
+.modal{border:1px solid #e8eef6;box-shadow:0 24px 80px rgba(8,25,48,.25)}
+.modal h3{color:var(--navy)}
+.toast{background:#102b50;box-shadow:0 10px 28px rgba(16,43,80,.22)}
+.bottom-nav{
+ display:flex;align-items:stretch;justify-content:space-around;
+ background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+ border-top:1px solid #e7edf5;
+ box-shadow:0 -8px 28px rgba(16,43,80,.07);
+ padding:7px max(3px,calc((100% - 760px)/2)) calc(7px + env(safe-area-inset-bottom));
+}
+.bottom-nav a,.bottom-nav .nav-create{
+ flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:3px;text-decoration:none;color:#8490a2;
+ background:transparent;font-size:9px;line-height:1.35;font-weight:650;
+ padding:3px 1px;border-radius:12px;transition:.18s;
+}
+.bottom-nav svg{width:20px;height:20px}
+.bottom-nav a.active{color:var(--blue);font-weight:900}
+.bottom-nav a.active svg{filter:drop-shadow(0 3px 5px rgba(37,99,235,.18))}
+.bottom-nav .nav-create{color:#64748b}
+.nav-create-icon{
+ width:31px;height:27px;display:grid;place-items:center;
+ border-radius:10px;background:linear-gradient(135deg,#2563eb,#1d4ed8);
+ color:#fff;box-shadow:0 5px 12px rgba(37,99,235,.23);
+}
+.nav-create-icon svg{width:18px;height:18px}
+.bottom-nav .nav-create:hover{color:var(--blue)}
+.bottom-nav .nav-create:active .nav-create-icon{transform:scale(.94)}
+@media(max-width:700px){
+ .layout{margin:14px auto;padding-left:12px;padding-right:12px;padding-bottom:112px}
+ header{padding:13px 15px}
+ .community-hero{min-height:190px;padding:22px 19px;border-radius:21px;margin-bottom:21px}
+ .hero-art{width:120px;min-width:105px;height:130px;transform:scale(.82);transform-origin:center}
+ .hero-glass-card{width:130px;height:100px}
+ .orbit-one{width:150px;height:90px}
+ .orbit-two{width:120px;height:120px}
+ .community-hero h1{font-size:22px}
+ .community-hero p{font-size:11px;max-width:340px}
+ .hero-kicker{font-size:9px;margin-bottom:8px}
+ .hero-actions{margin-top:14px;gap:7px}
+ .hero-primary,.hero-secondary{padding:10px 12px;font-size:11px}
+ .spaces-grid{gap:10px}
+ .space-card{padding:14px;border-radius:17px}
+ .space-icon{width:43px;height:43px}
+ .space-description{min-height:54px}
+ .bottom-nav a,.bottom-nav .nav-create{font-size:8px;gap:3px}
+ .bottom-nav svg{width:19px;height:19px}
+ .nav-create-icon{width:29px;height:25px}
+}
+@media(max-width:390px){
+ .community-hero{padding:19px 14px}
+ .hero-art{width:88px;min-width:78px;transform:scale(.68);margin-inline:-8px}
+ .community-hero h1{font-size:19px}
+ .community-hero p{font-size:10px}
+ .hero-primary,.hero-secondary{font-size:10px;padding:9px 10px}
+ .bottom-nav a,.bottom-nav .nav-create{font-size:7px}
+ .bottom-nav svg{width:18px;height:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 
@@ -379,31 +568,35 @@ textarea:focus,input:focus{border-color:#93c5fd;box-shadow:0 0 0 3px #2563eb12}
  </main>
 </div>
 
-<nav class="bottom-nav">
- <a href="dashboard.html">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
-  الرئيسية
- </a>
- <a href="community.html" class="active">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5a3.5 3.5 0 0 1 0 7m2 2a5.5 5.5 0 0 1 3.5 5.1V20"/></svg>
-  المجتمع
- </a>
- <a href="search.html">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
-  البحث
- </a>
- <a href="messages.html">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H9l-5 4z"/></svg>
-  الرسائل
- </a>
- <a href="notifications.html">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-  الإشعارات
- </a>
- <a href="student.html">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-  حسابي
- </a>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+  <a href="dashboard.html">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg>
+   <span>الرئيسية</span>
+  </a>
+  <a href="community.html" class="active" aria-current="page">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20zM16 5a3.5 3.5 0 0 1 0 7m2 2a5.5 5.5 0 0 1 3.5 5.1V20"/></svg>
+   <span>المجتمع</span>
+  </a>
+  <a href="search.html">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+   <span>البحث</span>
+  </a>
+  <button type="button" class="nav-create" id="navCreatePost" aria-label="إضافة منشور">
+   <span class="nav-create-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></span>
+   <span>إضافة منشور</span>
+  </button>
+  <a href="messages.html">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v12H9l-5 4z"/></svg>
+   <span>الرسائل</span>
+  </a>
+  <a href="notifications.html">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+   <span>الإشعارات</span>
+  </a>
+  <a href="student.html">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+   <span>حسابي</span>
+  </a>
 </nav>
 
 <!-- نافذة اقتراح مساحة -->
@@ -1233,6 +1426,20 @@ async function submitSpaceRequest(){
   btn.textContent='إرسال الاقتراح';
  }
 }
+
+
+$('heroExploreBtn').addEventListener('click',()=>{
+ $('spacesGrid').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('heroSuggestBtn').addEventListener('click',openRequestModal);
+$('navCreatePost').addEventListener('click',()=>{
+ if(!activeSpace){
+  toast('افتح إحدى المساحات أولاً حتى تنشر فيها.');
+  return;
+ }
+ $('composer').scrollIntoView({behavior:'smooth',block:'center'});
+ setTimeout(()=>$('postText').focus({preventScroll:true}),250);
+});
 
 $('requestSpaceBtn').addEventListener('click',openRequestModal);
 $('cancelRequest').addEventListener('click',closeRequestModal);
