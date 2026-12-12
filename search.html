@@ -1,319 +1,313 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1930">
-<title>CAMPUS ONE | البحث عن الطلاب</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061b3c">
+<meta name="description" content="اكتشف زملاءك وطلاب جامعتك على CAMPUS ONE">
+<title>CAMPUS ONE | اكتشف الطلاب</title>
 
 <style>
 *{box-sizing:border-box}
 :root{
- --navy:#102b46;
- --blue:#2563eb;
- --light:#eff6ff;
- --bg:#f1f5f9;
- --text:#102b46;
- --muted:#64748b;
- --border:#e7edf5;
+ --navy:#061b3c;
+ --navy-deep:#020d20;
+ --navy-panel:#0a2852;
+ --blue:#1677ff;
+ --blue-light:#55adff;
+ --text:#f3f8ff;
+ --muted:#a7bfdc;
+ --border:rgba(116,174,238,.22);
+ --glass:rgba(10,39,78,.78);
 }
+html{scroll-behavior:smooth}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- padding-bottom:100px;
+ margin:0;min-height:100vh;padding-bottom:112px;
+ color:var(--text);font-family:Arial,sans-serif;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(22,119,255,.22),transparent 34%),
+  radial-gradient(ellipse at 96% 38%,rgba(17,91,180,.17),transparent 32%),
+  linear-gradient(145deg,#061b3c 0%,#041630 52%,#020d20 100%);
+ background-attachment:fixed;
 }
-header{
- background:#0b1930;
- color:white;
- padding:20px 16px;
+button,input{font:inherit}
+button{ -webkit-tap-highlight-color:transparent }
+.page-header{
+ position:relative;overflow:hidden;padding:22px 17px 27px;
+ background:linear-gradient(115deg,rgba(13,55,108,.97),rgba(4,23,53,.97));
+ border-bottom:1px solid rgba(106,172,245,.25);
+ box-shadow:0 12px 38px rgba(0,0,0,.2);
 }
-.header-inner{
- max-width:850px;
- margin:auto;
+.page-header:before,.page-header:after{
+ content:"";position:absolute;border:1px solid rgba(112,181,255,.12);
+ border-radius:50%;pointer-events:none;
 }
-header h2{margin:0 0 7px;font-size:22px}
-header p{margin:0;color:#cbd5e1;font-size:13px}
-.container{
- max-width:850px;
- margin:25px auto;
- padding:0 15px;
+.page-header:before{width:270px;height:270px;left:-95px;top:-175px}
+.page-header:after{width:190px;height:190px;left:-8px;top:-133px}
+.header-inner{max-width:920px;margin:auto;position:relative;z-index:1}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-mark{
+ width:48px;height:48px;flex:none;display:grid;place-items:center;
+ border-radius:16px;color:#dff1ff;
+ background:linear-gradient(145deg,rgba(54,151,255,.36),rgba(8,62,132,.45));
+ border:1px solid rgba(132,195,255,.4);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 22px rgba(0,0,0,.18);
 }
-.search-box{
- background:white;
- padding:18px;
- border-radius:16px;
- box-shadow:0 3px 15px #102b4610;
+.brand-mark svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand-copy{min-width:0}
+.brand-name{font-size:11px;letter-spacing:2px;color:#80c2ff;font-weight:900}
+.brand-title{margin:5px 0 0;font-size:22px;line-height:1.4;font-weight:800}
+.header-subtitle{margin:12px 0 0;color:#c5d9f1;font-size:12px;line-height:1.8}
+.container{max-width:920px;margin:25px auto;padding:0 15px}
+.intro-row{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}
+.eyebrow{color:#73baff;font-size:10px;font-weight:900;letter-spacing:1.7px;margin-bottom:6px}
+.section-title{margin:0;color:#f3f8ff;font-size:19px;line-height:1.45}
+.section-description{margin:6px 0 0;color:#a9bfdc;font-size:12px;line-height:1.8}
+.intro-art{
+ width:61px;height:61px;flex:none;display:grid;place-items:center;border-radius:20px;
+ color:#8bcaff;background:linear-gradient(145deg,rgba(37,130,255,.24),rgba(8,47,98,.38));
+ border:1px solid rgba(109,178,246,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
 }
-.search-box label{
- display:block;
- font-weight:bold;
- margin-bottom:12px;
+.intro-art svg{width:29px;height:29px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.search-panel{
+ position:relative;overflow:hidden;padding:19px;border-radius:21px;
+ border:1px solid rgba(110,168,233,.29);
+ background:linear-gradient(145deg,rgba(13,48,91,.94),rgba(5,27,59,.96));
+ box-shadow:0 15px 40px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.search-panel:before{
+ content:"";position:absolute;width:210px;height:210px;left:-125px;top:-145px;
+ border-radius:50%;background:rgba(35,128,255,.13);filter:blur(5px);pointer-events:none;
+}
+.search-label{display:block;position:relative;margin-bottom:12px;color:#eaf4ff;font-size:13px;font-weight:800}
+.search-field{position:relative;display:flex;align-items:center}
+.search-icon{
+ position:absolute;z-index:1;left:15px;width:21px;height:21px;
+ stroke:#83c4ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;
 }
 .search-input{
- width:100%;
- padding:15px;
- border:1px solid #dbe3ee;
- border-radius:12px;
- outline:none;
- font-size:16px;
- direction:ltr;
- text-align:left;
+ width:100%;height:54px;padding:0 16px 0 48px;border-radius:14px;
+ border:1px solid rgba(122,177,235,.34);outline:none;
+ color:#f3f8ff;background:rgba(2,17,39,.72);
+ direction:ltr;text-align:left;font-size:15px;transition:border-color .2s,box-shadow .2s,background .2s;
 }
-.search-input:focus{border-color:#2563eb}
-.hint{
- color:#64748b;
- font-size:12px;
- margin-top:10px;
+.search-input::placeholder{color:#829ab8}
+.search-input:focus{border-color:#3999ff;box-shadow:0 0 0 4px rgba(37,130,255,.14);background:rgba(3,22,49,.94)}
+.clear-search{
+ position:absolute;right:10px;width:30px;height:30px;border:0;border-radius:9px;
+ display:none;place-items:center;color:#a9c5e7;background:rgba(116,166,224,.12);cursor:pointer;
 }
+.clear-search.visible{display:grid}
+.clear-search svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.search-hint{display:flex;align-items:center;gap:7px;margin-top:11px;color:#9db7d7;font-size:11px;line-height:1.7}
+.hint-icon{width:16px;height:16px;flex:none;border:1px solid #6da9e8;border-radius:50%;display:grid;place-items:center;color:#8dc6ff;font-size:10px;font-weight:bold}
+.results-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:25px 3px 13px}
+.results-title{margin:0;color:#edf6ff;font-size:15px;font-weight:900}
+.results-count{color:#8eacd0;font-size:10px;white-space:nowrap}
+.results-grid{display:grid;grid-template-columns:1fr;gap:10px}
 .status{
- text-align:center;
- padding:25px 10px;
- color:#64748b;
- font-size:14px;
+ min-height:135px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:9px;padding:25px 15px;text-align:center;color:#b8cde6;font-size:13px;line-height:1.9;
+ border:1px dashed rgba(92,151,219,.4);border-radius:18px;
+ background:linear-gradient(145deg,rgba(12,43,82,.85),rgba(5,25,55,.9));
 }
-.results-title{
- margin:24px 3px 12px;
- font-size:16px;
- font-weight:bold;
+.status-symbol{
+ width:42px;height:42px;display:grid;place-items:center;border-radius:14px;
+ color:#81c1ff;background:rgba(35,123,226,.15);border:1px solid rgba(107,176,245,.2);
 }
+.status-symbol svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .student-card{
- background:white;
- padding:14px;
- border-radius:14px;
- display:flex;
- align-items:center;
- gap:13px;
- margin-bottom:10px;
- box-shadow:0 2px 10px #102b4608;
+ min-width:0;display:flex;align-items:center;gap:12px;padding:14px;
+ border-radius:18px;border:1px solid rgba(106,163,226,.25);
+ background:linear-gradient(145deg,rgba(12,43,82,.95),rgba(5,26,57,.97));
+ box-shadow:0 8px 22px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.035);
+ transition:transform .18s,border-color .18s,box-shadow .18s;
 }
+.student-card:hover{transform:translateY(-2px);border-color:rgba(73,157,255,.58);box-shadow:0 12px 28px rgba(0,0,0,.22)}
+.avatar-wrap{position:relative;flex:none}
 .avatar{
- width:52px;
- height:52px;
- border-radius:50%;
- background:#e2e8f0;
- object-fit:cover;
- flex-shrink:0;
+ width:55px;height:55px;display:block;border-radius:18px;object-fit:cover;
+ background:#12345f;border:1px solid rgba(127,184,244,.36);
 }
 .student-info{flex:1;min-width:0}
-.student-name{
- font-weight:bold;
- margin-bottom:6px;
-}
-.username{
- color:#64748b;
- font-size:13px;
- direction:ltr;
- text-align:right;
-}
+.student-name{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:7px;color:#f0f7ff;font-size:14px;font-weight:900;overflow-wrap:anywhere}
+.username{color:#91b4dc;font-size:12px;direction:ltr;text-align:right;overflow-wrap:anywhere}
 .verified{
- color:#2563eb;
- font-size:13px;
- margin-right:4px;
+ width:17px;height:17px;display:inline-grid;place-items:center;flex:none;
+ border-radius:50%;color:#fff;background:#1685ff;font-size:11px;font-weight:900;
+ box-shadow:0 0 12px rgba(22,133,255,.35);
 }
 .open-profile{
- border:0;
- background:#2563eb;
- color:white;
- padding:10px 13px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
+ flex:none;border:1px solid rgba(109,182,255,.42);
+ background:linear-gradient(120deg,#258dff,#075bd5);color:white;
+ padding:10px 14px;border-radius:11px;font-size:11px;font-weight:900;
+ cursor:pointer;white-space:nowrap;box-shadow:0 5px 15px rgba(0,91,213,.25);
+ transition:filter .18s,transform .18s;
 }
-.back{
- display:inline-block;
- margin-top:18px;
- color:#2563eb;
- text-decoration:none;
- font-size:14px;
+.open-profile:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.open-profile:focus-visible,.clear-search:focus-visible,.nav-item:focus-visible{outline:2px solid #8bcaff;outline-offset:3px}
+.back-link{
+ display:inline-flex;align-items:center;gap:8px;margin-top:19px;padding:10px 13px;
+ border:1px solid rgba(103,164,229,.24);border-radius:11px;
+ color:#83c1ff;background:rgba(8,37,75,.55);font-size:12px;font-weight:800;text-decoration:none;
 }
-
-/* شريط التنقل الموحد */
+.back-link:hover{background:rgba(22,91,165,.25)}
 .bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:#ffffffed;
- backdrop-filter:blur(18px);
- border-top:1px solid #e5eaf1;
- display:flex;
- justify-content:space-around;
- align-items:center;
- padding:9px 3px calc(9px + env(safe-area-inset-bottom));
- z-index:100;
- box-shadow:0 -5px 25px #102b4608;
+ position:fixed;left:0;right:0;bottom:0;z-index:100;
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:end;gap:0;
+ padding:9px 3px calc(8px + env(safe-area-inset-bottom));direction:rtl;
+ background:linear-gradient(180deg,rgba(7,29,64,.97),rgba(3,17,42,.99));
+ border-top:1px solid rgba(74,139,220,.38);box-shadow:0 -8px 28px rgba(0,0,0,.25);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
 }
 .nav-item{
- position:relative;
- color:#8995a7;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:4px;
- font-size:10px;
- font-weight:600;
- text-decoration:none;
- flex:1;
- min-width:0;
- padding:6px 1px;
- border-radius:13px;
+ min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;
+ padding:3px 0;color:#9fb5d2;text-align:center;text-decoration:none;
+ font-size:9px;font-weight:700;line-height:1.4;-webkit-tap-highlight-color:transparent;
 }
-.nav-icon{
- width:25px;
- height:25px;
- display:grid;
- place-items:center;
-}
-.nav-icon svg{
- width:23px;
- height:23px;
- stroke:currentColor;
- fill:none;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-.nav-item.active{
- color:var(--blue);
- background:#eff6ff;
-}
-.nav-item.active .nav-icon svg{
- stroke-width:2.4;
-}
+.nav-icon{width:25px;height:25px;display:grid;place-items:center}
+.nav-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:#69b8ff;text-shadow:0 0 12px rgba(44,139,255,.42)}
+.nav-item.active .nav-icon svg{stroke-width:2.25;filter:drop-shadow(0 0 6px rgba(37,138,255,.55))}
 .nav-label{white-space:nowrap}
-
-@media(min-width:701px){
- .bottom-nav{
-  max-width:650px;
-  left:50%;
-  right:auto;
-  transform:translateX(-50%);
-  bottom:12px;
-  width:calc(100% - 30px);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:9px;
-  box-shadow:0 8px 35px #102b4620;
- }
+.nav-item.create-post{color:#fff;transform:translateY(-5px)}
+.create-post .nav-icon{
+ width:43px;height:43px;margin-top:-15px;border-radius:15px;
+ background:linear-gradient(145deg,#328eff,#0752dc);border:1px solid rgba(128,205,255,.65);
+ box-shadow:0 0 0 4px rgba(23,112,255,.12),0 5px 18px rgba(0,84,210,.35);
 }
+.create-post .nav-icon svg{width:23px;height:23px;stroke:#fff;stroke-width:2.2}
+@media(min-width:620px){
+ .results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bottom-nav{
+  max-width:760px;left:50%;right:auto;bottom:12px;width:calc(100% - 30px);
+  transform:translateX(-50%);border:1px solid rgba(92,151,219,.32);border-radius:21px;
+  padding:10px 8px;box-shadow:0 9px 35px rgba(0,0,0,.32);
+ }
+ .nav-item{font-size:10px;gap:5px}
+}
+@media(max-width:380px){
+ .nav-item{font-size:8px}
+ .nav-icon,.nav-icon svg{width:22px;height:22px}
+ .create-post .nav-icon{width:39px;height:39px}
+ .student-card{gap:9px;padding:11px}
+ .avatar{width:49px;height:49px;border-radius:16px}
+ .open-profile{padding:9px 11px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 
 <body>
-
-<header>
+<header class="page-header">
  <div class="header-inner">
-  <h2>🔎 البحث عن الطلاب</h2>
-  <p>CAMPUS ONE — اكتشف زملاءك في الجامعة</p>
+  <div class="brand-row">
+   <div class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M8.5 10.8h4.6M10.8 8.5v4.6"/></svg>
+   </div>
+   <div class="brand-copy">
+    <div class="brand-name">CAMPUS ONE</div>
+    <h1 class="brand-title">اكتشف زملاءك</h1>
+   </div>
+  </div>
+  <p class="header-subtitle">اعثر على طلاب جامعتك وتعرّف على مجتمعك الجامعي.</p>
  </div>
 </header>
 
 <main class="container">
-
- <section class="search-box">
-  <label for="searchInput">ابحث باسم المستخدم</label>
-  <input
-   id="searchInput"
-   class="search-input"
-   type="text"
-   placeholder="مثال: mouhamed_25"
-   autocomplete="off"
-   maxlength="20"
-  >
-  <div class="hint">اكتب حرفين على الأقل للبحث عن حساب.</div>
+ <section class="intro-row" aria-label="مقدمة البحث">
+  <div>
+   <div class="eyebrow">DISCOVER YOUR CAMPUS</div>
+   <h2 class="section-title">ابحث عن الطلاب</h2>
+   <p class="section-description">اكتب اسم المستخدم للوصول إلى الملف الشخصي للطالب.</p>
+  </div>
+  <div class="intro-art" aria-hidden="true">
+   <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0M16 4.8a3.5 3.5 0 0 1 0 6.7M17 14.3a5.8 5.8 0 0 1 4.2 5.7"/></svg>
+  </div>
  </section>
 
- <div class="results-title">نتائج البحث</div>
- <div id="results" class="status">
-  اكتب اسم المستخدم للعثور على الطلاب.
+ <section class="search-panel" aria-label="البحث">
+  <label class="search-label" for="searchInput">اسم المستخدم</label>
+  <div class="search-field">
+   <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+   <input id="searchInput" class="search-input" type="text" placeholder="مثال: mouhamed_25" autocomplete="off" maxlength="20" spellcheck="false" aria-describedby="searchHint">
+   <button id="clearSearch" class="clear-search" type="button" aria-label="مسح البحث">
+    <svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg>
+   </button>
+  </div>
+  <div id="searchHint" class="search-hint"><span class="hint-icon">i</span> اكتب حرفين على الأقل للبحث عن حساب.</div>
+ </section>
+
+ <div class="results-header">
+  <h2 class="results-title">نتائج البحث</h2>
+  <span id="resultsCount" class="results-count">بانتظار البحث</span>
+ </div>
+ <div id="results" class="status" aria-live="polite" aria-busy="false">
+  <span class="status-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
+  <span>اكتب اسم المستخدم للعثور على الطلاب.</span>
  </div>
 
- <a class="back" href="dashboard.html">← العودة إلى الرئيسية</a>
-
+ <a class="back-link" href="dashboard.html"><span aria-hidden="true">←</span> العودة إلى الرئيسية</a>
 </main>
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
  <a class="nav-item" href="dashboard.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>
-  </span>
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span>
   <span class="nav-label">الرئيسية</span>
  </a>
-
  <a class="nav-item" href="community.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-  </span>
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
   <span class="nav-label">المجتمع</span>
  </a>
-
- <a class="nav-item active" href="search.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-  </span>
+ <a class="nav-item active" href="search.html" aria-current="page">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>
   <span class="nav-label">البحث</span>
  </a>
-
+ <a class="nav-item create-post" href="community.html" aria-label="إضافة منشور">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+  <span class="nav-label">إضافة منشور</span>
+ </a>
  <a class="nav-item" href="messages.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
-  </span>
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span>
   <span class="nav-label">الرسائل</span>
  </a>
-
  <a class="nav-item" href="notifications.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-  </span>
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
   <span class="nav-label">الإشعارات</span>
  </a>
-
  <a class="nav-item" href="student.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
-  </span>
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span>
   <span class="nav-label">حسابي</span>
  </a>
 </nav>
 
 <script type="module">
-import { createClient } from
-'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL =
-'https://rpvoajlzkoynimfowzgl.supabase.co';
+const SUPABASE_URL = 'https://rpvoajlzkoynimfowzgl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552';
 
-const SUPABASE_KEY =
-'sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552';
-
-const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const input = document.getElementById('searchInput');
 const results = document.getElementById('results');
+const resultsCount = document.getElementById('resultsCount');
+const clearButton = document.getElementById('clearSearch');
 
 let timer = null;
 let requestNumber = 0;
 
 function showMessage(message){
  results.className = 'status';
- results.textContent = message;
-}
-
-function escapeHTML(value){
- return String(value ?? '').replace(/[&<>"']/g, char => ({
-  '&':'&amp;',
-  '<':'&lt;',
-  '>':'&gt;',
-  '"':'&quot;',
-  "'":'&#39;'
- })[char]);
+ results.setAttribute('aria-busy','false');
+ results.replaceChildren();
+ const symbol = document.createElement('span');
+ symbol.className = 'status-symbol';
+ symbol.setAttribute('aria-hidden','true');
+ symbol.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+ const text = document.createElement('span');
+ text.textContent = message;
+ results.append(symbol,text);
+ resultsCount.textContent = '0 نتائج';
 }
 
 async function searchStudents(term){
@@ -324,13 +318,15 @@ async function searchStudents(term){
   return;
  }
 
- showMessage('جاري البحث...');
+ results.className = 'status';
+ results.setAttribute('aria-busy','true');
+ results.replaceChildren();
+ const loadingText = document.createElement('span');
+ loadingText.textContent = 'جاري البحث عن الطلاب...';
+ results.appendChild(loadingText);
+ resultsCount.textContent = 'جارٍ البحث';
 
- const {data,error} = await supabase.rpc(
-  'search_students',
-  {search_term:term}
- );
-
+ const {data,error} = await supabase.rpc('search_students',{search_term:term});
  if(currentRequest !== requestNumber) return;
 
  if(error){
@@ -340,33 +336,45 @@ async function searchStudents(term){
  }
 
  if(!data || data.length === 0){
-  showMessage('لم نعثر على حساب بهذا الاسم.');
+  showMessage('لم نعثر على حساب بهذا الاسم. جرّب كتابة اسم مستخدم آخر.');
   return;
  }
 
- results.className = '';
+ results.className = 'results-grid';
+ results.setAttribute('aria-busy','false');
  results.replaceChildren();
+ resultsCount.textContent = `${data.length} نتيجة`;
 
  for(const student of data){
+  if(currentRequest !== requestNumber) return;
+
   const card = document.createElement('article');
   card.className = 'student-card';
+
+  const avatarWrap = document.createElement('div');
+  avatarWrap.className = 'avatar-wrap';
 
   const avatar = document.createElement('img');
   avatar.className = 'avatar';
   avatar.alt = 'الصورة الشخصية';
-  avatar.src = 'https://placehold.co/100x100/e2e8f0/64748b?text=User';
+  avatar.loading = 'lazy';
+  avatar.src = 'https://placehold.co/100x100/12345f/9fcaff?text=User';
+  avatar.onerror = () => { avatar.onerror = null; avatar.src = 'https://placehold.co/100x100/12345f/9fcaff?text=User'; };
 
   if(student.profile_avatar_path){
-   const {data: signedData} =
-    await supabase.storage
+   try{
+    const {data:signedData,error:signedError} = await supabase.storage
      .from('community-media')
      .createSignedUrl(student.profile_avatar_path,3600);
-
-   if(signedData?.signedUrl){
-    avatar.src = signedData.signedUrl;
+    if(!signedError && signedData?.signedUrl) avatar.src = signedData.signedUrl;
+   }catch(avatarError){
+    console.warn('تعذر تحميل الصورة الشخصية:',avatarError);
    }
   }
 
+  if(currentRequest !== requestNumber) return;
+
+  avatarWrap.appendChild(avatar);
   const info = document.createElement('div');
   info.className = 'student-info';
 
@@ -379,42 +387,47 @@ async function searchStudents(term){
    verified.className = 'verified';
    verified.textContent = '✓';
    verified.title = 'حساب موثّق';
+   verified.setAttribute('aria-label','حساب موثّق');
    name.appendChild(verified);
   }
 
   const username = document.createElement('div');
   username.className = 'username';
-  username.textContent = '@' + student.username;
-
+  username.textContent = '@' + (student.username || '');
   info.append(name,username);
 
   const button = document.createElement('button');
   button.className = 'open-profile';
-  button.textContent = 'عرض';
-
+  button.type = 'button';
+  button.textContent = 'عرض الملف';
   button.addEventListener('click',()=>{
-   window.location.href =
-    'student.html?user=' +
-    encodeURIComponent(student.id);
+   window.location.href = 'student.html?user=' + encodeURIComponent(student.id);
   });
 
-  card.append(avatar,info,button);
+  card.append(avatarWrap,info,button);
   results.appendChild(card);
  }
 }
 
 input.addEventListener('input',()=>{
  clearTimeout(timer);
+ const hasText = input.value.trim().length > 0;
+ clearButton.classList.toggle('visible',hasText);
  const term = input.value.trim().replace(/^@/,'').toLowerCase();
+ timer = setTimeout(()=>searchStudents(term),400);
+});
 
- timer = setTimeout(()=>{
-  searchStudents(term);
- },400);
+clearButton.addEventListener('click',()=>{
+ input.value = '';
+ clearButton.classList.remove('visible');
+ clearTimeout(timer);
+ requestNumber++;
+ showMessage('اكتب اسم المستخدم للعثور على الطلاب.');
+ input.focus();
 });
 
 async function checkSession(){
  const {data,error} = await supabase.auth.getSession();
-
  if(error || !data.session){
   window.location.href = 'auth.html';
  }
@@ -422,6 +435,5 @@ async function checkSession(){
 
 checkSession();
 </script>
-
 </body>
 </html>
