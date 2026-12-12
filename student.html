@@ -21,20 +21,34 @@ button,a,input{font-family:inherit}button{cursor:pointer}a{text-decoration:none;
 .brand{display:flex;align-items:center;gap:11px;direction:ltr}.brand-mark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#398bff,#1452bd);font-size:12px;font-weight:900;letter-spacing:-1px;box-shadow:0 7px 22px #1677ff45}.brand-copy strong{display:block;font-size:16px;letter-spacing:1.3px}.brand-copy small{display:block;color:#8da8ca;font-size:10px;letter-spacing:.4px;margin-top:3px}
 .header-actions{display:flex;align-items:center;gap:12px}.header-link{font-size:13px;color:#c5d7f1;padding:9px 13px;border-radius:10px}.header-link:hover{background:#ffffff0b;color:white}.icon-button{width:42px;height:42px;border:1px solid var(--border);background:#ffffff09;color:#eaf2ff;border-radius:13px;display:grid;place-items:center;transition:.2s}.icon-button:hover{border-color:#428cff;background:#1a4f8c44}.icon-button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 main{max-width:1040px;margin:28px auto 0;padding:0 18px 65px}.message{max-width:620px;margin:45px auto;padding:25px;background:var(--surface);border:1px solid var(--border);border-radius:18px;text-align:center;color:#c4d2e7;line-height:1.8}.action-link{display:inline-flex;margin-top:12px;background:#1c65d5;padding:11px 17px;border-radius:10px;color:white}
-.profile-shell{border:1px solid var(--border);border-radius:25px;overflow:hidden;background:linear-gradient(145deg,rgba(17,43,76,.92),rgba(8,25,47,.96));box-shadow:0 22px 70px #0004}.profile-cover{height:245px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 5%,#4b9cff80 0,transparent 34%),radial-gradient(ellipse at 15% 85%,#1558b977 0,transparent 42%),linear-gradient(120deg,#071a34 0%,#123e77 54%,#0b2550 100%)}.profile-cover:before,.profile-cover:after{content:"";position:absolute;border:1px solid #ffffff17;border-radius:50%;transform:rotate(-24deg)}.profile-cover:before{width:520px;height:220px;right:-100px;top:30px}.profile-cover:after{width:420px;height:180px;left:-140px;bottom:-100px}.cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1}.profile-cover:after{pointer-events:none}
+.profile-shell{border:1px solid var(--border);border-radius:25px;overflow:hidden;background:linear-gradient(145deg,rgba(17,43,76,.92),rgba(8,25,47,.96));box-shadow:0 22px 70px #0004}.profile-cover{height:245px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 5%,#4b9cff80 0,transparent 34%),radial-gradient(ellipse at 15% 85%,#1558b977 0,transparent 42%),linear-gradient(120deg,#071a34 0%,#123e77 54%,#0b2550 100%)}.profile-cover:before,.profile-cover:after{content:"";position:absolute;border:1px solid #ffffff17;border-radius:50%;transform:rotate(-24deg)}.profile-cover:before{width:520px;height:220px;right:-100px;top:30px}.profile-cover:after{width:420px;height:180px;left:-140px;bottom:-100px} .cover-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;z-index:1}.profile-cover:after{pointer-events:none}
+.cover-edit-button{position:absolute;z-index:4;left:16px;bottom:15px;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #ffffff45;border-radius:11px;background:rgba(4,17,35,.78);backdrop-filter:blur(12px);color:#f3f8ff;font-size:12px;font-weight:700;box-shadow:0 8px 24px #0004}
+.cover-edit-button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.file-input-hidden{display:none!important}
+.profile-completion{max-width:560px;margin-top:19px;padding:13px 14px;border:1px solid var(--border);background:#ffffff06;border-radius:13px}
+.completion-head{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:#a9bfdc;margin-bottom:9px}
+.completion-head strong{font-size:12px;color:#eaf3ff}
+.completion-track{height:6px;background:#06172d;border-radius:99px;overflow:hidden}
+.completion-fill{height:100%;width:0;background:linear-gradient(90deg,#236fff,#65b2ff);border-radius:99px;transition:width .3s ease}
+.profile-completion small{display:block;color:#8099b9;font-size:10px;margin-top:8px;line-height:1.6}
+
 .profile-card{position:relative;padding:0 38px 29px;background:linear-gradient(180deg,rgba(13,34,61,.98),rgba(9,27,49,.98))}.profile-top{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr);align-items:end;gap:24px;margin-top:-76px;z-index:3}.avatar-wrap{position:relative;width:150px;height:150px}.avatar{width:150px;height:150px;border-radius:27px;background:linear-gradient(140deg,#3188ff,#0c3b80);border:5px solid #102c4f;display:flex;align-items:center;justify-content:center;color:white;font-size:47px;font-weight:bold;overflow:hidden;box-shadow:0 14px 35px #0005}.avatar img{width:100%;height:100%;object-fit:cover;display:none}.avatar-wrap.editable .avatar{cursor:pointer}.avatar-edit{position:absolute;bottom:8px;left:8px;width:36px;height:36px;border:1px solid #ffffff55;border-radius:11px;background:#1768df;color:white;display:grid;place-items:center;padding:0}.avatar-edit svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.identity{min-width:0;padding:0 0 5px}.name-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.name-line h1{margin:0;color:#fff;font-size:29px;line-height:1.35;font-weight:800}.verified{width:22px;height:22px;border-radius:50%;background:#1684f8;color:white;display:none;align-items:center;justify-content:center}.verified svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.username-display{color:#78adff;font-size:14px;font-weight:700;margin-top:5px;direction:ltr;text-align:right;width:max-content;max-width:100%}.role{color:#9bb3d1;font-size:13px;margin-top:8px}.community-line{color:#c5d5e9;font-size:13px;margin-top:10px}
-.username-box{margin-top:16px;padding:15px;background:#071a32;border:1px solid #274b77;border-radius:15px;max-width:420px}.username-box label{display:block;font-size:12px;font-weight:700;margin-bottom:9px;color:#d9e7fa}.username-box input,.setting-input{width:100%;padding:12px 13px;background:#06152a;border:1px solid #2a4567;border-radius:10px;color:white;font-size:14px;outline:none;direction:ltr;text-align:left}.username-box input:focus,.setting-input:focus{border-color:#3889ff;box-shadow:0 0 0 3px #2878ff22}.username-save{margin-top:10px;width:100%;border:0;border-radius:10px;padding:12px;background:linear-gradient(120deg,#267cff,#1756c5);color:white;font-weight:700}.username-message{margin-top:9px;font-size:12px;color:#a8c9f5;line-height:1.6}
+.username-box{margin-top:16px;padding:15px;background:#071a32;border:1px solid #274b77;border-radius:15px;max-width:420px}.username-box label{display:block;font-size:12px;font-weight:700;margin-bottom:9px;color:#d9e7fa} .username-box input,.setting-input{width:100%;padding:12px 13px;background:#06152a;border:1px solid #2a4567;border-radius:10px;color:white;font-size:14px;outline:none;direction:ltr;text-align:left}.username-box input:focus,.setting-input:focus{border-color:#3889ff;box-shadow:0 0 0 3px #2878ff22}
+.setting-select,.setting-textarea{direction:rtl!important;text-align:right!important;line-height:1.7}
+.setting-select option{background:#0b213d;color:#f3f7ff}
+.setting-textarea{min-height:104px;resize:vertical;font-family:inherit}
+.username-save{margin-top:10px;width:100%;border:0;border-radius:10px;padding:12px;background:linear-gradient(120deg,#267cff,#1756c5);color:white;font-weight:700}.username-message{margin-top:9px;font-size:12px;color:#a8c9f5;line-height:1.6}
 .profile-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}.profile-btn{border:1px solid #2b4c73;border-radius:11px;padding:11px 17px;font-size:13px;font-weight:700;background:#ffffff0a;color:#dceaff;transition:.2s}.profile-btn:hover{border-color:#428cff;background:#1c4b8044}.profile-btn.primary{background:linear-gradient(120deg,#277dff,#1656c5);border-color:transparent;color:white;box-shadow:0 8px 22px #1266e644}.profile-btn.following{background:#17395d;color:#a9c8f2;border-color:#315b88}.profile-btn:disabled{opacity:.55;cursor:not-allowed}.profile-metrics{display:grid;grid-template-columns:repeat(3,1fr);max-width:560px;margin:27px 0 22px;padding:17px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.metric{text-align:center;position:relative}.metric:not(:last-child):after{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--border)}.metric strong{display:block;font-size:22px;color:#fff;margin-bottom:5px;font-weight:800}.metric span{font-size:12px;color:#91a6c2}
 .bio{max-width:760px;padding-top:2px;line-height:1.85}.bio-title{font-size:12px;color:#85a9d7;font-weight:700;margin-bottom:5px}.bio p{margin:0;color:#d6e2f2;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.university-line{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.university-line span{display:flex;align-items:center;gap:6px;border:1px solid var(--border);background:#ffffff08;padding:8px 12px;border-radius:10px;color:#a9bfdc;font-size:12px}.university-line b{color:#e4edfa;font-weight:600}.status-row{margin-top:14px}.status{display:inline-flex;padding:6px 11px;border-radius:8px;background:#58351d;color:#ffc17b;font-size:11px;border:1px solid #a65d2c55}.status.approved{background:#0c3e54;color:#7ed3ff;border-color:#227ba455}.status.rejected{background:#4b202c;color:#ff9ba5;border-color:#b94b5a55}
 .content-card{margin-top:22px;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:rgba(10,29,53,.9);box-shadow:0 15px 50px #0002}.tabs{display:flex;overflow-x:auto;scrollbar-width:none;background:#0b213d;border-bottom:1px solid var(--border)}.tabs::-webkit-scrollbar{display:none}.tab{flex:1;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-bottom:2px solid transparent;background:transparent;padding:17px 15px;color:#859bb8;font-size:12px;white-space:nowrap}.tab svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tab.active{color:#8cbaff;border-bottom-color:#3185ff;background:linear-gradient(180deg,#1b4d841c,transparent);font-weight:700}.tab-content{padding:21px}.panel{min-height:150px}.empty-state,.posts-empty{text-align:center;padding:35px 14px;color:#94a8c2;line-height:1.9}.empty-state h3,.posts-empty h3{margin:9px 0 6px;color:#dce8f8;font-size:16px}.empty-state p,.posts-empty p{margin:0;font-size:12px;color:#879bb6}.empty-mark{width:47px;height:47px;margin:0 auto 12px;border:1px solid #2d5c91;border-radius:15px;background:linear-gradient(145deg,#1c4f8a66,#0d2b51);position:relative}.empty-mark:after{content:"";position:absolute;inset:13px;border:1.5px solid #73aaff;border-radius:5px}
 .details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.detail{min-width:0;padding:15px;border:1px solid var(--border);border-radius:13px;background:#ffffff06}.detail small{display:block;color:#8299b7;margin-bottom:8px;font-size:11px}.detail strong{font-size:13px;color:#e5efff;overflow-wrap:anywhere}.admin-area{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}.admin-area>*{border:1px solid var(--border);border-radius:10px;padding:11px 15px;font-size:12px;color:#d8e8ff;background:#102b4c}.admin-area .secondary{background:#0c2340}.notice{margin-top:18px;padding:14px 16px;border-radius:13px;background:#102f51;border:1px solid #244d79;color:#a9c9f1;font-size:12px;line-height:1.8}
 .posts-list{display:flex;flex-direction:column;gap:16px}.profile-post{background:linear-gradient(145deg,#102945,#0b213b);border:1px solid var(--border);border-radius:17px;overflow:hidden;box-shadow:0 7px 24px #0002}.post-head{display:flex;align-items:center;gap:11px;padding:15px 16px}.post-avatar{width:42px;height:42px;border-radius:14px;object-fit:cover;background:#1d4c80;display:flex;align-items:center;justify-content:center;color:#ddecff;font-weight:bold;flex-shrink:0}.post-author{font-weight:bold;color:#eef5ff;font-size:13px}.post-date{color:#8298b4;font-size:10px;margin-top:5px}.repost-label{font-size:11px;color:#91b8eb;margin:0 16px 10px}.post-content{padding:0 17px 14px;font-size:14px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;color:#dce7f6}.post-media{width:100%;max-height:520px;object-fit:contain;display:block;background:#07182c}.post-stats{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;color:#8ea4bf;font-size:11px}.post-actions{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--border);margin:0 12px}.post-action{border:0;background:transparent;padding:12px 2px;display:flex;align-items:center;justify-content:center;gap:6px;color:#8ea4bf;font-size:11px;transition:.2s}.post-action:hover{background:#ffffff08;color:#b9d5ff}.post-action .action-icon{width:18px;height:18px;display:grid;place-items:center}.post-action .action-icon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.post-action.liked{color:#ff7186}.post-action.liked .action-icon svg{fill:#ff718622}.post-action.saved{color:#70aaff}.post-action.reposted{color:#52d5a5}.post-comments{padding:13px 15px 16px;border-top:1px solid var(--border);background:#091d35}.comment-list{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}.comment-item{background:#102945;border:1px solid var(--border);border-radius:11px;padding:10px 12px}.comment-author{font-size:11px;font-weight:bold;color:#8dbaff;margin-bottom:5px}.comment-text{font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;color:#e0eaf7}.comment-date{font-size:10px;color:#8195af;margin-top:5px}.comment-form{display:flex;gap:8px}.comment-input{flex:1;min-width:0;background:#07182e;border:1px solid #294564;border-radius:10px;padding:11px 12px;font-size:12px;color:#edf5ff;outline:none}.comment-input:focus{border-color:#3185ff}.comment-submit{border:0;border-radius:10px;background:#236fe2;color:white;padding:0 15px;font-weight:bold;font-size:11px}.comment-submit:disabled{opacity:.5}.post-message{font-size:11px;color:#91a7c1;padding:8px 2px}.toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:#102e50;color:#eaf3ff;padding:12px 18px;border:1px solid #3a6594;border-radius:12px;font-size:12px;z-index:150;box-shadow:0 8px 24px #0005;max-width:90%;text-align:center}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(6,20,40,.94);backdrop-filter:blur(18px);border-top:1px solid rgba(150,181,222,.15);display:flex;justify-content:space-around;align-items:center;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:100;box-shadow:0 -8px 30px #0002}.nav-item{position:relative;color:#8295af;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:600;text-decoration:none;flex:1;min-width:0;padding:6px 1px;border-radius:12px}.nav-icon{width:25px;height:25px;display:grid;place-items:center}.nav-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.nav-item.active{color:#8bbaff;background:#173b65}.nav-item.active .nav-icon svg{stroke-width:2.2}.nav-label{white-space:nowrap}
-.menu-overlay,.modal-overlay{position:fixed;inset:0;z-index:130;background:rgba(1,8,18,.68);backdrop-filter:blur(7px);display:flex;justify-content:flex-start;align-items:stretch}.profile-menu{width:min(390px,88vw);height:100%;padding:23px 19px;background:linear-gradient(180deg,#102b4c,#07182e);border-left:1px solid #34577f;box-shadow:20px 0 60px #0005;display:flex;flex-direction:column;gap:8px;animation:menuIn .22s ease-out}.menu-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:19px;margin-bottom:9px;border-bottom:1px solid var(--border)}.menu-top strong{font-size:17px}.menu-top small{display:block;color:#8da7c8;font-size:11px;margin-top:5px}.menu-close{width:36px;height:36px;background:#ffffff0a;border:1px solid var(--border);border-radius:10px;color:#d9e8fb;display:grid;place-items:center}.menu-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}.menu-action{display:flex;align-items:center;gap:13px;width:100%;padding:14px 12px;border:1px solid transparent;border-radius:12px;background:transparent;text-align:right;color:#deebfb;font-size:13px}.menu-action:hover{background:#ffffff09;border-color:var(--border)}.menu-action svg{width:19px;height:19px;stroke:#80b4ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.menu-action.danger{color:#ff9aa6;margin-top:auto}.menu-action.danger svg{stroke:#ff8190}.menu-divider{height:1px;background:var(--border);margin:7px 0}
-.modal-overlay{z-index:140;align-items:center;justify-content:center;padding:18px}.modal-card{width:min(440px,100%);background:linear-gradient(160deg,#123152,#091d35);border:1px solid #355a82;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008;animation:modalIn .18s ease-out}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.modal-head h3{font-size:17px;margin:0}.modal-desc{font-size:12px;color:#9cb1cc;line-height:1.8;margin:0 0 17px}.settings-option{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 12px;border:1px solid var(--border);background:#ffffff07;color:#e5effc;border-radius:12px;margin-top:9px;font-size:13px}.settings-option svg{width:20px;height:20px;stroke:#85b8ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.form-label{display:block;color:#b8c9de;font-size:12px;margin:13px 0 7px}.form-message{font-size:11px;line-height:1.7;margin-top:10px}.form-message.error{color:#ff929d}.form-message.success{color:#63dfb4}.modal-submit{width:100%;margin-top:17px;border:0;border-radius:11px;padding:12px;background:linear-gradient(120deg,#287eff,#185ac6);color:white;font-size:13px;font-weight:700}.modal-submit:disabled{opacity:.55;cursor:not-allowed}
+.menu-overlay,.modal-overlay{position:fixed;inset:0;z-index:130;background:rgba(1,8,18,.68);backdrop-filter:blur(7px);display:flex;justify-content:flex-start;align-items:stretch}.profile-menu{width:min(390px,88vw);height:100%;padding:23px 19px;background:linear-gradient(180deg,#102b4c,#07182e);border-left:1px solid #34577f;box-shadow:20px 0 60px #0005;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;animation:menuIn .22s ease-out}.menu-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:19px;margin-bottom:9px;border-bottom:1px solid var(--border)}.menu-top strong{font-size:17px}.menu-top small{display:block;color:#8da7c8;font-size:11px;margin-top:5px}.menu-close{width:36px;height:36px;background:#ffffff0a;border:1px solid var(--border);border-radius:10px;color:#d9e8fb;display:grid;place-items:center}.menu-close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}.menu-action{display:flex;align-items:center;gap:13px;width:100%;padding:14px 12px;border:1px solid transparent;border-radius:12px;background:transparent;text-align:right;color:#deebfb;font-size:13px}.menu-action:hover{background:#ffffff09;border-color:var(--border)}.menu-action svg{width:19px;height:19px;stroke:#80b4ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.menu-action.danger{color:#ff9aa6;margin-top:auto}.menu-action.danger svg{stroke:#ff8190}.menu-divider{height:1px;background:var(--border);margin:7px 0}
+.modal-overlay{z-index:140;align-items:center;justify-content:center;padding:18px}.modal-card{width:min(440px,100%);max-height:min(88vh,760px);overflow-y:auto;background:linear-gradient(160deg,#123152,#091d35);border:1px solid #355a82;border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008;animation:modalIn .18s ease-out}.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.modal-head h3{font-size:17px;margin:0}.modal-desc{font-size:12px;color:#9cb1cc;line-height:1.8;margin:0 0 17px}.settings-option{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:13px 12px;border:1px solid var(--border);background:#ffffff07;color:#e5effc;border-radius:12px;margin-top:9px;font-size:13px}.settings-option svg{width:20px;height:20px;stroke:#85b8ff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.form-label{display:block;color:#b8c9de;font-size:12px;margin:13px 0 7px}.form-message{font-size:11px;line-height:1.7;margin-top:10px}.form-message.error{color:#ff929d}.form-message.success{color:#63dfb4}.modal-submit{width:100%;margin-top:17px;border:0;border-radius:11px;padding:12px;background:linear-gradient(120deg,#287eff,#185ac6);color:white;font-size:13px;font-weight:700}.modal-submit:disabled{opacity:.55;cursor:not-allowed}
 footer{text-align:center;color:#7186a2;padding:25px 12px 32px;font-size:10px;letter-spacing:.2px}
 @keyframes menuIn{from{transform:translateX(-15px);opacity:.6}to{transform:translateX(0);opacity:1}}@keyframes modalIn{from{transform:translateY(8px);opacity:.6}to{transform:translateY(0);opacity:1}}
-@media(max-width:700px){.app-header{height:64px;padding:0 13px}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:14px}.header-link{font-size:12px;padding:8px}.header-actions{gap:6px}main{margin:13px auto 0;padding:0 10px 55px}.profile-shell{border-radius:19px}.profile-cover{height:180px}.profile-card{padding:0 15px 22px}.profile-top{grid-template-columns:92px minmax(0,1fr);gap:13px;margin-top:-48px;align-items:end}.avatar-wrap,.avatar{width:92px;height:92px}.avatar{border-width:4px;border-radius:20px;font-size:30px}.avatar-edit{width:29px;height:29px;border-radius:9px;bottom:4px;left:4px}.avatar-edit svg{width:15px;height:15px}.identity{padding-bottom:0}.name-line h1{font-size:19px}.verified{width:18px;height:18px}.verified svg{width:12px;height:12px}.username-display{font-size:12px;margin-top:3px}.role{font-size:11px;margin-top:5px}.community-line{font-size:11px;margin-top:6px}.profile-actions{margin-top:16px;gap:7px}.profile-btn{flex:1;text-align:center;padding:10px 8px;font-size:11px}.profile-metrics{margin:21px 0 17px;padding:14px 0}.metric strong{font-size:19px}.metric span{font-size:10px}.bio-title{font-size:11px}.bio p{font-size:12px}.university-line span{font-size:10px;padding:7px 9px}.status{font-size:10px}.content-card{margin-top:14px;border-radius:16px}.tabs{justify-content:flex-start}.tab{padding:14px 12px;font-size:11px;gap:6px}.tab svg{width:15px;height:15px}.tab-content{padding:12px}.details-grid{grid-template-columns:1fr}.detail{padding:12px}.detail strong{font-size:12px}.post-head{padding:12px}.post-content{font-size:13px}.post-actions{margin:0 7px}.post-action{font-size:9px;gap:3px}.post-action .action-icon,.post-action .action-icon svg{width:16px;height:16px}.post-stats{font-size:10px;padding:10px 12px}.admin-area>*{flex:1;text-align:center}.bottom-nav{padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.nav-item{font-size:9px;gap:3px;padding:5px 0}.nav-icon{width:23px;height:23px}.nav-icon svg{width:21px;height:21px}.nav-label{font-size:9px}.toast{bottom:90px}.menu-overlay{justify-content:flex-start}.profile-menu{width:min(360px,88vw);padding:19px 15px}.modal-card{padding:19px}}
+@media(max-width:700px){.cover-edit-button{left:10px;bottom:10px;padding:8px 10px;font-size:10px}.cover-edit-button svg{width:15px;height:15px}.profile-completion{margin-top:16px}.app-header{height:64px;padding:0 13px}.brand-mark{width:34px;height:34px}.brand-copy strong{font-size:14px}.header-link{font-size:12px;padding:8px}.header-actions{gap:6px}main{margin:13px auto 0;padding:0 10px 55px}.profile-shell{border-radius:19px}.profile-cover{height:180px}.profile-card{padding:0 15px 22px}.profile-top{grid-template-columns:92px minmax(0,1fr);gap:13px;margin-top:-48px;align-items:end}.avatar-wrap,.avatar{width:92px;height:92px}.avatar{border-width:4px;border-radius:20px;font-size:30px}.avatar-edit{width:29px;height:29px;border-radius:9px;bottom:4px;left:4px}.avatar-edit svg{width:15px;height:15px}.identity{padding-bottom:0}.name-line h1{font-size:19px}.verified{width:18px;height:18px}.verified svg{width:12px;height:12px}.username-display{font-size:12px;margin-top:3px}.role{font-size:11px;margin-top:5px}.community-line{font-size:11px;margin-top:6px}.profile-actions{margin-top:16px;gap:7px}.profile-btn{flex:1;text-align:center;padding:10px 8px;font-size:11px}.profile-metrics{margin:21px 0 17px;padding:14px 0}.metric strong{font-size:19px}.metric span{font-size:10px}.bio-title{font-size:11px}.bio p{font-size:12px}.university-line span{font-size:10px;padding:7px 9px}.status{font-size:10px}.content-card{margin-top:14px;border-radius:16px}.tabs{justify-content:flex-start}.tab{padding:14px 12px;font-size:11px;gap:6px}.tab svg{width:15px;height:15px}.tab-content{padding:12px}.details-grid{grid-template-columns:1fr}.detail{padding:12px}.detail strong{font-size:12px}.post-head{padding:12px}.post-content{font-size:13px}.post-actions{margin:0 7px}.post-action{font-size:9px;gap:3px}.post-action .action-icon,.post-action .action-icon svg{width:16px;height:16px}.post-stats{font-size:10px;padding:10px 12px}.admin-area>*{flex:1;text-align:center}.bottom-nav{padding:7px 2px calc(7px + env(safe-area-inset-bottom))}.nav-item{font-size:9px;gap:3px;padding:5px 0}.nav-icon{width:23px;height:23px}.nav-icon svg{width:21px;height:21px}.nav-label{font-size:9px}.toast{bottom:90px}.menu-overlay{justify-content:flex-start}.profile-menu{width:min(360px,88vw);padding:19px 15px}.modal-card{padding:19px}}
 @media(max-width:360px){.profile-top{grid-template-columns:78px minmax(0,1fr);gap:10px}.avatar-wrap,.avatar{width:78px;height:78px}.name-line h1{font-size:17px}.community-line{font-size:10px}.nav-label{font-size:8px}}
 @media(min-width:701px){.bottom-nav{max-width:780px;left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:calc(100% - 30px);border:1px solid var(--border);border-radius:18px;padding:8px 10px;box-shadow:0 10px 35px #0004}.menu-overlay{justify-content:flex-start}}
 </style>
@@ -59,7 +73,13 @@ footer{text-align:center;color:#7186a2;padding:25px 12px 32px;font-size:10px;let
 
  <div id="content" class="hidden">
   <section class="profile-shell">
-   <div class="profile-cover"><img id="coverImage" class="cover-image" alt="صورة الغلاف"></div>
+   <div class="profile-cover">
+    <img id="coverImage" class="cover-image" alt="صورة الغلاف">
+    <button id="coverButton" class="cover-edit-button hidden" type="button">
+     <svg viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+     <span>تغيير صورة الغلاف</span>
+    </button>
+   </div>
    <div class="profile-card">
     <div class="profile-top">
      <div class="avatar-wrap" id="avatarWrap">
@@ -100,8 +120,14 @@ footer{text-align:center;color:#7186a2;padding:25px 12px 32px;font-size:10px;let
      <div class="university-line">
       <span>الجامعة <b id="university">—</b></span>
       <span>التخصص <b id="specialty">—</b></span>
+      <span id="wilayaWrap" class="hidden">الولاية <b id="wilaya">—</b></span>
      </div>
      <div class="status-row"><span id="verification" class="status">قيد المراجعة</span></div>
+    <div id="profileCompletion" class="profile-completion hidden">
+     <div class="completion-head"><strong>اكتمال ملفك الشخصي</strong><span id="completionValue">0%</span></div>
+     <div class="completion-track"><div id="completionBar" class="completion-fill"></div></div>
+     <small id="completionHint">أضف معلوماتك لتسهيل تعرّف الطلبة عليك.</small>
+    </div>
     </div>
    </div>
   </section>
@@ -126,6 +152,7 @@ footer{text-align:center;color:#7186a2;padding:25px 12px 32px;font-size:10px;let
       <div class="detail private-detail"><small>رقم الهاتف</small><strong id="phone">—</strong></div>
       <div class="detail"><small>الجامعة</small><strong id="detailUniversity">—</strong></div>
       <div class="detail"><small>التخصص</small><strong id="detailSpecialty">—</strong></div>
+      <div class="detail"><small>الولاية</small><strong id="detailWilaya">—</strong></div>
       <div class="detail private-detail"><small>نوع الحساب</small><strong id="accountRole">طالب</strong></div>
      </div>
     </div>
@@ -143,13 +170,18 @@ footer{text-align:center;color:#7186a2;padding:25px 12px 32px;font-size:10px;let
  </div>
 </main>
 
-<input id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp">
+<input id="avatarInput" class="file-input-hidden" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true">
+<input id="coverInput" class="file-input-hidden" type="file" accept="image/jpeg,image/png,image/webp" tabindex="-1" aria-hidden="true">
 
 <!-- قائمة الثلاث شرطات -->
 <div id="menuOverlay" class="menu-overlay hidden">
  <aside class="profile-menu" role="dialog" aria-modal="true" aria-label="قائمة الحساب">
   <div class="menu-top"><div><strong>قائمة الحساب</strong><small>CAMPUS ONE</small></div><button id="menuCloseBtn" class="menu-close" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <button id="menuEditProfileBtn" class="menu-action" type="button"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg><span>تعديل الملف الشخصي</span></button>
+  <button id="menuAvatarBtn" class="menu-action hidden" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M19 4l2 2m-2 0 2-2"/></svg><span>تغيير الصورة الشخصية</span></button>
+  <button id="menuCoverBtn" class="menu-action hidden" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg><span>تغيير صورة الغلاف</span></button>
   <button id="menuSavedBtn" class="menu-action" type="button"><svg viewBox="0 0 24 24"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-4-6 4V4.8Z"/></svg><span>المنشورات المحفوظة</span></button>
+  <button id="menuShareBtn" class="menu-action" type="button"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 9.4 6.6 2.6"/></svg><span>مشاركة الملف الشخصي</span></button>
   <button id="menuSettingsBtn" class="menu-action" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1 1.9-2 2-1.9-1.1-.2-.1a7.7 7.7 0 0 1-1.6.7l-.5 2.1h-2.8l-.5-2.1a7.7 7.7 0 0 1-1.6-.7l-.2.1L7.4 19l-2-2 1.1-1.9.1-.2a7.7 7.7 0 0 1-.7-1.6L3.8 13v-2.8l2.1-.5a7.7 7.7 0 0 1 .7-1.6l-.1-.2-1.1-1.9 2-2 1.9 1.1.2.1a7.7 7.7 0 0 1 1.6-.7l.5-2.1h2.8l.5 2.1a7.7 7.7 0 0 1 1.6.7l.2-.1L18.6 4l2 2-1.1 1.9-.1.2a7.7 7.7 0 0 1 .7 1.6l2.1.5V13l-2.1.5a7.7 7.7 0 0 1-.7 1.5Z"/></svg><span>إعدادات الحساب</span></button>
   <div class="menu-divider"></div>
   <a class="menu-action" href="dashboard.html"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg><span>العودة إلى الرئيسية</span></a>
@@ -165,6 +197,22 @@ footer{text-align:center;color:#7186a2;padding:25px 12px 32px;font-size:10px;let
   <button id="settingsUsernameBtn" class="settings-option" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m17 16 3 3 2-2"/></svg>تغيير اسم المستخدم</button>
   <button id="settingsPasswordBtn" class="settings-option" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>تغيير كلمة المرور</button>
   <button id="settingsInfoBtn" class="settings-option" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7h.01"/></svg>معلومات الحساب</button>
+ </section>
+</div>
+
+<!-- تعديل الملف الشخصي -->
+<div id="editProfileModal" class="modal-overlay hidden">
+ <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+  <div class="modal-head"><h3 id="editProfileTitle">تعديل الملف الشخصي</h3><button id="editProfileCloseBtn" class="menu-close" type="button" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <p class="modal-desc">حدّث نبذتك والولاية التي تدرس أو تقيم فيها.</p>
+  <form id="profileEditForm">
+   <label class="form-label" for="wilayaSelect">الولاية</label>
+   <select id="wilayaSelect" class="setting-input setting-select" required><option value="">اختر الولاية</option></select>
+   <label class="form-label" for="editBio">نبذة عنك</label>
+   <textarea id="editBio" class="setting-input setting-textarea" maxlength="300" placeholder="اكتب نبذة قصيرة عنك واهتماماتك الجامعية..."></textarea>
+   <div id="profileEditMessage" class="form-message"></div>
+   <button id="profileEditSave" class="modal-submit" type="submit">حفظ التعديلات</button>
+  </form>
  </section>
 </div>
 
@@ -213,6 +261,46 @@ let isFollowing=false;
 let savedPostIds=new Set();
 let repostPostIds=new Set();
 let publicProfiles=[];
+let hasWilayaColumn=true;
+
+const ALGERIAN_WILAYAS = [
+ 'أدرار','الشلف','الأغواط','أم البواقي','باتنة','بجاية','بسكرة','بشار','البليدة','البويرة',
+ 'تمنراست','تبسة','تلمسان','تيارت','تيزي وزو','الجزائر','الجلفة','جيجل','سطيف','سعيدة',
+ 'سكيكدة','سيدي بلعباس','عنابة','قالمة','قسنطينة','المدية','مستغانم','المسيلة','معسكر','ورقلة',
+ 'وهران','البيض','إليزي','برج بوعريريج','بومرداس','الطارف','تندوف','تيسمسيلت','الوادي','خنشلة',
+ 'سوق أهراس','تيبازة','ميلة','عين الدفلى','النعامة','عين تموشنت','غرداية','غليزان',
+ 'تيميمون','برج باجي مختار','أولاد جلال','بني عباس','عين صالح','عين قزام','تقرت','جانت','المغير','المنيعة',
+ 'آفلو','بريكة','القنطرة','بئر العاتر','العريشة','قصر الشلالة','عين وسارة','مسعد','قصر البخاري','بوسعادة','الأبيض سيدي الشيخ'
+];
+
+function populateWilayas(){
+ const select=$('wilayaSelect');
+ if(!select)return;
+ select.innerHTML='<option value="">اختر الولاية</option>';
+ ALGERIAN_WILAYAS.forEach((name,index)=>{
+  const option=document.createElement('option');
+  option.value=name;
+  option.textContent=String(index+1).padStart(2,'0')+' · '+name;
+  select.appendChild(option);
+ });
+}
+
+function updateProfileCompletion(profile=currentProfile){
+ if(!viewingOwnProfile || !profile){$('profileCompletion').classList.add('hidden');return;}
+ const checks=[profile.profile_avatar_path,profile.cover_url,profile.username,profile.bio,profile.wilaya,profile.university,profile.specialty];
+ const percent=Math.round(checks.filter(Boolean).length/checks.length*100);
+ $('completionValue').textContent=percent+'%';
+ $('completionBar').style.width=percent+'%';
+ $('completionHint').textContent=percent===100?'ملفك مكتمل. حافظ على تحديث معلوماتك.':'أكمل بياناتك ليتمكن الطلبة من التعرّف عليك بسهولة.';
+ $('profileCompletion').classList.remove('hidden');
+}
+
+function refreshWilayaDisplay(value){
+ const hasValue=!!(value && String(value).trim());
+ $('wilayaWrap').classList.toggle('hidden',!hasValue);
+ setText('wilaya',hasValue?value:'—');
+ setText('detailWilaya',hasValue?value:'لم تحدد');
+}
 
 function setText(id,value){
  $(id).textContent=value===null||value===undefined?'—':value;
@@ -334,6 +422,7 @@ async function saveUsername(){
   if(result==='success'){
    currentProfile.username=username;
    displayUsername(username);
+   updateProfileCompletion();
    toast('تم تحديث اسم المستخدم بنجاح.');
    message.style.color='#15803d';
    message.textContent='تم حفظ اسم المستخدم بنجاح.';
@@ -1047,81 +1136,62 @@ async function loadSavedPosts(){
  }
 }
 
-/* رفع الصورة الشخصية */
-async function uploadProfileImage(file){
+/* رفع وتحديث الصورة الشخصية أو صورة الغلاف */
+async function uploadProfileMedia(file,kind){
  if(!viewingOwnProfile || !currentUser || !currentProfile || !file)return;
-
  const isAdmin=currentProfile.role==='admin';
  const isApproved=currentProfile.verification_status==='approved';
-
  if(!isAdmin && !isApproved){
-  showUploadMessage('يجب اعتماد حسابك أولاً لرفع الصور.',true);
+  showUploadMessage('يجب اعتماد حسابك أولاً لتغيير الصور.',true);
   return;
  }
-
  const extension=getExtension(file);
- if(!extension){
-  showUploadMessage('اختر صورة بصيغة JPG أو PNG أو WEBP.',true);
-  return;
- }
-
- if(file.size>5*1024*1024){
-  showUploadMessage('حجم الصورة يجب ألا يتجاوز 5 ميغابايت.',true);
-  return;
- }
-
- const oldPath=currentProfile.profile_avatar_path;
- const newPath=`${currentUser.id}/avatar/${Date.now()}-${crypto.randomUUID()}.${extension}`;
-
- showUploadMessage('جارٍ رفع الصورة...');
-
- const {error:uploadError}=await supabase.storage
-  .from('community-media')
+ if(!extension){showUploadMessage('اختر صورة بصيغة JPG أو PNG أو WEBP.',true);return;}
+ if(file.size>5*1024*1024){showUploadMessage('حجم الصورة يجب ألا يتجاوز 5 ميغابايت.',true);return;}
+ const field=kind==='cover'?'cover_url':'profile_avatar_path';
+ const oldPath=currentProfile[field];
+ const newPath=`${currentUser.id}/${kind}/${Date.now()}-${crypto.randomUUID()}.${extension}`;
+ showUploadMessage(kind==='cover'?'جارٍ رفع صورة الغلاف...':'جارٍ رفع الصورة الشخصية...');
+ const {error:uploadError}=await supabase.storage.from('community-media')
   .upload(newPath,file,{contentType:file.type,upsert:false});
-
- if(uploadError){
-  console.error(uploadError);
-  showUploadMessage('تعذر رفع الصورة. تحقق من الاتصال والصلاحيات.',true);
-  return;
- }
-
+ if(uploadError){console.error(uploadError);showUploadMessage('تعذر رفع الصورة. تحقق من الاتصال والصلاحيات.',true);return;}
+ const avatarPath=kind==='avatar'?newPath:currentProfile.profile_avatar_path;
+ const coverPath=kind==='cover'?newPath:currentProfile.cover_url;
  const {error:saveError}=await supabase.rpc('set_profile_media_paths',{
-  p_avatar_path:newPath,
-  p_cover_path:currentProfile.cover_url
+  p_avatar_path:avatarPath,
+  p_cover_path:coverPath
  });
-
  if(saveError){
   await supabase.storage.from('community-media').remove([newPath]);
   console.error(saveError);
   showUploadMessage('تعذر حفظ الصورة في الملف الشخصي.',true);
   return;
  }
-
- currentProfile.profile_avatar_path=newPath;
- await displayPrivateImage(newPath,$('avatarImage'),$('avatarLetter'));
-
- showUploadMessage('تم تحديث الصورة الشخصية بنجاح.');
-
+ currentProfile[field]=newPath;
+ if(kind==='cover')await displayPrivateImage(newPath,$('coverImage'));
+ else await displayPrivateImage(newPath,$('avatarImage'),$('avatarLetter'));
+ updateProfileCompletion();
+ showUploadMessage(kind==='cover'?'تم تحديث صورة الغلاف بنجاح.':'تم تحديث الصورة الشخصية بنجاح.');
  if(oldPath){
   const {error}=await supabase.storage.from('community-media').remove([oldPath]);
-  if(error)console.warn(error);
+  if(error)console.warn('Old media cleanup:',error);
  }
 }
 
-$('avatarWrap').addEventListener('click',()=>{
- if(!viewingOwnProfile || $('avatarButton').classList.contains('hidden'))return;
- $('avatarWrap').classList.toggle('show-actions');
+$('avatarButton').addEventListener('click',event=>{
+ event.stopPropagation();
+ if(viewingOwnProfile && !$('avatarButton').classList.contains('hidden'))$('avatarInput').click();
 });
-
-$('avatarButton').addEventListener('click',e=>{
- e.stopPropagation();
- $('avatarInput').click();
+$('coverButton').addEventListener('click',()=>{
+ if(viewingOwnProfile && !$('coverButton').classList.contains('hidden'))$('coverInput').click();
 });
-
-$('avatarInput').addEventListener('change',async e=>{
- await uploadProfileImage(e.target.files?.[0]);
- e.target.value='';
- $('avatarWrap').classList.remove('show-actions');
+$('avatarInput').addEventListener('change',async event=>{
+ await uploadProfileMedia(event.target.files?.[0],'avatar');
+ event.target.value='';
+});
+$('coverInput').addEventListener('change',async event=>{
+ await uploadProfileMedia(event.target.files?.[0],'cover');
+ event.target.value='';
 });
 
 /* قائمة الحساب وإعداداته */
@@ -1130,6 +1200,7 @@ function closeProfileMenu(){
  document.body.classList.remove('menu-open');
 }
 function openProfileMenu(){
+ if(!viewingOwnProfile)return;
  $('menuOverlay').classList.remove('hidden');
  document.body.classList.add('menu-open');
 }
@@ -1146,6 +1217,15 @@ function openUsernameEditor(){
  $('usernameBox').scrollIntoView({behavior:'smooth',block:'center'});
  $('usernameInput').focus({preventScroll:true});
 }
+function openEditProfile(){
+ closeProfileMenu();
+ if(!viewingOwnProfile || !currentProfile)return;
+ $('wilayaSelect').value=currentProfile.wilaya||'';
+ $('editBio').value=currentProfile.bio||'';
+ $('profileEditMessage').textContent=hasWilayaColumn?'':'لتفعيل حفظ الولاية، نفّذ أمر SQL المرفق في Supabase أولاً.';
+ $('profileEditMessage').className=hasWilayaColumn?'form-message':'form-message error';
+ $('editProfileModal').classList.remove('hidden');
+}
 function closeModal(id){$(id).classList.add('hidden');}
 
 $('profileMenuBtn').addEventListener('click',openProfileMenu);
@@ -1153,11 +1233,15 @@ $('menuCloseBtn').addEventListener('click',closeProfileMenu);
 $('menuOverlay').addEventListener('click',event=>{
  if(event.target===$('menuOverlay'))closeProfileMenu();
 });
+$('menuEditProfileBtn').addEventListener('click',openEditProfile);
+$('menuAvatarBtn').addEventListener('click',()=>{closeProfileMenu();$('avatarInput').click();});
+$('menuCoverBtn').addEventListener('click',()=>{closeProfileMenu();$('coverInput').click();});
 $('menuSavedBtn').addEventListener('click',async()=>{
  closeProfileMenu();
  await openTab('saved');
  $('accountDetails').scrollIntoView({behavior:'smooth',block:'start'});
 });
+$('menuShareBtn').addEventListener('click',()=>{closeProfileMenu();shareProfile();});
 $('menuSettingsBtn').addEventListener('click',openSettings);
 $('settingsCloseBtn').addEventListener('click',()=>closeModal('settingsModal'));
 $('settingsModal').addEventListener('click',event=>{
@@ -1172,6 +1256,50 @@ $('settingsInfoBtn').addEventListener('click',async()=>{
  closeModal('settingsModal');
  await openTab('about');
  $('accountDetails').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('editProfileCloseBtn').addEventListener('click',()=>closeModal('editProfileModal'));
+$('editProfileModal').addEventListener('click',event=>{
+ if(event.target===$('editProfileModal'))closeModal('editProfileModal');
+});
+$('profileEditForm').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!viewingOwnProfile || !currentUser)return;
+ const wilaya=$('wilayaSelect').value;
+ const bio=$('editBio').value.trim();
+ const message=$('profileEditMessage');
+ const submit=$('profileEditSave');
+ if(!ALGERIAN_WILAYAS.includes(wilaya)){
+  message.textContent='اختر ولايتك من القائمة.';
+  message.className='form-message error';
+  return;
+ }
+ submit.disabled=true;
+ submit.textContent='جارٍ الحفظ...';
+ message.textContent='';
+ try{
+  const {data,error}=await supabase.rpc('set_my_profile_details',{
+   p_bio:bio,
+   p_wilaya:wilaya
+  });
+  if(error)throw error;
+  if(data!=='success' && data?.success!==true)throw new Error(typeof data==='string'?data:'لم يتم تأكيد حفظ البيانات.');
+  currentProfile.bio=bio;
+  currentProfile.wilaya=wilaya;
+  $('bioText').textContent=bio||'طالب في مجتمع CAMPUS ONE';
+  refreshWilayaDisplay(wilaya);
+  updateProfileCompletion();
+  message.textContent='تم تحديث الملف الشخصي بنجاح.';
+  message.className='form-message success';
+  toast('تم حفظ معلومات ملفك الشخصي.');
+  setTimeout(()=>closeModal('editProfileModal'),650);
+ }catch(error){
+  console.error(error);
+  message.textContent='تعذر حفظ التعديلات. نفّذ إعداد قاعدة البيانات المرفق ثم حاول مجدداً.';
+  message.className='form-message error';
+ }finally{
+  submit.disabled=false;
+  submit.textContent='حفظ التعديلات';
+ }
 });
 $('securityCloseBtn').addEventListener('click',()=>closeModal('securityModal'));
 $('securityModal').addEventListener('click',event=>{
@@ -1200,7 +1328,7 @@ $('passwordForm').addEventListener('submit',async event=>{
   submit.disabled=false;submit.textContent='حفظ كلمة المرور';
  }
 });
-$('shareProfileBtn').addEventListener('click',async()=>{
+async function shareProfile(){
  const url=new URL('student.html',location.href);
  if(targetId)url.searchParams.set('user',targetId);
  try{
@@ -1208,7 +1336,8 @@ $('shareProfileBtn').addEventListener('click',async()=>{
   else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);toast('تم نسخ رابط الملف الشخصي.');}
   else toast('تعذرت مشاركة الرابط من هذا المتصفح.');
  }catch(error){if(error.name!=='AbortError')toast('تعذرت مشاركة الملف الشخصي.');}
-});
+}
+$('shareProfileBtn').addEventListener('click',shareProfile);
 
 /* التبويبات */
 async function openTab(tabName){
@@ -1263,13 +1392,19 @@ async function loadStudent(){
   let profile;
 
   if(viewingOwnProfile){
-   const {data,error}=await supabase.from('profiles')
-    .select('id,full_name,phone,university,specialty,role,verification_status,bio,profile_avatar_path,cover_url,username')
+   let ownResult=await supabase.from('profiles')
+    .select('id,full_name,phone,university,specialty,role,verification_status,bio,profile_avatar_path,cover_url,username,wilaya')
     .eq('id',user.id)
     .single();
-
-   if(error || !data)throw new Error('لم نتمكن من العثور على بيانات حسابك.');
-   profile=data;
+   if(ownResult.error && (ownResult.error.code==='42703' || /wilaya/i.test(ownResult.error.message||''))){
+    hasWilayaColumn=false;
+    ownResult=await supabase.from('profiles')
+     .select('id,full_name,phone,university,specialty,role,verification_status,bio,profile_avatar_path,cover_url,username')
+     .eq('id',user.id)
+     .single();
+   }
+   if(ownResult.error || !ownResult.data)throw new Error('لم نتمكن من العثور على بيانات حسابك.');
+   profile={...ownResult.data,wilaya:ownResult.data.wilaya||null};
   }else{
    const {data,error}=await supabase.rpc('get_student_profile',{
     target_id:targetId
@@ -1278,6 +1413,13 @@ async function loadStudent(){
    if(error)throw error;
    if(!data || data.length===0)throw new Error('هذا الحساب غير متاح أو لم يتم اعتماده.');
    profile=data[0];
+  }
+
+  if(!viewingOwnProfile && !profile.wilaya){
+   const {data:publicWilaya,error:wilayaError}=await supabase.rpc('get_public_profile_wilaya',{
+    p_target_id:targetId
+   });
+   if(!wilayaError)profile.wilaya=publicWilaya||null;
   }
 
   currentProfile=profile;
@@ -1292,6 +1434,7 @@ async function loadStudent(){
   setText('specialty',profile.specialty);
   setText('detailSpecialty',profile.specialty);
   setText('bioText',profile.bio||'طالب في مجتمع CAMPUS ONE');
+  refreshWilayaDisplay(profile.wilaya);
 
   $('avatarLetter').textContent=[...name.trim()][0]||'C';
   $('roleLabel').textContent=isAdmin?'إدارة CAMPUS ONE':'طالب جامعي';
@@ -1314,7 +1457,12 @@ async function loadStudent(){
    if(canEditMedia){
     $('avatarWrap').classList.add('editable');
     $('avatarButton').classList.remove('hidden');
+    $('coverButton').classList.remove('hidden');
+    $('menuAvatarBtn').classList.remove('hidden');
+    $('menuCoverBtn').classList.remove('hidden');
    }
+   $('profileCompletion').classList.remove('hidden');
+   updateProfileCompletion(profile);
 
    $('statusNotice').textContent=profile.verification_status==='approved'
     ? 'تم اعتماد حسابك بنجاح. مرحباً بك في مجتمع CAMPUS ONE.'
@@ -1327,6 +1475,7 @@ async function loadStudent(){
 
   await displayPrivateImage(profile.profile_avatar_path,$('avatarImage'),$('avatarLetter'));
   await displayPrivateImage(profile.cover_url,$('coverImage'));
+  if(viewingOwnProfile)updateProfileCompletion(profile);
 
   await loadPublicProfiles();
   await loadPersonalPostActions();
@@ -1343,6 +1492,8 @@ async function loadStudent(){
 }
 
 /* تسجيل الخروج */
+populateWilayas();
+
 $('logoutBtn').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signOut();
 
