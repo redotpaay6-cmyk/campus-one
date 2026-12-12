@@ -1,565 +1,580 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#102b50">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061b3c">
+<meta name="description" content="إشعاراتك وتفاعلات مجتمعك الجامعي على CAMPUS ONE">
 <title>CAMPUS ONE | الإشعارات</title>
-
 <style>
 *{box-sizing:border-box}
 :root{
- --navy:#102b46;
- --blue:#2563eb;
- --light:#eff6ff;
- --bg:#f3f6fb;
- --text:#172b46;
- --muted:#64748b;
- --border:#e7edf5;
+ --navy:#061b3c;
+ --navy-deep:#03142f;
+ --navy-soft:#0b2853;
+ --blue:#1677ff;
+ --blue-light:#4da3ff;
+ --cyan:#55d6ff;
+ --bg:#06152f;
+ --panel:rgba(10,31,65,.78);
+ --panel-strong:rgba(13,39,79,.94);
+ --line:rgba(150,190,255,.13);
+ --text:#f4f8ff;
+ --muted:#9db1d0;
+ --muted-2:#7188ad;
+ --success:#42d6a4;
+ --shadow:0 18px 55px rgba(0,0,0,.24);
 }
+html{scroll-behavior:smooth}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
- padding-bottom:100px;
+ margin:0;min-height:100vh;padding:0 0 calc(112px + env(safe-area-inset-bottom));
+ color:var(--text);font-family:Arial,"Tahoma",sans-serif;
+ background:
+  radial-gradient(ellipse at 12% 2%,rgba(22,119,255,.19),transparent 34%),
+  radial-gradient(ellipse at 92% 20%,rgba(40,105,220,.14),transparent 32%),
+  linear-gradient(155deg,#071a39 0%,#04132b 48%,#061a39 100%);
 }
-header{
- background:var(--navy);
- color:white;
- padding:18px 16px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- box-shadow:0 3px 12px #0002;
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.ambient:before,.ambient:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);opacity:.22}
+.ambient:before{width:320px;height:320px;top:190px;right:-210px;background:radial-gradient(circle,rgba(37,126,255,.5),transparent 70%)}
+.ambient:after{width:420px;height:420px;bottom:2%;left:-300px;background:radial-gradient(circle,rgba(28,103,220,.42),transparent 70%)}
+.topbar{
+ position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:13px max(18px,calc((100vw - 1120px)/2));
+ background:rgba(3,16,38,.78);border-bottom:1px solid rgba(150,190,255,.11);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
 }
-.logo{font-size:20px;font-weight:bold}
-.header-label{font-size:13px;color:#dbeafe}
-.container{
- max-width:760px;
- margin:25px auto;
- padding:0 14px;
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:41px;height:41px;display:grid;place-items:center;border-radius:14px;color:white;
+ background:linear-gradient(145deg,#278bff,#1254c9);box-shadow:0 8px 22px rgba(22,119,255,.32);flex:none}
+.brand-mark svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:.35px;white-space:nowrap}
+.brand-caption{font-size:10px;color:#91a9ce;margin-top:4px;letter-spacing:.35px}
+.topbar-right{display:flex;align-items:center;gap:9px;color:#9eb5d8;font-size:12px}
+.status-pill{display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
+.status-led{width:7px;height:7px;border-radius:50%;background:var(--success);box-shadow:0 0 12px rgba(66,214,164,.75)}
+.container{width:min(100% - 30px,1000px);margin:0 auto}
+main{padding-top:27px}
+.hero{
+ position:relative;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;
+ padding:27px 29px;border:1px solid rgba(109,169,255,.22);border-radius:26px;
+ background:linear-gradient(115deg,rgba(13,54,112,.92),rgba(7,30,67,.94) 58%,rgba(10,40,82,.9));
+ box-shadow:var(--shadow);isolation:isolate;
 }
-.top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
- margin-bottom:18px;
+.hero:before{content:"";position:absolute;z-index:-1;width:270px;height:270px;left:12%;top:-155px;border-radius:50%;border:1px solid rgba(116,183,255,.18);box-shadow:0 0 0 28px rgba(116,183,255,.025),0 0 0 58px rgba(116,183,255,.02)}
+.hero:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;left:-75px;bottom:-125px;border-radius:50%;background:rgba(29,125,255,.19);filter:blur(35px)}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#8ec5ff;font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.eyebrow-line{width:22px;height:2px;border-radius:2px;background:#48a4ff;box-shadow:0 0 10px #278bff}
+.hero h1{font-size:clamp(25px,4vw,34px);margin:10px 0 8px;font-weight:900;letter-spacing:-.5px}
+.hero-copy{margin:0;color:#b4c8e6;font-size:13px;line-height:1.8;max-width:510px}
+.hero-counter{width:126px;min-width:126px;height:126px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:linear-gradient(150deg,rgba(47,139,255,.25),rgba(17,70,150,.17));border:1px solid rgba(130,190,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px rgba(0,0,0,.12)}
+.hero-counter-icon{width:31px;height:31px;color:#79bdff;margin-bottom:5px}
+.hero-counter-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#heroUnread{font-size:31px;line-height:1;font-weight:900;font-variant-numeric:tabular-nums}
+.hero-counter-label{font-size:10px;color:#a9c7ee;margin-top:7px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 25px}
+.summary-card{display:flex;align-items:center;gap:12px;min-height:77px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(14,39,79,.82),rgba(8,27,58,.8));box-shadow:0 10px 25px rgba(0,0,0,.1)}
+.summary-icon{width:39px;height:39px;display:grid;place-items:center;flex:none;border-radius:13px;background:rgba(38,126,255,.15);color:#7fbdff}
+.summary-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.summary-number{font-size:20px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.summary-label{font-size:11px;color:var(--muted);margin-top:5px}
+.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 1px 13px}
+.section-heading h2{font-size:18px;margin:0;font-weight:900}
+.section-subtitle{font-size:11px;color:var(--muted-2);margin-top:5px}
+.feed-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.filters{display:flex;align-items:center;gap:7px;padding:5px;border:1px solid var(--line);border-radius:14px;background:rgba(6,23,50,.75)}
+.filter-btn{border:0;border-radius:10px;background:transparent;color:#9bb0cf;padding:9px 14px;font-size:11px;font-weight:800;transition:.2s}
+.filter-btn.active{color:#fff;background:linear-gradient(135deg,#248aff,#1559d2);box-shadow:0 5px 15px rgba(22,119,255,.25)}
+.filter-count{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-right:5px;border-radius:99px;background:rgba(255,255,255,.13);font-size:9px}
+.feed-actions{display:flex;align-items:center;gap:9px}
+.search-wrap{height:38px;display:flex;align-items:center;gap:8px;padding:0 11px;border-radius:12px;border:1px solid var(--line);background:rgba(7,25,54,.72);color:#7697c5}
+.search-wrap svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.search-wrap input{width:145px;min-width:0;border:0;outline:0;color:#eaf3ff;background:transparent;font-size:11px}
+.search-wrap input::placeholder{color:#7188ad}
+.read-all{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid rgba(61,145,255,.35);border-radius:12px;color:#b9d9ff;background:rgba(23,104,214,.13);font-size:11px;font-weight:800;transition:.2s}
+.read-all:hover:not(:disabled){background:rgba(23,104,214,.25);border-color:rgba(91,168,255,.65)}
+.read-all:disabled{opacity:.42;cursor:not-allowed}
+.read-all svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#status{display:none}
+.feed-status{padding:22px;border:1px dashed rgba(129,173,231,.25);border-radius:18px;text-align:center;color:var(--muted);background:rgba(8,27,57,.5);font-size:13px;line-height:1.8}
+.feed-status.error{color:#ffb8bf;border-color:rgba(255,112,128,.35)}
+.retry-btn{margin-top:11px;padding:9px 16px;border:1px solid rgba(91,168,255,.38);border-radius:10px;color:#cce3ff;background:rgba(22,119,255,.16);font-size:11px;font-weight:bold}
+.date-group{margin:20px 0 10px}
+.date-group:first-child{margin-top:0}
+.date-heading{display:flex;align-items:center;gap:10px;margin:0 2px 10px;color:#8fa9cd;font-size:11px;font-weight:800}
+.date-heading:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(125,166,224,.04),rgba(125,166,224,.2))}
+.notification-list{display:grid;gap:9px}
+.notice-card{
+ position:relative;display:flex;align-items:center;gap:13px;min-width:0;padding:14px 15px;
+ border:1px solid rgba(137,177,234,.13);border-radius:19px;
+ background:linear-gradient(115deg,rgba(13,35,73,.9),rgba(8,27,58,.9));
+ box-shadow:0 8px 22px rgba(0,0,0,.1);cursor:pointer;transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
 }
-h2{margin:0;font-size:22px}
-button{
- border:0;
- border-radius:9px;
- padding:10px 13px;
- background:#2563eb;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-button:disabled{opacity:.5;cursor:not-allowed}
-.card{
- background:white;
- border-radius:14px;
- padding:15px;
- margin-bottom:11px;
- display:flex;
- gap:12px;
- align-items:center;
- border:1px solid #e6ebf2;
- cursor:pointer;
- transition:.2s;
-}
-.card:hover{border-color:#93b4ed}
-.card.unread{
- background:#eff6ff;
- border-color:#bfdbfe;
-}
-.avatar{
- width:48px;
- height:48px;
- min-width:48px;
- border-radius:50%;
- object-fit:cover;
- background:#dbeafe;
-}
-.initial{
- display:flex;
- align-items:center;
- justify-content:center;
- color:#1d4ed8;
- font-size:20px;
- font-weight:bold;
-}
-.info{flex:1;min-width:0}
-.name{font-weight:bold;font-size:15px}
-.message{font-size:14px;color:#475569;margin-top:5px}
-.time{font-size:12px;color:#94a3b8;margin-top:7px}
-.dot{
- width:9px;height:9px;
- min-width:9px;
- border-radius:50%;
- background:#2563eb;
-}
-.empty,.status{
- background:white;
- padding:35px 15px;
- text-align:center;
- border-radius:14px;
- color:#64748b;
-}
-.empty-icon{font-size:35px;margin-bottom:12px}
-main{padding-bottom:20px}
-
-/* شريط التنقل الموحد */
+.notice-card:hover{transform:translateY(-2px);border-color:rgba(88,157,255,.42);background:linear-gradient(115deg,rgba(16,48,96,.96),rgba(9,32,68,.96));box-shadow:0 13px 28px rgba(0,0,0,.17)}
+.notice-card.unread{border-color:rgba(53,139,255,.36);background:linear-gradient(110deg,rgba(16,57,117,.72),rgba(9,32,70,.95));box-shadow:inset -3px 0 0 #2587ff,0 9px 24px rgba(0,0,0,.12)}
+.notice-card.unread:before{content:"";position:absolute;inset:12px auto 12px 0;width:2px;border-radius:2px;background:linear-gradient(180deg,#51b4ff,#176fff);opacity:.9}
+.avatar-wrap{position:relative;width:52px;height:52px;flex:none}
+.avatar{display:flex;width:52px;height:52px;align-items:center;justify-content:center;overflow:hidden;border:1px solid rgba(151,196,255,.25);border-radius:17px;background:linear-gradient(145deg,#1a5eb5,#0b2c61);color:#e6f3ff;font-size:20px;font-weight:900;object-fit:cover}
+.avatar-photo{display:block}
+.event-mini{position:absolute;left:-5px;bottom:-4px;width:23px;height:23px;display:grid;place-items:center;border:2px solid #0b2853;border-radius:9px;background:#176ee9;color:#fff;box-shadow:0 3px 9px rgba(0,0,0,.25)}
+.event-mini svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.notice-content{flex:1;min-width:0}
+.notice-topline{display:flex;align-items:center;gap:7px;min-width:0;flex-wrap:wrap}
+.notice-name{border:0;padding:0;background:none;color:#f2f7ff;font-size:13px;font-weight:900;text-align:right;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice-name:hover{color:#83c1ff}
+.notice-message{font-size:12px;line-height:1.65;color:#b8c9e2;margin-top:5px;overflow-wrap:anywhere}
+.notice-time{display:flex;align-items:center;gap:6px;margin-top:8px;color:#7892b9;font-size:10px}
+.notice-time svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+.notice-trailing{display:flex;align-items:center;gap:10px;flex:none;margin-right:auto}
+.unread-tag{padding:5px 8px;border-radius:999px;color:#9bd0ff;background:rgba(35,133,255,.15);border:1px solid rgba(72,154,255,.18);font-size:9px;font-weight:800}
+.unread-dot{width:8px;height:8px;border-radius:50%;background:#3095ff;box-shadow:0 0 0 4px rgba(48,149,255,.12),0 0 13px rgba(48,149,255,.7)}
+.open-chevron{width:16px;height:16px;color:#607da7;transform:rotate(180deg)}
+.open-chevron svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty-state{padding:48px 18px;border:1px dashed rgba(122,169,235,.23);border-radius:22px;text-align:center;background:rgba(8,27,57,.55)}
+.empty-illustration{width:68px;height:68px;display:grid;place-items:center;margin:0 auto 15px;border:1px solid rgba(93,159,255,.22);border-radius:23px;background:rgba(32,111,220,.13);color:#77baff}
+.empty-illustration svg{width:31px;height:31px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.empty-state h3{margin:0 0 7px;font-size:16px}
+.empty-state p{margin:0;color:#829bbc;font-size:12px;line-height:1.8}
 .bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- background:#ffffffed;
- backdrop-filter:blur(18px);
- border-top:1px solid #e5eaf1;
- display:flex;
- justify-content:space-around;
- align-items:center;
- padding:9px 3px calc(9px + env(safe-area-inset-bottom));
- z-index:100;
- box-shadow:0 -5px 25px #102b4608;
+ position:fixed;z-index:100;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-around;gap:2px;
+ padding:8px 5px calc(8px + env(safe-area-inset-bottom));
+ border-top:1px solid rgba(133,177,239,.14);background:rgba(3,16,38,.92);
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 -10px 35px rgba(0,0,0,.23)
 }
-.nav-item{
- position:relative;
- color:#8995a7;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- gap:4px;
- font-size:10px;
- font-weight:600;
- text-decoration:none;
- flex:1;
- min-width:0;
- padding:6px 1px;
- border-radius:13px;
-}
-.nav-icon{
- width:25px;
- height:25px;
- display:grid;
- place-items:center;
-}
-.nav-icon svg{
- width:23px;
- height:23px;
- stroke:currentColor;
- fill:none;
- stroke-width:1.8;
- stroke-linecap:round;
- stroke-linejoin:round;
-}
-.nav-item.active{
- color:var(--blue);
- background:#eff6ff;
-}
-.nav-item.active .nav-icon svg{
- stroke-width:2.4;
-}
+.nav-item{position:relative;display:flex;flex:1;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:7px 1px;border-radius:13px;color:#7891b5;font-size:9px;font-weight:700;transition:.2s}
+.nav-icon{width:23px;height:23px;display:grid;place-items:center}
+.nav-icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.nav-item.active{color:#73b7ff;background:linear-gradient(180deg,rgba(34,122,242,.18),rgba(34,122,242,.07))}
+.nav-item.active:before{content:"";position:absolute;top:-8px;width:20px;height:2px;border-radius:3px;background:#3f9cff;box-shadow:0 0 11px #248cff}
+.nav-item.active .nav-icon svg{stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(63,156,255,.35))}
 .nav-label{white-space:nowrap}
-
-@media(max-width:480px){
- .container{margin-top:18px}
- h2{font-size:20px}
- .card{padding:12px}
+button:focus-visible,a:focus-visible,input:focus-visible,.notice-card:focus-visible{outline:2px solid #68b5ff;outline-offset:3px}
+@media(min-width:760px){
+ body{padding-bottom:115px}
+ .bottom-nav{width:min(790px,calc(100% - 36px));left:50%;right:auto;bottom:15px;transform:translateX(-50%);border:1px solid rgba(133,177,239,.2);border-radius:20px;padding:8px 12px;box-shadow:0 15px 45px rgba(0,0,0,.32)}
+ .nav-item{font-size:10px;padding:8px 4px}
 }
-@media(min-width:701px){
- .bottom-nav{
-  max-width:650px;
-  left:50%;
-  right:auto;
-  transform:translateX(-50%);
-  bottom:12px;
-  width:calc(100% - 30px);
-  border:1px solid var(--border);
-  border-radius:20px;
-  padding:9px;
-  box-shadow:0 8px 35px #102b4620;
- }
+@media(max-width:620px){
+ .topbar{padding:11px 15px}.brand-mark{width:37px;height:37px;border-radius:12px}.brand-name{font-size:15px}.topbar-right{font-size:10px}.status-pill{padding:7px 9px}
+ main{padding-top:17px}.container{width:min(100% - 22px,1000px)}
+ .hero{padding:21px 18px;border-radius:21px;gap:10px}.hero-counter{width:94px;min-width:94px;height:100px;border-radius:21px}.hero-counter-icon{width:25px;height:25px}#heroUnread{font-size:27px}.hero h1{font-size:25px}.hero-copy{font-size:11px}
+ .summary-grid{gap:7px;margin:11px 0 21px}.summary-card{min-height:69px;padding:10px 9px;gap:8px;border-radius:15px}.summary-icon{width:32px;height:32px;border-radius:10px}.summary-icon svg{width:17px;height:17px}.summary-number{font-size:17px}.summary-label{font-size:9px}
+ .section-heading h2{font-size:16px}.feed-tools{align-items:stretch}.filters{flex:1}.filter-btn{flex:1;padding:9px 8px;font-size:10px}.feed-actions{width:100%}.search-wrap{flex:1}.search-wrap input{width:100%}.read-all{white-space:nowrap}
+ .notice-card{gap:10px;padding:12px 11px;border-radius:16px}.avatar-wrap,.avatar{width:45px;height:45px}.avatar{border-radius:14px;font-size:18px}.event-mini{width:21px;height:21px}.notice-name{font-size:12px}.notice-message{font-size:11px}.notice-time{font-size:9px}.unread-tag{font-size:8px;padding:4px 6px}.notice-trailing{gap:7px}
+ .nav-item{font-size:8px;gap:4px}.nav-icon{width:22px;height:22px}.nav-icon svg{width:21px;height:21px}
 }
+@media(max-width:380px){
+ .topbar-right .status-pill span:last-child{display:none}.hero{padding:18px 14px}.hero-counter{width:82px;min-width:82px;height:90px}.hero h1{font-size:22px}.hero-copy{font-size:10px}.summary-card{padding:9px 6px;gap:6px}.summary-icon{width:28px;height:28px}.summary-number{font-size:15px}.summary-label{font-size:8px}.nav-item{font-size:7.5px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
-
 <body>
-
-<header>
- <div class="logo">🎓 CAMPUS ONE</div>
- <div class="header-label">مساحتك الجامعية</div>
+<div class="ambient" aria-hidden="true"></div>
+<header class="topbar">
+ <a class="brand" href="dashboard.html" aria-label="CAMPUS ONE الرئيسية">
+  <span class="brand-mark"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M7 11.3V16c2.8 2.4 7.2 2.4 10 0v-4.7M21 9v6"/></svg></span>
+  <span><span class="brand-name">CAMPUS ONE</span><span class="brand-caption">مساحتك الجامعية الذكية</span></span>
+ </a>
+ <div class="topbar-right"><span class="status-pill"><i class="status-led"></i><span>مجتمعك الجامعي</span></span></div>
 </header>
 
-<main>
-<div class="container">
+<main class="container">
+ <section class="hero" aria-labelledby="pageTitle">
+  <div>
+   <div class="eyebrow"><span class="eyebrow-line"></span> CAMPUS ACTIVITY</div>
+   <h1 id="pageTitle">كل جديد يصلك هنا</h1>
+   <p class="hero-copy">تابع تفاعلات الطلبة معك، واعرف من بدأ بمتابعتك ومن تفاعل مع منشوراتك.</p>
+  </div>
+  <div class="hero-counter" aria-live="polite">
+   <span class="hero-counter-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span>
+   <strong id="heroUnread">—</strong>
+   <span class="hero-counter-label">إشعار غير مقروء</span>
+  </div>
+ </section>
 
- <div class="top">
-  <h2>🔔 الإشعارات</h2>
-  <button id="readAllBtn" onclick="markAllRead()">
-   تحديد الكل كمقروء
-  </button>
- </div>
+ <section class="summary-grid" aria-label="ملخص الإشعارات">
+  <div class="summary-card"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span><div><div class="summary-number" id="totalCount">—</div><div class="summary-label">إجمالي الإشعارات</div></div></div>
+  <div class="summary-card"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M5.6 5.6l2.1 2.1M3 12h3M18 12h3M16.3 7.7l2.1-2.1"/><path d="M8 16a5 5 0 1 1 8 0l-1.3 1.5V20H9.3v-2.5L8 16Z"/><path d="M10 22h4"/></svg></span><div><div class="summary-number" id="unreadCount">—</div><div class="summary-label">بانتظار الاطلاع</div></div></div>
+  <div class="summary-card"><span class="summary-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg></span><div><div class="summary-number" id="readCount">—</div><div class="summary-label">تمت قراءتها</div></div></div>
+ </section>
 
- <div id="status" class="status">جارٍ تحميل الإشعارات...</div>
- <div id="notifications"></div>
-
-</div>
+ <section aria-labelledby="activityTitle">
+  <div class="section-heading">
+   <div><h2 id="activityTitle">آخر النشاطات</h2><div class="section-subtitle">كل ما يحدث حول حسابك في مكان واحد</div></div>
+  </div>
+  <div class="feed-tools">
+   <div class="filters" role="group" aria-label="تصفية الإشعارات">
+    <button class="filter-btn active" type="button" data-filter="all">الكل <span class="filter-count" id="allTabCount">0</span></button>
+    <button class="filter-btn" type="button" data-filter="unread">غير المقروءة <span class="filter-count" id="unreadTabCount">0</span></button>
+   </div>
+   <div class="feed-actions">
+    <label class="search-wrap" aria-label="ابحث في الإشعارات"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="notificationSearch" type="search" placeholder="ابحث عن شخص..." autocomplete="off"></label>
+    <button class="read-all" id="readAllBtn" type="button"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/><path d="M21 12a9 9 0 1 1-2.6-6.4"/></svg><span>قراءة الكل</span></button>
+   </div>
+  </div>
+  <div id="status" class="feed-status" role="status" aria-live="polite">جارٍ تحميل الإشعارات...</div>
+  <div id="notifications" aria-live="polite"></div>
+ </section>
 </main>
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-
- <a class="nav-item" href="dashboard.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg>
-  </span>
-  <span class="nav-label">الرئيسية</span>
- </a>
-
- <a class="nav-item" href="community.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-  </span>
-  <span class="nav-label">المجتمع</span>
- </a>
-
- <a class="nav-item" href="search.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-  </span>
-  <span class="nav-label">البحث</span>
- </a>
-
- <a class="nav-item" href="messages.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
-  </span>
-  <span class="nav-label">الرسائل</span>
- </a>
-
- <a class="nav-item active" href="notifications.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-  </span>
-  <span class="nav-label">الإشعارات</span>
- </a>
-
- <a class="nav-item" href="student.html">
-  <span class="nav-icon">
-   <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg>
-  </span>
-  <span class="nav-label">حسابي</span>
- </a>
-
+ <a class="nav-item" href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-7h6v7"/></svg></span><span class="nav-label">الرئيسية</span></a>
+ <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="nav-label">المجتمع</span></a>
+ <a class="nav-item" href="search.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><span class="nav-label">البحث</span></a>
+ <a class="nav-item" href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg></span><span class="nav-label">إضافة منشور</span></a>
+ <a class="nav-item" href="messages.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="nav-label">الرسائل</span></a>
+ <a class="nav-item active" href="notifications.html" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span class="nav-label">الإشعارات</span></a>
+ <a class="nav-item" href="student.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></span><span class="nav-label">حسابي</span></a>
 </nav>
 
 <script type="module">
-import { createClient } from
-'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 
-const SUPABASE_URL =
-'https://rpvoajlzkoynimfowzgl.supabase.co';
-
-const SUPABASE_KEY =
-'sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552';
-
-const supabase = createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const SUPABASE_URL = 'https://rpvoajlzkoynimfowzgl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552';
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const statusBox = document.getElementById('status');
 const list = document.getElementById('notifications');
 const readAllBtn = document.getElementById('readAllBtn');
-
+const searchInput = document.getElementById('notificationSearch');
+const filterButtons = [...document.querySelectorAll('.filter-btn')];
 let currentUser = null;
 let notificationRows = [];
-
-function messageFor(type){
- const messages = {
-  follow:'بدأ بمتابعتك',
-  like:'أعجب بمنشورك ❤️',
-  comment:'علّق على منشورك 💬'
- };
-
- return messages[type] || 'قام بتفاعل جديد معك';
-}
-
-function formatDate(value){
- const date = new Date(value);
-
- return date.toLocaleString('ar-DZ',{
-  dateStyle:'medium',
-  timeStyle:'short'
- });
-}
-
-async function loadNotifications(){
-
- statusBox.style.display = 'block';
- statusBox.textContent = 'جارٍ تحميل الإشعارات...';
- list.innerHTML = '';
-
- const {data:authData,error:authError} =
-  await supabase.auth.getUser();
-
- if(authError || !authData.user){
-  statusBox.textContent = 'يجب تسجيل الدخول أولاً.';
-  return;
- }
-
- currentUser = authData.user;
-
- const {data:notifications,error} = await supabase
-  .from('notifications')
-  .select('id,actor_id,type,post_id,comment_id,is_read,created_at')
-  .order('created_at',{ascending:false})
-  .limit(100);
-
- if(error){
-  statusBox.textContent =
-   'تعذر تحميل الإشعارات: ' + error.message;
-  return;
- }
-
- notificationRows = notifications || [];
-
- if(notificationRows.length === 0){
-  statusBox.innerHTML =
-   '<div class="empty"><div class="empty-icon">🔔</div>لا توجد إشعارات حتى الآن.</div>';
-
-  readAllBtn.disabled = true;
-  return;
- }
-
- readAllBtn.disabled =
-  !notificationRows.some(item => !item.is_read);
-
- const actorIds = [
-  ...new Set(
-   notificationRows
-    .map(item => item.actor_id)
-    .filter(Boolean)
-  )
- ];
-
- let profiles = [];
-
- if(actorIds.length){
-
-  const {data:profileData,error:profileError} =
-   await supabase.rpc('get_public_profiles');
-
-  if(!profileError){
-   profiles = (profileData || []).filter(
-    profile => actorIds.includes(profile.id)
-   );
-  }
- }
-
- const profileMap = {};
-
- profiles.forEach(profile => {
-  profileMap[profile.id] = profile;
- });
-
- const avatarCache = {};
-
- for(const profile of profiles){
-
-  if(profile.profile_avatar_path){
-
-   const {data} = await supabase
-    .storage
-    .from('community-media')
-    .createSignedUrl(
-     profile.profile_avatar_path,
-     3600
-    );
-
-   if(data?.signedUrl){
-    avatarCache[profile.id] = data.signedUrl;
-   }
-  }
- }
-
- for(const item of notificationRows){
-
-  const profile = profileMap[item.actor_id] || {};
-
-  const name = profile.full_name || 'مستخدم CAMPUS ONE';
-  const avatar = avatarCache[item.actor_id];
-
-  const card = document.createElement('div');
-
-  card.className =
-   'card ' + (!item.is_read ? 'unread' : '');
-
-  const avatarElement = document.createElement('div');
-
-  avatarElement.className = 'avatar initial';
-  avatarElement.textContent = name.charAt(0) || '؟';
-
-  if(avatar){
-
-   const img = document.createElement('img');
-
-   img.className = 'avatar';
-   img.alt = 'الصورة الشخصية';
-   img.src = avatar;
-
-   avatarElement.replaceWith(img);
-  }
-
-  card.appendChild(avatarElement);
-
-  const info = document.createElement('div');
-  info.className = 'info';
-
-  const nameElement = document.createElement('div');
-
-  nameElement.className = 'name';
-  nameElement.textContent = name;
-
-  const messageElement = document.createElement('div');
-
-  messageElement.className = 'message';
-  messageElement.textContent = messageFor(item.type);
-
-  const timeElement = document.createElement('div');
-
-  timeElement.className = 'time';
-  timeElement.textContent = formatDate(item.created_at);
-
-  info.append(
-   nameElement,
-   messageElement,
-   timeElement
-  );
-
-  card.appendChild(info);
-
-  if(!item.is_read){
-
-   const dot = document.createElement('span');
-
-   dot.className = 'dot';
-   card.appendChild(dot);
-  }
-
-  card.addEventListener('click',()=>{
-   openNotification(item);
-  });
-
-  const actorAvatar = card.querySelector('.avatar');
-
-  if(actorAvatar && item.actor_id){
-
-   actorAvatar.style.cursor = 'pointer';
-
-   actorAvatar.addEventListener('click',(event)=>{
-
-    event.stopPropagation();
-
-    location.href =
-     'student.html?user=' +
-     encodeURIComponent(item.actor_id);
-   });
-  }
-
-  nameElement.style.cursor = 'pointer';
-
-  nameElement.addEventListener('click',(event)=>{
-
-   event.stopPropagation();
-
-   if(item.actor_id){
-
-    location.href =
-     'student.html?user=' +
-     encodeURIComponent(item.actor_id);
-   }
-  });
-
-  list.appendChild(card);
- }
-
- statusBox.style.display = 'none';
-}
-
-async function markNotificationRead(id){
-
- const {error} = await supabase
-  .from('notifications')
-  .update({is_read:true})
-  .eq('id',id)
-  .eq('recipient_id',currentUser.id);
-
- if(error) throw error;
-}
-
-async function openNotification(item){
-
- try{
-
-  if(!item.is_read){
-   await markNotificationRead(item.id);
-  }
-
-  location.href =
-   'community.html#notification-' +
-   encodeURIComponent(item.id);
-
- }catch(error){
-
-  alert(
-   'تعذر تحديث الإشعار: ' +
-   error.message
-  );
- }
-}
-
-window.markAllRead = async function(){
-
- if(!currentUser) return;
-
- readAllBtn.disabled = true;
- readAllBtn.textContent = 'جارٍ التحديث...';
-
- const unreadIds = notificationRows
-  .filter(item => !item.is_read)
-  .map(item => item.id);
-
- if(unreadIds.length){
-
-  const {error} = await supabase
-   .from('notifications')
-   .update({is_read:true})
-   .in('id',unreadIds)
-   .eq('recipient_id',currentUser.id);
-
-  if(error){
-
-   alert(
-    'تعذر تحديث الإشعارات: ' +
-    error.message
-   );
-  }
- }
-
- readAllBtn.textContent = 'تحديد الكل كمقروء';
-
- await loadNotifications();
+let profileMap = {};
+let avatarCache = {};
+let activeFilter = 'all';
+
+const eventDetails = {
+ follow: { message: 'بدأ بمتابعتك', label: 'متابعة جديدة', icon: '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg>' },
+ like: { message: 'أعجب بمنشورك ❤️', label: 'إعجاب جديد', icon: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>' },
+ comment: { message: 'علّق على منشورك 💬', label: 'تعليق جديد', icon: '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>' }
 };
 
+function detailsFor(type) {
+ return eventDetails[type] || { message: 'قام بتفاعل جديد معك', label: 'نشاط جديد', icon: '<svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg>' };
+}
+
+function formatDate(value) {
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return '';
+ return date.toLocaleString('ar-DZ', { dateStyle: 'medium', timeStyle: 'short' });
+}
+
+function relativeDate(value) {
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return formatDate(value);
+ const seconds = Math.round((date.getTime() - Date.now()) / 1000);
+ const units = [
+  ['year', 31536000], ['month', 2592000], ['week', 604800],
+  ['day', 86400], ['hour', 3600], ['minute', 60], ['second', 1]
+ ];
+ const formatter = new Intl.RelativeTimeFormat('ar-DZ', { numeric: 'auto' });
+ for (const [unit, size] of units) {
+  if (Math.abs(seconds) >= size || unit === 'second') return formatter.format(Math.round(seconds / size), unit);
+ }
+ return formatDate(value);
+}
+
+function dayGroup(value) {
+ const date = new Date(value);
+ if (Number.isNaN(date.getTime())) return 'أخرى';
+ const today = new Date();
+ const startToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+ const startDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+ const days = Math.round((startToday - startDate) / 86400000);
+ if (days === 0) return 'اليوم';
+ if (days === 1) return 'أمس';
+ if (days > 1 && days < 7) return 'هذا الأسبوع';
+ return 'الأقدم';
+}
+
+function setStatus(message, isError = false, canRetry = false) {
+ statusBox.style.display = 'block';
+ statusBox.className = 'feed-status' + (isError ? ' error' : '');
+ statusBox.replaceChildren();
+ const text = document.createElement('div');
+ text.textContent = message;
+ statusBox.appendChild(text);
+ if (canRetry) {
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = 'retry-btn';
+  retry.textContent = 'إعادة المحاولة';
+  retry.addEventListener('click', loadNotifications);
+  statusBox.appendChild(retry);
+ }
+}
+
+function updateSummary() {
+ const unread = notificationRows.filter(item => !item.is_read).length;
+ document.getElementById('heroUnread').textContent = unread;
+ document.getElementById('totalCount').textContent = notificationRows.length;
+ document.getElementById('unreadCount').textContent = unread;
+ document.getElementById('readCount').textContent = notificationRows.length - unread;
+ document.getElementById('allTabCount').textContent = notificationRows.length;
+ document.getElementById('unreadTabCount').textContent = unread;
+ readAllBtn.disabled = unread === 0;
+}
+
+function makeAvatar(profile, actorId) {
+ const wrap = document.createElement('div');
+ wrap.className = 'avatar-wrap';
+ const avatar = document.createElement('div');
+ avatar.className = 'avatar';
+ const name = profile.full_name || 'مستخدم CAMPUS ONE';
+ avatar.textContent = name.trim().charAt(0) || '؟';
+ if (avatarCache[actorId]) {
+  const img = document.createElement('img');
+  img.className = 'avatar avatar-photo';
+  img.alt = 'الصورة الشخصية';
+  img.loading = 'lazy';
+  img.src = avatarCache[actorId];
+  img.onerror = () => { img.replaceWith(avatar); };
+  wrap.appendChild(img);
+ } else {
+  wrap.appendChild(avatar);
+ }
+ const mini = document.createElement('span');
+ mini.className = 'event-mini';
+ mini.setAttribute('aria-hidden', 'true');
+ mini.innerHTML = detailsFor(profile.notificationType).icon;
+ wrap.appendChild(mini);
+ wrap.style.cursor = 'pointer';
+ wrap.setAttribute('role', 'link');
+ wrap.setAttribute('aria-label', 'عرض الملف الشخصي');
+ wrap.addEventListener('click', event => {
+  event.stopPropagation();
+  if (actorId) location.href = 'student.html?user=' + encodeURIComponent(actorId);
+ });
+ return wrap;
+}
+
+function makeNotificationCard(item) {
+ const profile = profileMap[item.actor_id] || {};
+ const event = detailsFor(item.type);
+ const name = profile.full_name || 'مستخدم CAMPUS ONE';
+ const card = document.createElement('article');
+ card.className = 'notice-card' + (!item.is_read ? ' unread' : '');
+ card.tabIndex = 0;
+ card.setAttribute('role', 'button');
+ card.setAttribute('aria-label', name + ' ' + event.message);
+ card.addEventListener('click', () => openNotification(item));
+ card.addEventListener('keydown', eventKey => {
+  if (eventKey.key === 'Enter' || eventKey.key === ' ') {
+   eventKey.preventDefault();
+   openNotification(item);
+  }
+ });
+
+ card.appendChild(makeAvatar({ ...profile, notificationType: item.type }, item.actor_id));
+ const content = document.createElement('div');
+ content.className = 'notice-content';
+ const topline = document.createElement('div');
+ topline.className = 'notice-topline';
+ const nameButton = document.createElement('button');
+ nameButton.type = 'button';
+ nameButton.className = 'notice-name';
+ nameButton.textContent = name;
+ nameButton.addEventListener('click', eventClick => {
+  eventClick.stopPropagation();
+  if (item.actor_id) location.href = 'student.html?user=' + encodeURIComponent(item.actor_id);
+ });
+ topline.appendChild(nameButton);
+ const message = document.createElement('div');
+ message.className = 'notice-message';
+ message.textContent = event.message;
+ const time = document.createElement('div');
+ time.className = 'notice-time';
+ time.title = formatDate(item.created_at);
+ time.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+ const timeText = document.createElement('span');
+ timeText.textContent = relativeDate(item.created_at);
+ time.appendChild(timeText);
+ const dateTime = document.createElement('time');
+ dateTime.dateTime = new Date(item.created_at).toISOString?.() || '';
+ dateTime.textContent = formatDate(item.created_at);
+ dateTime.style.display = 'none';
+ time.appendChild(dateTime);
+ content.append(topline, message, time);
+ card.appendChild(content);
+ const trailing = document.createElement('div');
+ trailing.className = 'notice-trailing';
+ if (!item.is_read) {
+  const tag = document.createElement('span');
+  tag.className = 'unread-tag';
+  tag.textContent = 'جديد';
+  trailing.appendChild(tag);
+  const dot = document.createElement('span');
+  dot.className = 'unread-dot';
+  dot.setAttribute('aria-label', 'غير مقروء');
+  trailing.appendChild(dot);
+ }
+ const chevron = document.createElement('span');
+ chevron.className = 'open-chevron';
+ chevron.innerHTML = '<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
+ trailing.appendChild(chevron);
+ card.appendChild(trailing);
+ return card;
+}
+
+function renderNotifications() {
+ list.replaceChildren();
+ updateSummary();
+ const term = searchInput.value.trim().toLocaleLowerCase('ar');
+ const filtered = notificationRows.filter(item => {
+  if (activeFilter === 'unread' && item.is_read) return false;
+  const profile = profileMap[item.actor_id] || {};
+  const searchable = ((profile.full_name || '') + ' ' + detailsFor(item.type).message).toLocaleLowerCase('ar');
+  return !term || searchable.includes(term);
+ });
+ if (!filtered.length) {
+  const empty = document.createElement('div');
+  empty.className = 'empty-state';
+  const icon = document.createElement('div');
+  icon.className = 'empty-illustration';
+  icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg>';
+  const title = document.createElement('h3');
+  const paragraph = document.createElement('p');
+  if (!notificationRows.length) {
+   title.textContent = 'هدوء جميل هنا';
+   paragraph.textContent = 'عندما يتفاعل الطلبة معك، ستظهر إشعاراتهم في هذا المكان.';
+  } else if (activeFilter === 'unread' && !term) {
+   title.textContent = 'أنت على اطلاع بكل شيء';
+   paragraph.textContent = 'لا توجد إشعارات غير مقروءة حالياً.';
+  } else {
+   title.textContent = 'لم نعثر على نتائج';
+   paragraph.textContent = 'جرّب البحث باسم آخر أو غيّر طريقة التصفية.';
+  }
+  empty.append(icon, title, paragraph);
+  list.appendChild(empty);
+  return;
+ }
+ const groups = new Map();
+ for (const item of filtered) {
+  const group = dayGroup(item.created_at);
+  if (!groups.has(group)) groups.set(group, []);
+  groups.get(group).push(item);
+ }
+ for (const [groupName, items] of groups) {
+  const group = document.createElement('section');
+  group.className = 'date-group';
+  const heading = document.createElement('h3');
+  heading.className = 'date-heading';
+  heading.textContent = groupName;
+  const cards = document.createElement('div');
+  cards.className = 'notification-list';
+  items.forEach(item => cards.appendChild(makeNotificationCard(item)));
+  group.append(heading, cards);
+  list.appendChild(group);
+ }
+}
+
+async function loadNotifications() {
+ statusBox.style.display = 'block';
+ setStatus('جارٍ تحميل الإشعارات...');
+ list.replaceChildren();
+ readAllBtn.disabled = true;
+ const { data: authData, error: authError } = await supabase.auth.getUser();
+ if (authError || !authData.user) {
+  setStatus('يجب تسجيل الدخول أولاً حتى تتمكن من مشاهدة إشعاراتك.', true);
+  document.getElementById('heroUnread').textContent = '0';
+  document.getElementById('totalCount').textContent = '0';
+  document.getElementById('unreadCount').textContent = '0';
+  document.getElementById('readCount').textContent = '0';
+  return;
+ }
+ currentUser = authData.user;
+ const { data: notifications, error } = await supabase
+  .from('notifications')
+  .select('id,actor_id,type,post_id,comment_id,is_read,created_at')
+  .eq('recipient_id', currentUser.id)
+  .order('created_at', { ascending: false })
+  .limit(100);
+ if (error) {
+  setStatus('تعذر تحميل الإشعارات: ' + error.message, true, true);
+  return;
+ }
+ notificationRows = notifications || [];
+ profileMap = {};
+ avatarCache = {};
+ const actorIds = [...new Set(notificationRows.map(item => item.actor_id).filter(Boolean))];
+ if (actorIds.length) {
+  const { data: profileData, error: profileError } = await supabase.rpc('get_public_profiles');
+  if (!profileError) {
+   (profileData || []).filter(profile => actorIds.includes(profile.id)).forEach(profile => {
+    profileMap[profile.id] = profile;
+   });
+  }
+  await Promise.all(actorIds.map(async actorId => {
+   const profile = profileMap[actorId];
+   if (!profile?.profile_avatar_path) return;
+   const { data } = await supabase.storage.from('community-media').createSignedUrl(profile.profile_avatar_path, 3600);
+   if (data?.signedUrl) avatarCache[actorId] = data.signedUrl;
+  }));
+ }
+ statusBox.style.display = 'none';
+ renderNotifications();
+}
+
+async function markNotificationRead(id) {
+ const { error } = await supabase
+  .from('notifications')
+  .update({ is_read: true })
+  .eq('id', id)
+  .eq('recipient_id', currentUser.id);
+ if (error) throw error;
+}
+
+async function openNotification(item) {
+ try {
+  if (!currentUser) return;
+  if (!item.is_read) await markNotificationRead(item.id);
+  location.href = 'community.html#notification-' + encodeURIComponent(item.id);
+ } catch (error) {
+  alert('تعذر تحديث الإشعار: ' + error.message);
+ }
+}
+
+async function markAllRead() {
+ if (!currentUser) return;
+ const unreadIds = notificationRows.filter(item => !item.is_read).map(item => item.id);
+ if (!unreadIds.length) return;
+ const buttonText = readAllBtn.querySelector('span');
+ readAllBtn.disabled = true;
+ buttonText.textContent = 'جارٍ التحديث...';
+ try {
+  const { error } = await supabase
+   .from('notifications')
+   .update({ is_read: true })
+   .in('id', unreadIds)
+   .eq('recipient_id', currentUser.id);
+  if (error) throw error;
+  notificationRows = notificationRows.map(item => ({ ...item, is_read: true }));
+  renderNotifications();
+ } catch (error) {
+  alert('تعذر تحديث الإشعارات: ' + error.message);
+  readAllBtn.disabled = false;
+ } finally {
+  buttonText.textContent = 'قراءة الكل';
+ }
+}
+
+filterButtons.forEach(button => {
+ button.addEventListener('click', () => {
+  activeFilter = button.dataset.filter;
+  filterButtons.forEach(item => item.classList.toggle('active', item === button));
+  renderNotifications();
+ });
+});
+searchInput.addEventListener('input', renderNotifications);
+readAllBtn.addEventListener('click', markAllRead);
 loadNotifications();
 </script>
-
 </body>
 </html>
