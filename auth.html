@@ -33,7 +33,6 @@ body{
  position:relative;
 }
 
-/* الكرات المضيئة */
 .orb{
  position:fixed;
  border-radius:50%;
@@ -118,9 +117,7 @@ body{
  align-items:center;
 }
 
-.intro{
- padding:15px;
-}
+.intro{padding:15px}
 .intro .tag{
  display:inline-block;
  padding:7px 13px;
@@ -168,9 +165,7 @@ body{
 .form-section{display:none}
 .form-section.active{display:block}
 
-.field{
- margin-bottom:13px;
-}
+.field{margin-bottom:13px}
 .field label{
  display:block;
  color:#e0edff;
@@ -323,7 +318,6 @@ body{
 
   <div class="form-area">
 
-   <!-- تسجيل الدخول -->
    <section id="login" class="form-section active">
     <h2 class="form-title">مرحبًا بعودتك</h2>
     <p class="form-subtitle">سجّل الدخول إلى حسابك الجامعي</p>
@@ -354,7 +348,6 @@ body{
     </div>
    </section>
 
-   <!-- إنشاء حساب -->
    <section id="register" class="form-section">
     <h2 class="form-title">انضم إلى CAMPUS ONE</h2>
     <p class="form-subtitle">أنشئ حسابك الجامعي وابدأ رحلتك</p>
@@ -405,7 +398,6 @@ body{
     </div>
    </section>
 
-   <!-- استعادة كلمة المرور -->
    <section id="forgot" class="form-section">
     <h2 class="form-title">استعادة الحساب</h2>
     <p class="form-subtitle">أدخل بريدك الإلكتروني لإرسال رابط الاستعادة</p>
@@ -422,7 +414,6 @@ body{
     </div>
    </section>
 
-   <!-- تعيين كلمة مرور جديدة -->
    <section id="reset" class="form-section">
     <h2 class="form-title">كلمة مرور جديدة</h2>
     <p class="form-subtitle">اختر كلمة مرور جديدة لحسابك</p>
@@ -524,8 +515,9 @@ $("forgotBtn").onclick=()=>{
 
 $("backLogin1").onclick=()=>show("login");
 
-/* التحقق من الحساب وتوجيه المستخدم */
+/* توجيه المستخدم حسب حالة الحساب والبطاقة */
 async function redirectUser(){
+
  message("جارٍ التحقق من الحساب...");
 
  const {data:{user},error:userError}=await supabase.auth.getUser();
@@ -537,7 +529,7 @@ async function redirectUser(){
 
  const {data:profile,error}=await supabase
   .from("profiles")
-  .select("role,verification_status")
+  .select("role,account_status,verification_status")
   .eq("id",user.id)
   .maybeSingle();
 
@@ -547,26 +539,54 @@ async function redirectUser(){
  }
 
  if(!profile){
-  message("لم يتم العثور على الملف الشخصي المرتبط بالحساب.");
+  message("لم يتم العثور على الملف الشخصي.");
   return;
  }
 
+ /* المدير */
  if(profile.role==="admin"){
   window.location.replace("admin.html");
   return;
  }
 
- if(profile.verification_status!=="approved"){
+ /* الحساب الموقوف */
+ if(profile.account_status!=="active"){
   await supabase.auth.signOut();
-  message("حسابك قيد المراجعة. انتظر موافقة الإدارة.");
+  message("هذا الحساب موقوف حالياً. يرجى التواصل مع الإدارة.");
   return;
  }
 
- window.location.replace("student.html");
+ /* قراءة حالة بطاقة الطالب */
+ const {data:card,error:cardError}=await supabase
+  .from("student_card_verifications")
+  .select("status")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(cardError){
+  message("تعذر قراءة حالة البطاقة: "+cardError.message);
+  return;
+ }
+
+ /* الطالب الذي اجتاز التحقق */
+ if(card&&(card.status==="auto_passed"||card.status==="verified")){
+  window.location.replace("student.html");
+  return;
+ }
+
+ /* توافق مؤقت مع الحسابات القديمة المعتمدة */
+ if(!card&&profile.verification_status==="approved"){
+  window.location.replace("student.html");
+  return;
+ }
+
+ /* الطالب الذي لم يرفع البطاقة أو طلبه لم يُقبل بعد */
+ window.location.replace("card-verification.html");
 }
 
 /* إنشاء حساب طالب */
 $("registerBtn").onclick=async()=>{
+
  const full_name=$("name").value.trim();
  const username=$("username").value.trim().toLowerCase();
  const phone=$("phone").value.trim();
@@ -589,6 +609,7 @@ $("registerBtn").onclick=async()=>{
  message("جارٍ التحقق من اسم المستخدم...");
 
  try{
+
   const {data:available,error:checkError}=await supabase.rpc(
    "is_username_available",
    {candidate_username:username}
@@ -621,8 +642,8 @@ $("registerBtn").onclick=async()=>{
   }
 
   message(data.session?
-   "تم إنشاء حسابك بنجاح! اسم المستخدم @"+username+" وملفك قيد المراجعة.":
-   "تم إنشاء الحساب! اسم المستخدم @"+username+". تحقق من بريدك الإلكتروني لتأكيده. ملفك قيد المراجعة.");
+   "تم إنشاء حسابك بنجاح! انتقل الآن إلى رفع بطاقة الطالب للتحقق.":
+   "تم إنشاء الحساب! تحقق من بريدك الإلكتروني أولاً، ثم سجّل الدخول لرفع بطاقة الطالب.");
 
  }catch(error){
   message("تعذر إنشاء الحساب: "+error.message);
@@ -633,6 +654,7 @@ $("registerBtn").onclick=async()=>{
 
 /* تسجيل الدخول */
 $("loginBtn").onclick=async()=>{
+
  const email=$("loginEmail").value.trim();
  const password=$("loginPassword").value;
 
@@ -656,6 +678,7 @@ $("loginBtn").onclick=async()=>{
 
 /* استعادة كلمة المرور */
 $("sendRecoveryBtn").onclick=async()=>{
+
  const email=$("forgotEmail").value.trim();
  if(!email)return message("أدخل البريد الإلكتروني.");
 
@@ -689,6 +712,7 @@ supabase.auth.onAuthStateChange((event,session)=>{
 
 /* حفظ كلمة المرور الجديدة */
 $("savePasswordBtn").onclick=async()=>{
+
  if(!recoveryMode)
   return message("رابط الاستعادة غير صالح. اطلب رابطًا جديدًا.");
 
