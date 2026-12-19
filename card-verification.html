@@ -315,14 +315,15 @@ $("submitBtn").addEventListener("click",async()=>{
 
   button.textContent="جارٍ إرسال طلب التحقق...";
 
-  const {data,resultError}=await supabase.functions.invoke(
+  // تم إصلاح اسم متغير الخطأ هنا
+  const {data,error:invokeError}=await supabase.functions.invoke(
    "verify-student-card",
    {
     body:{storage_path:uploadedPath}
    }
   );
 
-  if(resultError)throw resultError;
+  if(invokeError)throw invokeError;
   if(!data?.success)throw new Error(data?.error||"تعذر إرسال الطلب.");
 
   selectedFile=null;
