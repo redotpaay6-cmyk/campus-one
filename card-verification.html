@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>CAMPUS ONE | التحقق من بطاقة الطالب</title>
+
+<style>
+:root{
+ --navy:#102b46;
+ --blue:#2563eb;
+ --light:#f3f6fb;
+ --white:#fff;
+ --muted:#64748b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#081a2c,#102b46 65%,#123b61);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:22px 14px;
+}
+.wrapper{width:100%;max-width:520px}
+.brand{text-align:center;margin-bottom:22px}
+.brand-mark{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:58px;height:58px;border-radius:18px;
+ border:1px solid #ffffff44;background:#ffffff13;
+ font-size:26px;margin-bottom:10px
+}
+.brand h1{font-size:25px;letter-spacing:1px}
+.brand p{font-size:12px;color:#bfdbfe;margin-top:6px}
+.card{
+ border:1px solid #bfdbfe66;
+ border-radius:25px;padding:27px 22px;
+ background:linear-gradient(135deg,#ffffff20,#ffffff09);
+ backdrop-filter:blur(20px);
+ box-shadow:0 25px 70px #0005;
+}
+h2{text-align:center;font-size:23px;margin-bottom:9px}
+.subtitle{
+ text-align:center;color:#dbeafe;
+ font-size:13px;line-height:1.9;margin-bottom:23px
+}
+.info{
+ background:#ffffff10;border:1px solid #ffffff20;
+ padding:13px;border-radius:13px;
+ color:#dbeafe;font-size:12px;line-height:1.9;
+ margin-bottom:19px
+}
+.upload{
+ display:block;border:2px dashed #93c5fd88;
+ border-radius:17px;padding:25px 15px;
+ text-align:center;cursor:pointer;
+ background:#ffffff0b;transition:.2s
+}
+.upload:active{background:#ffffff18}
+.upload strong{display:block;font-size:15px;margin-bottom:8px}
+.upload span{font-size:12px;color:#bfdbfe;line-height:1.8}
+.upload input{display:none}
+.preview{
+ display:none;margin-top:14px;text-align:center
+}
+.preview img{
+ max-width:100%;max-height:230px;
+ border-radius:13px;border:1px solid #ffffff33
+}
+.file-name{font-size:12px;color:#dbeafe;margin-top:8px;overflow-wrap:anywhere}
+button{
+ width:100%;border:0;border-radius:12px;padding:14px;
+ background:linear-gradient(135deg,#2563eb,#1d4ed8);
+ color:white;font-size:14px;font-weight:bold;
+ cursor:pointer;margin-top:17px
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{
+ background:#ffffff15;border:1px solid #ffffff30;
+ margin-top:10px
+}
+#message{
+ text-align:center;font-size:13px;
+ line-height:1.9;margin-top:16px;
+ color:#dbeafe;overflow-wrap:anywhere
+}
+.status{
+ display:none;text-align:center;padding:17px;
+ border-radius:14px;background:#ffffff12;
+ border:1px solid #ffffff25;margin-top:16px;
+ line-height:1.9;font-size:13px
+}
+.footer{text-align:center;color:#bfdbfe99;font-size:11px;margin-top:20px}
+.hidden{display:none!important}
+</style>
+</head>
+
+<body>
+<main class="wrapper">
+
+ <header class="brand">
+  <div class="brand-mark">C</div>
+  <h1>CAMPUS ONE</h1>
+  <p>منصتك الجامعية، عالمك الجامعي</p>
+ </header>
+
+ <section class="card">
+  <h2>تأكيد صفتك كطالب جامعي</h2>
+  <p class="subtitle">
+   نحتاج بطاقة الطالب للتحقق من أهليتك لاستخدام المنصة.
+   هذه العملية تتم مرة واحدة للحساب.
+  </p>
+
+  <div class="info">
+   <strong>قبل رفع البطاقة:</strong><br>
+   • صوّر البطاقة الأصلية بوضوح.<br>
+   • تأكد أن المعلومات كاملة وغير محجوبة.<br>
+   • الصيغ المقبولة: JPG وPNG وWEBP.<br>
+   • الحجم الأقصى: 5 ميغابايت.
+  </div>
+
+  <label class="upload" for="cardFile" id="uploadArea">
+   <strong>اختر صورة بطاقة الطالب</strong>
+   <span>اضغط هنا لاختيار الصورة من هاتفك</span>
+   <input id="cardFile" type="file" accept="image/jpeg,image/png,image/webp">
+  </label>
+
+  <div class="preview" id="preview">
+   <img id="previewImage" alt="معاينة بطاقة الطالب">
+   <p class="file-name" id="fileName"></p>
+  </div>
+
+  <button id="submitBtn" disabled>إرسال البطاقة للتحقق</button>
+  <button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+
+  <p id="message" role="status" aria-live="polite"></p>
+
+  <div class="status" id="statusBox"></div>
+ </section>
+
+ <footer class="footer">
+  CAMPUS ONE © 2026 — منصة الطالب الجامعي الجزائري
+ </footer>
+</main>
+
+<script type="module">
+import {createClient} from
+ "https://esm.sh/@supabase/supabase-js@2";
+
+const supabase=createClient(
+ "https://rpvoajlzkoynimfowzgl.supabase.co",
+ "sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552"
+);
+
+const $=id=>document.getElementById(id);
+let selectedFile=null;
+let previewUrl=null;
+let currentUser=null;
+
+function message(text,color="#dbeafe"){
+ $("message").textContent=text;
+ $("message").style.color=color;
+}
+
+function showStatus(text){
+ $("statusBox").textContent=text;
+ $("statusBox").style.display="block";
+ $("uploadArea").classList.add("hidden");
+ $("preview").style.display="none";
+ $("submitBtn").classList.add("hidden");
+}
+
+async function initialize(){
+ const {data:{user},error}=await supabase.auth.getUser();
+
+ if(error||!user){
+  location.replace("auth.html");
+  return;
+ }
+
+ currentUser=user;
+
+ const {data:profile,error:profileError}=await supabase
+  .from("profiles")
+  .select("id,role,account_status")
+  .eq("id",user.id)
+  .maybeSingle();
+
+ if(profileError||!profile){
+  message("تعذر تحميل بيانات الحساب. حاول مرة أخرى.","#fca5a5");
+  return;
+ }
+
+ if(profile.role==="admin"){
+  location.replace("admin.html");
+  return;
+ }
+
+ if(profile.account_status!=="active"){
+  message("هذا الحساب غير نشط. يرجى التواصل مع الإدارة.","#fca5a5");
+  $("submitBtn").disabled=true;
+  return;
+ }
+
+ const {data:record,error:recordError}=await supabase
+  .from("student_card_verifications")
+  .select("status,rejection_reason")
+  .eq("user_id",user.id)
+  .maybeSingle();
+
+ if(recordError){
+  message("تعذر التحقق من حالة طلبك. حاول لاحقاً.","#fca5a5");
+  return;
+ }
+
+ if(record){
+  if(record.status==="verified"||record.status==="auto_passed"){
+   location.replace("student.html");
+   return;
+  }
+
+  if(record.status==="submitted"||record.status==="needs_review"){
+   showStatus("تم استلام طلبك. بطاقتك قيد الفحص حالياً. سنسمح بالدخول بعد اعتماد نتيجة التحقق.");
+   return;
+  }
+
+  if(record.status==="rejected"){
+   showStatus("لم تتم الموافقة على طلبك. يرجى التواصل مع إدارة CAMPUS ONE لمعرفة الخطوة التالية.");
+   return;
+  }
+ }
+
+ message("حسابك جاهز لإرسال بطاقة الطالب.");
+}
+
+$("cardFile").addEventListener("change",()=>{
+ const file=$("cardFile").files[0];
+ selectedFile=null;
+ $("submitBtn").disabled=true;
+
+ if(previewUrl){
+  URL.revokeObjectURL(previewUrl);
+  previewUrl=null;
+ }
+
+ $("preview").style.display="none";
+
+ if(!file){
+  message("");
+  return;
+ }
+
+ const allowed=["image/jpeg","image/png","image/webp"];
+
+ if(!allowed.includes(file.type)){
+  message("صيغة الملف غير مقبولة. اختر JPG أو PNG أو WEBP.","#fca5a5");
+  $("cardFile").value="";
+  return;
+ }
+
+ if(file.size>5*1024*1024){
+  message("حجم الصورة يتجاوز 5 ميغابايت.","#fca5a5");
+  $("cardFile").value="";
+  return;
+ }
+
+ selectedFile=file;
+ previewUrl=URL.createObjectURL(file);
+ $("previewImage").src=previewUrl;
+ $("fileName").textContent=file.name;
+ $("preview").style.display="block";
+ $("submitBtn").disabled=false;
+ message("الصورة جاهزة للإرسال.");
+});
+
+$("submitBtn").addEventListener("click",async()=>{
+ if(!currentUser||!selectedFile)return;
+
+ const button=$("submitBtn");
+ button.disabled=true;
+ button.textContent="جارٍ رفع البطاقة...";
+ message("يرجى الانتظار، لا تغلق الصفحة.");
+
+ let uploadedPath=null;
+
+ try{
+  const {data:{session},error:sessionError}=await supabase.auth.getSession();
+
+  if(sessionError||!session){
+   throw new Error("انتهت جلسة الدخول. سجّل الدخول مجدداً.");
+  }
+
+  const extension={
+   "image/jpeg":"jpg",
+   "image/png":"png",
+   "image/webp":"webp"
+  }[selectedFile.type];
+
+  const fileName=crypto.randomUUID()+"."+extension;
+  uploadedPath=currentUser.id+"/"+fileName;
+
+  const {error:uploadError}=await supabase.storage
+   .from("student-cards")
+   .upload(uploadedPath,selectedFile,{
+    contentType:selectedFile.type,
+    cacheControl:"3600",
+    upsert:false
+   });
+
+  if(uploadError)throw uploadError;
+
+  button.textContent="جارٍ إرسال طلب التحقق...";
+
+  const {data,resultError}=await supabase.functions.invoke(
+   "verify-student-card",
+   {
+    body:{storage_path:uploadedPath}
+   }
+  );
+
+  if(resultError)throw resultError;
+  if(!data?.success)throw new Error(data?.error||"تعذر إرسال الطلب.");
+
+  selectedFile=null;
+  $("cardFile").value="";
+  button.textContent="تم إرسال البطاقة";
+
+  showStatus("تم استلام بطاقتك بنجاح. طلبك الآن قيد الفحص، وسيتم تفعيل الدخول بعد قبول نتيجة التحقق.");
+
+ }catch(error){
+  console.error(error);
+  message("تعذر إرسال البطاقة: "+(error.message||"خطأ غير معروف"),"#fca5a5");
+  button.disabled=false;
+  button.textContent="إعادة المحاولة";
+ }
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+ const {error}=await supabase.auth.signOut();
+ if(error){
+  message("تعذر تسجيل الخروج.","#fca5a5");
+  return;
+ }
+ location.replace("auth.html");
+});
+
+initialize();
+</script>
+</body>
+</html>
