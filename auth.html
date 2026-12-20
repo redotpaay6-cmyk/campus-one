@@ -529,7 +529,7 @@ async function redirectUser(){
 
  const {data:profile,error}=await supabase
   .from("profiles")
-  .select("role,account_status,verification_status")
+  .select("role,account_status")
   .eq("id",user.id)
   .maybeSingle();
 
@@ -568,19 +568,9 @@ async function redirectUser(){
   return;
  }
 
- /* الطالب الذي اجتاز التحقق */
- if(card&&(card.status==="auto_passed"||card.status==="verified")){
-  window.location.replace("student.html");
-  return;
- }
-
- /* توافق مؤقت مع الحسابات القديمة المعتمدة */
- if(!card&&profile.verification_status==="approved"){
-  window.location.replace("student.html");
-  return;
- }
-
- /* الطالب الذي لم يرفع البطاقة أو طلبه لم يُقبل بعد */
+ /* وجود طلب بطاقة يعني أن الطالب يستطيع دخول المنصة،
+    وقرار المدير بشأن العلامة الزرقاء منفصل عن الدخول. */
+ if(card){window.location.replace("student.html");return;}
  window.location.replace("card-verification.html");
 }
 
