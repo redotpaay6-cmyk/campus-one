@@ -1336,32 +1336,43 @@ async function loadPosts(){
  feed.innerHTML='<div class="loading">جارٍ تحميل المنشورات...</div>';
 
  try{
-  const {data:posts,error}=await supabase.from('posts')
-   .select('id,author_id,content,image_path,created_at,space_id')
-   .order('created_at',{ascending:false}).limit(30);
-
-  if(error)throw error;
-
-  if(!posts || posts.length===0){
-   feed.innerHTML='<div class="empty-feed">لا توجد منشورات حتى الآن.</div>';
-   return;
-  }
+  // Load the public profile/wilaya index BEFORE filtering posts.
+  const {data:profiles,error:profilesError}=await supabase.rpc('get_public_profiles_with_wilaya');
+  if(profilesError)throw profilesError;
+  publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
 
   const selectedWilaya=document.getElementById('wilayaSelect')?.value
    || localStorage.getItem('campus_one_wilaya') || '';
-  const matchingPosts=selectedWilaya
-   ? posts.filter(post=>{
-      const author=publicProfiles.get(post.author_id);
-      return author?.wilaya===selectedWilaya;
-     })
-   : posts;
-  const postsToRender=matchingPosts;
+
+  let postsQuery=supabase.from('posts')
+   .select('id,author_id,content,image_path,created_at,space_id')
+   .order('created_at',{ascending:false})
+   .limit(30);
+
+  // Filter on the database so the latest 30 posts from the selected wilaya are returned.
+  if(selectedWilaya){
+   const wilayaAuthorIds=(profiles||[])
+    .filter(profile=>String(profile.wilaya||'').trim()===String(selectedWilaya).trim())
+    .map(profile=>profile.id);
+   if(!wilayaAuthorIds.length){
+    feed.innerHTML='<div class="empty-feed">لا يوجد طلبة مسجلون في ولاية '+escapeHTML(selectedWilaya)+' بعد.</div>';
+    return;
+   }
+   postsQuery=postsQuery.in('author_id',wilayaAuthorIds);
+  }
+
+  const {data:posts,error}=await postsQuery;
+  if(error)throw error;
+  const postsToRender=posts||[];
+
+  if(!postsToRender.length){
+   feed.innerHTML=selectedWilaya
+    ?'<div class="empty-feed">لا توجد منشورات من ولاية '+escapeHTML(selectedWilaya)+' حالياً.</div>'
+    :'<div class="empty-feed">لا توجد منشورات حتى الآن.</div>';
+   return;
+  }
+
   const postIds=postsToRender.map(p=>p.id);
-  const {data:profiles,error:profilesError}=await supabase.rpc('get_public_profiles_with_wilaya');
-
-  if(profilesError)console.error('Profiles:',profilesError);
-
-  publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
 
   const spaceIds=[...new Set(posts.map(p=>p.space_id).filter(Boolean))];
   let spaceMap=new Map();
