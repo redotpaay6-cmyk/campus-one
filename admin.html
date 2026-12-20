@@ -1668,6 +1668,7 @@ $("avatarFile").addEventListener("change",async()=>{
 
  const path="admin/"+currentUser.id+"/"+Date.now()+"."+ext;
  const old=myProfile.avatar_url;
+ const oldProfileAvatar=myProfile.profile_avatar_path;
 
  try{
 
@@ -1682,7 +1683,7 @@ $("avatarFile").addEventListener("change",async()=>{
 
   const {data,error}=await supabase
    .from("profiles")
-   .update({avatar_url:path})
+   .update({avatar_url:path,profile_avatar_path:null})
    .eq("id",currentUser.id)
    .eq("role","admin")
    .select("id,full_name,phone,role,created_at,avatar_url,profile_avatar_path,bio")
@@ -1699,6 +1700,9 @@ $("avatarFile").addEventListener("change",async()=>{
   if(old){
    await supabase.storage.from(AVATAR_BUCKET).remove([old]);
   }
+  if(oldProfileAvatar){
+   await supabase.storage.from("community-media").remove([oldProfileAvatar]);
+  }
 
   $("avatarMessage").textContent="تم تحديث الصورة بنجاح.";
 
@@ -1712,39 +1716,27 @@ $("avatarFile").addEventListener("change",async()=>{
 });
 
 $("deleteAvatar").addEventListener("click",async()=>{
-
- if(!myProfile.avatar_url){
+ if(!myProfile.avatar_url && !myProfile.profile_avatar_path){
   $("avatarMessage").textContent="لا توجد صورة لحذفها.";
   return;
  }
-
- if(!confirm("هل تريد حذف صورتك؟"))return;
-
+ if(!confirm("هل تريد حذف صورة ملفك الشخصي؟"))return;
  const old=myProfile.avatar_url;
-
+ const oldProfileAvatar=myProfile.profile_avatar_path;
  try{
-
-  const {data,error}=await supabase
-   .from("profiles")
-   .update({avatar_url:null})
-   .eq("id",currentUser.id)
-   .eq("role","admin")
+  const {data,error}=await supabase.from("profiles")
+   .update({avatar_url:null,profile_avatar_path:null})
+   .eq("id",currentUser.id).eq("role","admin")
    .select("id,full_name,phone,role,created_at,avatar_url,profile_avatar_path,bio")
    .single();
-
   if(error)throw error;
-
   myProfile=data;
   await loadProfile();
-
-  await supabase.storage.from(AVATAR_BUCKET).remove([old]);
-
+  if(old)await supabase.storage.from(AVATAR_BUCKET).remove([old]);
+  if(oldProfileAvatar)await supabase.storage.from("community-media").remove([oldProfileAvatar]);
   $("avatarMessage").textContent="تم حذف الصورة.";
-
  }catch(error){
-
-  $("avatarMessage").textContent=
-   "تعذر الحذف: "+error.message;
+  $("avatarMessage").textContent="تعذر الحذف: "+error.message;
  }
 });
 
