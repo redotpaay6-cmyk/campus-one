@@ -605,6 +605,29 @@ const FUNCTION_NAME="admin-accounts";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 
+// Critical controls are delegated early so later widget errors cannot disable them.
+document.addEventListener('click', event => {
+ const target = event.target instanceof Element ? event.target : null;
+ if (!target) return;
+ const modeButton = target.closest('#modeToAccount, #modeToAccountMobile');
+ if (modeButton) {
+  event.preventDefault();
+  try {
+   localStorage.setItem('campus_one_admin_view', 'account');
+   window.location.assign('dashboard.html');
+  } catch (error) {
+   console.error('Could not switch to account mode:', error);
+   alert('تعذر التبديل إلى وضع الحساب. تحقق من إعدادات المتصفح ثم أعد المحاولة.');
+  }
+  return;
+ }
+ const logoutButton = target.closest('#logout, #logoutMobile');
+ if (logoutButton) {
+  event.preventDefault();
+  signOutAdmin();
+ }
+});
+
 let currentUser=null;
 let myProfile=null;
 let allStudents=[];
@@ -2033,12 +2056,6 @@ async function loadMyPosts(){
 // زر تحديث المنشورات غير موجود في الواجهة الحالية؛ لا توقف بقية تهيئة الأزرار بسببه.
 if($("refreshPosts"))$("refreshPosts").addEventListener("click",loadMyPosts);
 
-const enterNormalAccountMode=()=>{
- localStorage.setItem("campus_one_admin_view","account");
- window.location.href="dashboard.html";
-};
-$("modeToAccount").addEventListener("click",enterNormalAccountMode);
-$("modeToAccountMobile").addEventListener("click",enterNormalAccountMode);
 
 /* تسجيل الخروج من جلسة المدير الحالية */
 async function signOutAdmin(){
@@ -2055,8 +2072,6 @@ async function signOutAdmin(){
   buttons.forEach(button=>button.disabled=false);
  }
 }
-$("logout").addEventListener("click",signOutAdmin);
-$("logoutMobile").addEventListener("click",signOutAdmin);
 
 async function start(){
 
