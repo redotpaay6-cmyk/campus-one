@@ -963,7 +963,9 @@ async function publishStory(){
  const stickerType=document.getElementById('storyStickerType').value;
  const stickerPrompt=document.getElementById('storyStickerPrompt').value.trim();
  const optionIds=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'];
- const options=optionIds.map(id=>document.getElementById(id).value.trim()).filter(Boolean);
+ const optionValues=optionIds.map(id=>document.getElementById(id).value.trim());
+ const options=optionValues.filter(Boolean);
+ const firstEmptyOption=optionValues.findIndex(value=>!value);
  const correctOption=Number(document.getElementById('storyStickerCorrectOption').value);
 
  if(storyType==='text'&&!text&&stickerType==='none'){
@@ -974,6 +976,9 @@ async function publishStory(){
   if(stickerPrompt.length<2){alert('اكتب السؤال أو العبارة الخاصة بالملصق.');return}
   if((stickerType==='poll'||stickerType==='quiz')&&(options.length<2||options.length>4)){
    alert('أدخل خيارين على الأقل للاستفتاء أو الاختبار.');return;
+  }
+  if((stickerType==='poll'||stickerType==='quiz')&&firstEmptyOption!==-1&&optionValues.slice(firstEmptyOption+1).some(Boolean)){
+   alert('املأ خيارات التصويت بالترتيب دون ترك فراغ بينها.');return;
   }
   if(stickerType==='quiz'&&correctOption>=options.length){
    alert('اختر الإجابة الصحيحة من الخيارات المدخلة.');return;
