@@ -1822,7 +1822,7 @@ async function loadDashboard(){
   currentUserId=user.id;
 
   const {data:profile,error:profileError}=await supabase.from('profiles')
-   .select('full_name,university,specialty,role,verification_status')
+   .select('full_name,university,specialty,role,is_verified,account_status')
    .eq('id',user.id).single();
 
   if(profileError || !profile){
@@ -1830,8 +1830,13 @@ async function loadDashboard(){
    return;
   }
 
+  if(profile.account_status!=='active' && profile.role!=='admin'){
+   await supabase.auth.signOut();
+   location.replace('auth.html');
+   return;
+  }
   const name=profile.full_name||'طالب CAMPUS ONE';
-  const verified=profile.verification_status==='approved';
+  const verified=profile.is_verified===true;
   const role=profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي';
 
   main.innerHTML=`
