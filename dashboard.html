@@ -304,6 +304,7 @@ header{
  border-radius:11px;font-weight:bold;font-size:12px;cursor:pointer;
 }
 .comment-submit:disabled{opacity:.5}
+.comment-owner-tools{display:flex;gap:7px;margin-top:7px}.comment-owner-tools button{border:1px solid #31577e;border-radius:8px;padding:5px 9px;background:#12365c;color:#cfe5ff;font-size:10px;font-weight:700}.comment-owner-tools button[data-comment-delete]{background:#482837;border-color:#75404a;color:#ffb6c0}
 .comments-empty{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 .empty-feed{
  background:white;border:1px dashed #cbd5e1;border-radius:16px;
@@ -1479,6 +1480,7 @@ async function loadPosts(){
       <button class="post-action ${saved?'active':''}" data-action="save" type="button">
        <span class="action-icon">${svgIcon('bookmark')}</span><span>${saved?'محفوظ':'حفظ'}</span>
       </button>
+      ${post.author_id===currentUserId?`<button class="post-action" data-action="edit-post" type="button"><span class="action-icon">${svgIcon('edit')}</span><span>تعديل</span></button>`:''}
      </div>
      <div class="comments-area" data-comments-area>
       <div class="comments-list" data-comments-list></div>
@@ -1659,6 +1661,7 @@ async function loadComments(postId,card){
      <div class="comment-name">${escapeHTML(name)}</div>
      <div class="comment-text">${escapeHTML(comment.content)}</div>
      <div class="comment-date">${escapeHTML(date)}</div>
+     ${comment.author_id===currentUserId?`<div class="comment-owner-tools"><button type="button" data-comment-edit="${escapeHTML(comment.id)}">تعديل</button><button type="button" data-comment-delete="${escapeHTML(comment.id)}">حذف</button></div>`:''}
     </div>
    </div>`;
   }));
@@ -1740,6 +1743,27 @@ function setupFeedInteractions(){
  feed.dataset.eventsReady='true';
 
  feed.addEventListener('click',async event=>{
+  const commentEdit=event.target.closest('[data-comment-edit]');
+  const commentDelete=event.target.closest('[data-comment-delete]');
+  if(commentEdit||commentDelete){
+   const control=commentEdit||commentDelete,card=control.closest('.post-card');
+   const commentId=control.dataset.commentEdit||control.dataset.commentDelete;
+   if(!card||!commentId)return;
+   const postId=card.dataset.postId;
+   if(commentEdit){
+    const {data:row,error:readError}=await supabase.from('comments').select('id,content,author_id').eq('id',commentId).maybeSingle();
+    if(readError||!row||row.author_id!==currentUserId)return;
+    const next=prompt('عدّل تعليقك:',row.content);if(next===null)return;
+    const value=next.trim();if(!value){alert('لا يمكن ترك التعليق فارغاً.');return}
+    const {error}=await supabase.from('comments').update({content:value,updated_at:new Date().toISOString()}).eq('id',commentId).eq('author_id',currentUserId);
+    if(error){alert('تعذر تعديل التعليق.');return}
+   }else{
+    if(!confirm('هل تريد حذف تعليقك؟'))return;
+    const {error}=await supabase.from('comments').delete().eq('id',commentId).eq('author_id',currentUserId);
+    if(error){alert('تعذر حذف التعليق.');return}
+   }
+   await loadComments(postId,card);return;
+  }
   const button=event.target.closest('[data-action]');
   if(!button)return;
 
@@ -1764,6 +1788,19 @@ function setupFeedInteractions(){
 
   if(action==='share')await sharePost(postId);
   if(action==='save')await toggleSave(postId,button);
+  if(action==='edit-post'){
+   const post=postsCache.get(String(postId));if(!post||post.author_id!==currentUserId)return;
+   const next=prompt('عدّل نص المنشور:',post.content||'');if(next===null)return;
+   button.disabled=true;
+   const {data,error}=await supabase.from('posts').update({content:next.trim(),updated_at:new Date().toISOString()})
+    .eq('id',postId).eq('author_id',currentUserId).select('id,content,updated_at').maybeSingle();
+   if(error||!data){alert('تعذر تعديل المنشور.');button.disabled=false;return}
+   post.content=data.content;
+   let textNode=card.querySelector('.post-content');
+   if(data.content){if(textNode)textNode.textContent=data.content;else{textNode=document.createElement('div');textNode.className='post-content';textNode.textContent=data.content;card.insertBefore(textNode,card.querySelector('.post-footer'));}}
+   else if(textNode)textNode.remove();
+   button.disabled=false;alert('تم تعديل المنشور.');
+  }
  });
 
  feed.addEventListener('submit',async event=>{
