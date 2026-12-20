@@ -577,6 +577,34 @@ header{
  .wilaya-art{height:99px}
 }
 
+
+/* Interactive story sticker composer and viewer */
+.story-compose{max-height:90dvh;overflow:auto}
+.story-sticker-settings{margin-top:14px;padding:13px;border:1px solid #dbe7f7;border-radius:14px;background:#f7faff}
+.story-sticker-settings>strong{display:block;font-size:13px;color:#17395f;margin-bottom:8px}
+.story-sticker-settings select,.story-sticker-settings input{width:100%;min-height:40px;margin-top:7px;border:1px solid #d5e2f2;border-radius:10px;padding:9px 11px;background:#fff;color:#1c3554;font:12px Arial;outline:none}
+.story-sticker-settings textarea{width:100%;min-height:70px;margin-top:8px;border:1px solid #d5e2f2;border-radius:10px;padding:10px;background:#fff;color:#1c3554;font:13px Arial;resize:vertical}
+.story-sticker-settings label{display:block;font-size:11px;color:#61758e;margin-top:9px}
+.story-sticker-settings .story-sticker-help{font-size:10px;color:#718096;line-height:1.6;margin-top:8px}
+.story-sticker-options{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
+.story-sticker-correct{display:flex;align-items:center;gap:8px;margin-top:7px}
+.story-sticker-correct select{flex:1;margin:0}
+.story-interaction-card{position:absolute;z-index:8;left:12px;right:12px;bottom:72px;max-height:42%;overflow:auto;padding:13px;border:1px solid rgba(168,210,255,.42);border-radius:16px;background:rgba(3,17,39,.90);color:#f7fbff;box-shadow:0 12px 35px #0007;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.story-interaction-card[hidden]{display:none!important}
+.story-interaction-card h4{font-size:14px;line-height:1.6;margin-bottom:9px}
+.story-interaction-choice{display:flex;align-items:center;gap:9px;padding:10px;margin-top:7px;border:1px solid rgba(145,190,241,.28);border-radius:11px;background:rgba(255,255,255,.07);font-size:12px}
+.story-interaction-choice input{accent-color:#3b9cff;width:17px;height:17px}
+.story-interaction-card textarea{width:100%;min-height:66px;margin-top:8px;padding:10px;border:1px solid rgba(145,190,241,.35);border-radius:10px;background:#071b38;color:white;font:12px Arial;resize:vertical}
+.story-interaction-card input[type=range]{width:100%;accent-color:#3b9cff;margin:12px 0}
+.story-interaction-submit{width:100%;margin-top:9px;padding:10px;border:0;border-radius:11px;background:linear-gradient(120deg,#278bff,#1958d7);color:#fff;font-weight:800;font-size:12px}
+.story-interaction-note{font-size:10px;color:#c1d8f3;line-height:1.7;margin-top:7px}
+.story-results-row{margin-top:8px}
+.story-results-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:5px}
+.story-results-track{height:7px;border-radius:20px;background:#ffffff1d;overflow:hidden}
+.story-results-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#31a8ff,#6c8cff)}
+.story-answer-item{padding:8px 9px;margin-top:6px;border-radius:10px;background:#ffffff12;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:420px){.story-interaction-card{left:8px;right:8px;bottom:68px;padding:10px}.story-sticker-options{grid-template-columns:1fr}}
+
 </style>
  <link rel="stylesheet" href="./campus-ui.css">
 </head>
@@ -657,6 +685,35 @@ header{
   <div id="storyTextPanel">
    <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="ماذا تريد أن تشارك مع الطلبة؟"></textarea>
   </div>
+
+  <div class="story-sticker-settings">
+   <strong>إضافة ملصق تفاعلي مثل Instagram (اختياري)</strong>
+   <label for="storyStickerType">نوع التفاعل</label>
+   <select id="storyStickerType">
+    <option value="none">بدون تفاعل</option>
+    <option value="poll">استفتاء وتصويت</option>
+    <option value="question">صندوق الأسئلة</option>
+    <option value="quiz">اختبار بإجابة صحيحة</option>
+    <option value="slider">مقياس التفاعل</option>
+   </select>
+   <label for="storyStickerPrompt">السؤال أو العبارة</label>
+   <textarea id="storyStickerPrompt" maxlength="140" placeholder="اكتب السؤال الذي سيظهر فوق الصورة أو القصة"></textarea>
+   <div id="storyStickerOptionsPanel" class="story-sticker-options" hidden>
+    <input id="storyStickerOption1" maxlength="60" placeholder="الخيار الأول">
+    <input id="storyStickerOption2" maxlength="60" placeholder="الخيار الثاني">
+    <input id="storyStickerOption3" maxlength="60" placeholder="الخيار الثالث (اختياري)">
+    <input id="storyStickerOption4" maxlength="60" placeholder="الخيار الرابع (اختياري)">
+   </div>
+   <label id="storyStickerCorrectWrap" class="story-sticker-correct" hidden>
+    الإجابة الصحيحة
+    <select id="storyStickerCorrectOption">
+     <option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option>
+     <option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option>
+    </select>
+   </label>
+   <p class="story-sticker-help">يمكن إضافة ملصق واحد لكل قصة. صاحب القصة يشاهد النتائج والإجابات، وكل طالب يرسل إجابة واحدة قابلة للتحديث.</p>
+  </div>
+
   <div id="storyImagePanel" hidden>
    <label class="story-file-label" for="storyImageInput">
     <span>
@@ -688,6 +745,7 @@ header{
    <button class="story-viewer-close" type="button" data-close-viewer>×</button>
   </div>
   <div class="story-viewer-content" id="storyViewerContent"></div>
+  <div class="story-interaction-card" id="storyInteraction" hidden></div>
   <div class="story-nav-area">
    <button class="story-nav-side" type="button" id="storyPrev" aria-label="القصة السابقة"></button>
    <button class="story-nav-side" type="button" id="storyNext" aria-label="القصة التالية"></button>
@@ -751,6 +809,7 @@ let currentStoryIndex = 0;
 let storyType = 'text';
 let storyImageSignedUrls = new Map();
 let storyViewsInProgress = new Set();
+let storyAdvanceTimer = null;
 
 const iconPaths = {
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -861,12 +920,31 @@ function openStoryComposer(){
  document.getElementById('storyTextInput').value='';
  document.getElementById('storyImageInput').value='';
  document.getElementById('storyFileName').textContent='لم يتم اختيار صورة';
+ document.getElementById('storyStickerType').value='none';
+ document.getElementById('storyStickerPrompt').value='';
+ ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('storyStickerCorrectOption').value='0';
+ syncStoryStickerControls();
  setStoryType('text');
 }
 
 function closeStoryComposer(){
  document.getElementById('storyComposeModal').classList.remove('show');
  document.body.classList.remove('modal-open');
+}
+
+
+function syncStoryStickerControls(){
+ const type=document.getElementById('storyStickerType').value;
+ const choices=document.getElementById('storyStickerOptionsPanel');
+ const correct=document.getElementById('storyStickerCorrectWrap');
+ choices.hidden=!(type==='poll'||type==='quiz');
+ correct.hidden=type!=='quiz';
+ document.getElementById('storyStickerPrompt').placeholder=
+  type==='question'?'اطرح سؤالاً ودع الطلبة يجيبون...':
+  type==='slider'?'مثلاً: إلى أي درجة أعجبتك الفكرة؟':
+  type==='quiz'?'اكتب سؤال الاختبار...':
+  type==='poll'?'اكتب سؤال الاستفتاء...':'اكتب عبارة أو سؤالاً للتفاعل';
 }
 
 function setStoryType(type){
@@ -879,78 +957,78 @@ function setStoryType(type){
 }
 
 async function publishStory(){
- const button = document.getElementById('publishStoryBtn');
- const text = document.getElementById('storyTextInput').value.trim();
- const file = document.getElementById('storyImageInput').files[0];
+ const button=document.getElementById('publishStoryBtn');
+ const text=document.getElementById('storyTextInput').value.trim();
+ const file=document.getElementById('storyImageInput').files[0];
+ const stickerType=document.getElementById('storyStickerType').value;
+ const stickerPrompt=document.getElementById('storyStickerPrompt').value.trim();
+ const optionIds=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'];
+ const options=optionIds.map(id=>document.getElementById(id).value.trim()).filter(Boolean);
+ const correctOption=Number(document.getElementById('storyStickerCorrectOption').value);
 
- if(storyType==='text' && !text){
-  alert('اكتب نص القصة أولاً.');
-  return;
+ if(storyType==='text'&&!text&&stickerType==='none'){
+  alert('اكتب نص القصة أو أضف ملصقاً تفاعلياً.');return;
  }
- if(storyType==='image' && !file){
-  alert('اختر صورة أولاً.');
-  return;
+ if(storyType==='image'&&!file){alert('اختر صورة أولاً.');return}
+ if(stickerType!=='none'){
+  if(stickerPrompt.length<2){alert('اكتب السؤال أو العبارة الخاصة بالملصق.');return}
+  if((stickerType==='poll'||stickerType==='quiz')&&(options.length<2||options.length>4)){
+   alert('أدخل خيارين على الأقل للاستفتاء أو الاختبار.');return;
+  }
+  if(stickerType==='quiz'&&correctOption>=options.length){
+   alert('اختر الإجابة الصحيحة من الخيارات المدخلة.');return;
+  }
  }
  if(file){
-  const allowed = ['image/jpeg','image/png','image/webp'];
-  if(!allowed.includes(file.type)){
-   alert('نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.');
-   return;
-  }
-  if(file.size>5*1024*1024){
-   alert('حجم الصورة أكبر من 5 MB.');
-   return;
-  }
+  const allowed=['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type)){alert('نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.');return}
+  if(file.size>5*1024*1024){alert('حجم الصورة أكبر من 5 MB.');return}
  }
-
- button.disabled = true;
- button.textContent = 'جارٍ النشر...';
-
- let imagePath = null;
-
+ button.disabled=true;button.textContent='جارٍ النشر...';
+ let imagePath=null,createdStoryId=null;
  try{
   if(storyType==='image'){
-   const extension = file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-   const fileName = `${currentUserId}/${crypto.randomUUID()}.${extension}`;
-
-   const {error:uploadError} = await supabase.storage
-    .from('campus-stories').upload(fileName,file,{
-     contentType:file.type,upsert:false
-    });
-
+   const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const fileName=currentUserId+'/'+crypto.randomUUID()+'.'+extension;
+   const {error:uploadError}=await supabase.storage.from('campus-stories').upload(fileName,file,{contentType:file.type,upsert:false});
    if(uploadError)throw uploadError;
-   imagePath = fileName;
+   imagePath=fileName;
   }
-
-  const payload = {
+  const payload={
    user_id:currentUserId,
-   content:storyType==='text'?text:null,
+   content:storyType==='text'?(text||stickerPrompt):null,
    image_path:imagePath,
    expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
   };
+  const {data:storyRow,error:insertError}=await supabase.from('stories').insert(payload).select('id').single();
+  if(insertError)throw insertError;
+  createdStoryId=storyRow.id;
 
-  const {error:insertError} = await supabase.from('stories').insert(payload);
-
-  if(insertError){
-   if(imagePath){
-    await supabase.storage.from('campus-stories').remove([imagePath]);
-   }
-   throw insertError;
+  if(stickerType!=='none'){
+   const stickerPayload={
+    story_id:createdStoryId,user_id:currentUserId,
+    sticker_type:stickerType,prompt:stickerPrompt,
+    options:(stickerType==='poll'||stickerType==='quiz')?options:[],
+    correct_option:stickerType==='quiz'?correctOption:null
+   };
+   const {error:stickerError}=await supabase.from('story_stickers').insert(stickerPayload);
+   if(stickerError)throw stickerError;
   }
 
   closeStoryComposer();
   await loadStories();
   alert('تم نشر قصتك بنجاح ✓');
-
  }catch(error){
   console.error('Publish story error:',error);
-  alert('تعذر نشر القصة. تحقق من صلاحيات القصص والتخزين ثم حاول مجددًا.');
+  if(createdStoryId){
+   await supabase.from('stories').delete().eq('id',createdStoryId).eq('user_id',currentUserId);
+  }
+  if(imagePath)await supabase.storage.from('campus-stories').remove([imagePath]);
+  alert('تعذر نشر القصة: '+(error.message||'تحقق من صلاحيات القصص والتخزين ثم حاول مجددًا.'));
  }finally{
-  button.disabled = false;
-  button.textContent = 'نشر القصة';
+  button.disabled=false;button.textContent='نشر القصة';
  }
 }
-
 async function loadStories(){
  const container = document.getElementById('storiesList');
  if(!container)return;
@@ -1140,7 +1218,10 @@ async function showCurrentStory(){
   content.appendChild(text);
  }
 
- renderStoryProgress(story);
+ const hasSticker=await loadStorySticker(story);
+ renderStoryProgress(story,hasSticker?15000:6500);
+ if(storyAdvanceTimer)clearTimeout(storyAdvanceTimer);
+ if(!hasSticker)storyAdvanceTimer=setTimeout(()=>moveStory(1),6500);
  document.getElementById('storyViewersList').classList.remove('show');
 
  const isMine = story.user_id===currentUserId;
@@ -1157,18 +1238,128 @@ async function showCurrentStory(){
  }
 }
 
-function renderStoryProgress(story){
- const group = storiesGroups.find(item=>item.user.id===story.user_id);
+
+async function loadStorySticker(story){
+ const panel=document.getElementById('storyInteraction');
+ panel.hidden=true;panel.innerHTML='';
+ const {data:sticker,error}=await supabase.from('story_stickers')
+  .select('id,user_id,sticker_type,prompt,options,correct_option')
+  .eq('story_id',story.id).maybeSingle();
+ if(error){console.error('Story sticker:',error);return false}
+ if(!sticker)return false;
+ panel.hidden=false;
+ const options=Array.isArray(sticker.options)?sticker.options:[];
+ const isMine=story.user_id===currentUserId;
+
+ if(isMine){
+  const {data:responses,error:responsesError}=await supabase.from('story_sticker_responses')
+   .select('responder_id,selected_option,answer_text,slider_value,created_at')
+   .eq('sticker_id',sticker.id).order('created_at',{ascending:false});
+  if(responsesError){
+   panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4><div class="story-interaction-note">تعذر تحميل نتائج التفاعل.</div>';
+   return true;
+  }
+  const rows=responses||[];
+  let details='';
+  if(sticker.sticker_type==='question'){
+   details=rows.length?rows.map(row=>{
+    const person=publicProfiles.get(row.responder_id);
+    return '<div class="story-answer-item"><strong>'+escapeHTML(person?.full_name||'طالب')+'</strong><br>'+escapeHTML(row.answer_text||'')+'</div>';
+   }).join(''):'<div class="story-interaction-note">لم تصل إجابات بعد.</div>';
+  }else if(sticker.sticker_type==='slider'){
+   const vals=rows.map(r=>Number(r.slider_value)).filter(Number.isFinite);
+   const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
+   details='<div class="story-interaction-note">'+rows.length+' مشاركة · المتوسط '+avg+'%</div>'+
+    '<div class="story-results-track"><span style="width:'+avg+'%"></span></div>';
+  }else{
+   const total=rows.length;
+   details=options.map((option,index)=>{
+    const count=rows.filter(row=>Number(row.selected_option)===index).length;
+    const percent=total?Math.round(count*100/total):0;
+    const mark=sticker.sticker_type==='quiz'&&index===sticker.correct_option?' ✓':'';
+    return '<div class="story-results-row"><div class="story-results-label"><span>'+escapeHTML(option)+mark+'</span><strong>'+count+' · '+percent+'%</strong></div><div class="story-results-track"><span style="width:'+percent+'%"></span></div></div>';
+   }).join('')+'<div class="story-interaction-note">'+total+' تصويت</div>';
+  }
+  panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4><div class="story-interaction-note">نتائج تفاعل قصتك</div>'+details;
+  return true;
+ }
+
+ const {data:mine,error:mineError}=await supabase.from('story_sticker_responses')
+  .select('selected_option,answer_text,slider_value')
+  .eq('sticker_id',sticker.id).eq('responder_id',currentUserId).maybeSingle();
+ if(mineError){console.error('My sticker answer:',mineError)}
+ if(mine){
+  let summary='تم إرسال إجابتك.';
+  if(sticker.sticker_type==='question')summary='إجابتك: '+escapeHTML(mine.answer_text||'');
+  else if(sticker.sticker_type==='slider')summary='قيمة تفاعلك: '+Number(mine.slider_value)+'%';
+  else{
+   const chosen=options[Number(mine.selected_option)]||'';
+   summary='اختيارك: '+escapeHTML(chosen);
+   if(sticker.sticker_type==='quiz')summary+=' · '+(Number(mine.selected_option)===sticker.correct_option?'إجابة صحيحة ✓':'إجابة غير صحيحة');
+  }
+  panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4><div class="story-interaction-note">'+summary+'</div><div class="story-interaction-note">يمكنك تحديث إجابتك من نفس الملصق قبل انتهاء القصة.</div>';
+  return true;
+ }
+
+ let form='';
+ if(sticker.sticker_type==='poll'||sticker.sticker_type==='quiz'){
+  form=options.map((option,index)=>'<label class="story-interaction-choice"><input type="radio" name="storyStickerOption" value="'+index+'"><span>'+escapeHTML(option)+'</span></label>').join('');
+ }else if(sticker.sticker_type==='question'){
+  form='<textarea id="storyQuestionAnswer" maxlength="300" placeholder="اكتب إجابتك هنا..."></textarea>';
+ }else{
+  form='<input id="storySliderAnswer" type="range" min="0" max="100" value="50"><div class="story-interaction-note" id="storySliderValue">50%</div>';
+ }
+ panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4>'+form+
+  '<button type="button" class="story-interaction-submit" id="storyStickerSubmit">إرسال الإجابة</button>'+
+  '<div class="story-interaction-note">إجابتك تظهر لصاحب القصة فقط.</div>';
+
+ const slider=panel.querySelector('#storySliderAnswer');
+ if(slider)slider.addEventListener('input',()=>{panel.querySelector('#storySliderValue').textContent=slider.value+'%'});
+ panel.addEventListener('focusin',()=>{if(storyAdvanceTimer)clearTimeout(storyAdvanceTimer)},{once:true});
+ panel.querySelector('#storyStickerSubmit').addEventListener('click',async()=>{
+  const button=panel.querySelector('#storyStickerSubmit');
+  const response={sticker_id:sticker.id,responder_id:currentUserId,selected_option:null,answer_text:null,slider_value:null,updated_at:new Date().toISOString()};
+  if(sticker.sticker_type==='poll'||sticker.sticker_type==='quiz'){
+   const picked=panel.querySelector('input[name="storyStickerOption"]:checked');
+   if(!picked){alert('اختر إجابة أولاً.');return}
+   response.selected_option=Number(picked.value);
+  }else if(sticker.sticker_type==='question'){
+   const answer=panel.querySelector('#storyQuestionAnswer').value.trim();
+   if(!answer){alert('اكتب إجابتك أولاً.');return}
+   response.answer_text=answer;
+  }else{
+   response.slider_value=Number(panel.querySelector('#storySliderAnswer').value);
+  }
+  button.disabled=true;button.textContent='جارٍ إرسال إجابتك...';
+  try{
+   const {error:saveError}=await supabase.from('story_sticker_responses')
+    .upsert(response,{onConflict:'sticker_id,responder_id'});
+   if(saveError)throw saveError;
+   await loadStorySticker(story);
+  }catch(saveError){
+   console.error('Save story answer:',saveError);
+   alert('تعذر إرسال الإجابة: '+(saveError.message||'خطأ غير معروف'));
+   button.disabled=false;button.textContent='إرسال الإجابة';
+  }
+ });
+ return true;
+}
+
+function renderStoryProgress(story,duration=6500){
+ const group=storiesGroups.find(item=>item.user.id===story.user_id);
  if(!group)return;
-
- const progress = group.stories.map(item=>{
-  const active = item.id===story.id;
-  const before = group.stories.indexOf(item)<group.stories.indexOf(story);
-
-  return `<div class="story-progress-part"><span style="width:${before?'100%':active?'100%':'0'}"></span></div>`;
+ const progress=group.stories.map(item=>{
+  const active=item.id===story.id;
+  const before=group.stories.indexOf(item)<group.stories.indexOf(story);
+  return '<div class="story-progress-part"><span style="width:'+(before?'100%':'0')+'"></span></div>';
  }).join('');
-
- document.getElementById('storyProgress').innerHTML=progress;
+ const container=document.getElementById('storyProgress');
+ container.innerHTML=progress;
+ const active=container.querySelectorAll('.story-progress-part span')[group.stories.indexOf(story)];
+ if(active&&duration>0){
+  active.style.transition='width '+duration+'ms linear';
+  requestAnimationFrame(()=>{active.style.width='100%'});
+ }
 }
 
 /* تسجيل مشاهدة القصة دون افتراض وجود UNIQUE */
@@ -1258,6 +1449,7 @@ async function loadStoryViewers(story){
 }
 
 function moveStory(direction){
+ if(storyAdvanceTimer){clearTimeout(storyAdvanceTimer);storyAdvanceTimer=null}
  const nextIndex=currentStoryIndex+direction;
 
  if(nextIndex<0){
@@ -1275,6 +1467,8 @@ function moveStory(direction){
 }
 
 function closeStoryViewer(){
+ if(storyAdvanceTimer){clearTimeout(storyAdvanceTimer);storyAdvanceTimer=null}
+ document.getElementById('storyInteraction').hidden=true;
  document.getElementById('storyViewer').classList.remove('show');
  document.getElementById('storyViewersList').classList.remove('show');
  document.body.classList.remove('modal-open');
@@ -2080,6 +2274,7 @@ document.getElementById('storyImageInput').addEventListener('change',event=>{
 });
 
 document.getElementById('publishStoryBtn').addEventListener('click',publishStory);
+document.getElementById('storyStickerType').addEventListener('change',syncStoryStickerControls);
 
 /* أحداث عارض القصص */
 document.querySelectorAll('[data-close-viewer]').forEach(element=>{
