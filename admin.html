@@ -342,6 +342,11 @@ details[open]>.admin-details-summary:after{content:"−"}
     <div class="site-stat"><span>الرسائل</span><strong id="siteMessagesCount">—</strong></div>
     <div class="site-stat"><span>الإشعارات</span><strong id="siteNotificationsCount">—</strong></div>
     <div class="site-stat"><span>نشطون خلال 24 ساعة</span><strong id="siteActiveDayCount">—</strong></div>
+    <div class="site-stat"><span>المتابعات</span><strong id="siteFollowsCount">—</strong></div>
+    <div class="site-stat"><span>الإعجابات</span><strong id="siteLikesCount">—</strong></div>
+    <div class="site-stat"><span>إعادة النشر</span><strong id="siteRepostsCount">—</strong></div>
+    <div class="site-stat"><span>المنشورات المحفوظة</span><strong id="siteSavedCount">—</strong></div>
+    <div class="site-stat"><span>مشاهدات القصص</span><strong id="siteStoryViewsCount">—</strong></div>
    </div>
    <p class="privacy-note">أعداد الرسائل والمحادثات إجمالية فقط؛ محتوى المحادثات الخاصة لا يظهر في لوحة المدير.</p>
   </div>
@@ -1315,11 +1320,13 @@ async function loadSiteOverview(){
   const mapping={
    sitePostsCount:"posts",siteCommentsCount:"comments",siteCommunitiesCount:"communities",
    siteStoriesCount:"active_stories",siteConversationsCount:"conversations",
-   siteMessagesCount:"messages",siteNotificationsCount:"notifications",siteActiveDayCount:"active_last_day"
+   siteMessagesCount:"messages",siteNotificationsCount:"notifications",siteActiveDayCount:"active_last_day",
+   siteFollowsCount:"follows",siteLikesCount:"likes",siteRepostsCount:"reposts",
+   siteSavedCount:"saved_posts",siteStoryViewsCount:"story_views"
   };
   Object.entries(mapping).forEach(([id,key])=>$(id).textContent=Number(stats[key]||0).toLocaleString("ar-DZ"));
  }catch(error){
-  ["sitePostsCount","siteCommentsCount","siteCommunitiesCount","siteStoriesCount","siteConversationsCount","siteMessagesCount","siteNotificationsCount","siteActiveDayCount"].forEach(id=>$(id).textContent="—");
+  ["sitePostsCount","siteCommentsCount","siteCommunitiesCount","siteStoriesCount","siteConversationsCount","siteMessagesCount","siteNotificationsCount","siteActiveDayCount","siteFollowsCount","siteLikesCount","siteRepostsCount","siteSavedCount","siteStoryViewsCount"].forEach(id=>$(id).textContent="—");
   console.warn("Site overview unavailable:",error);
  }
 }
@@ -1362,7 +1369,7 @@ function renderModerationPosts(){
    img.src=post.image_url;img.alt="مرفق المنشور";img.loading="lazy";card.append(img);
   }
   const meta=adminNode("div","moderation-meta");
-  meta.append(adminNode("span","","♥ "+Number(post.likes_count||0)),adminNode("span","","التعليقات "+Number(post.comments_count||0)));
+  meta.append(adminNode("span","","♥ "+Number(post.likes_count||0)),adminNode("span","","التعليقات "+Number(post.comments_count||0)),adminNode("span","","إعادة النشر "+Number(post.reposts_count||0)));
   card.append(meta);
   const actions=adminNode("div","post-actions");
   const del=adminNode("button","btn danger","حذف المنشور");
