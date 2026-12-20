@@ -450,19 +450,10 @@ $('usernameInput').addEventListener('keydown',e=>{
 });
 
 function setVerification(profile){
- const status=profile.verification_status || 'pending';
-
- if(status==='approved'){
-  $('verification').textContent='حساب موثق';
-  $('verification').className='status approved';
-  $('verified').style.display='inline-flex';
- }else if(status==='rejected'){
-  $('verification').textContent='غير معتمد';
-  $('verification').className='status rejected';
- }else{
-  $('verification').textContent='قيد المراجعة';
-  $('verification').className='status';
- }
+ const verified=profile.is_verified===true;
+ $('verified').style.display=verified?'inline-flex':'none';
+ $('verification').textContent=verified?'حساب موثق':'حساب غير موثق';
+ $('verification').className=verified?'status approved':'status';
 }
 
 /* المتابعة */
@@ -647,7 +638,7 @@ async function addComment(postId,input,submitButton,commentContainer,countElemen
  const content=input.value.trim();
  if(!content)return;
 
- if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.verification_status!=='approved')){
+ if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.account_status!=='active')){
   toast('يجب اعتماد حسابك أولاً للتعليق.');
   return;
  }
@@ -677,7 +668,7 @@ async function addComment(postId,input,submitButton,commentContainer,countElemen
 
 /* الإعجاب */
 async function togglePostLike(postId,button,countElement){
- if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.verification_status!=='approved')){
+ if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.account_status!=='active')){
   toast('يجب اعتماد حسابك أولاً للتفاعل.');
   return;
  }
@@ -725,7 +716,7 @@ async function togglePostLike(postId,button,countElement){
 
 /* إعادة النشر */
 async function toggleRepost(postId,button){
- if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.verification_status!=='approved')){
+ if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.account_status!=='active')){
   toast('يجب اعتماد حسابك أولاً لإعادة النشر.');
   return;
  }
@@ -772,7 +763,7 @@ async function toggleRepost(postId,button){
 
 /* حفظ المنشور */
 async function toggleSaved(postId,button){
- if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.verification_status!=='approved')){
+ if(!currentProfile || (currentProfile.role!=='admin' && currentProfile.account_status!=='active')){
   toast('يجب اعتماد حسابك أولاً لحفظ المنشورات.');
   return;
  }
@@ -1140,9 +1131,9 @@ async function loadSavedPosts(){
 async function uploadProfileMedia(file,kind){
  if(!viewingOwnProfile || !currentUser || !currentProfile || !file)return;
  const isAdmin=currentProfile.role==='admin';
- const isApproved=currentProfile.verification_status==='approved';
- if(!isAdmin && !isApproved){
-  showUploadMessage('يجب اعتماد حسابك أولاً لتغيير الصور.',true);
+ const accountActive=currentProfile.account_status==='active';
+ if(!isAdmin && !accountActive){
+  showUploadMessage('هذا الحساب غير نشط. يرجى التواصل مع الإدارة.',true);
   return;
  }
  const extension=getExtension(file);
@@ -1393,17 +1384,22 @@ async function loadStudent(){
 
   if(viewingOwnProfile){
    let ownResult=await supabase.from('profiles')
-    .select('id,full_name,phone,university,specialty,role,verification_status,bio,profile_avatar_path,cover_url,username,wilaya')
+    .select('id,full_name,phone,university,specialty,role,verification_status,is_verified,account_status,bio,profile_avatar_path,cover_url,username,wilaya')
     .eq('id',user.id)
     .single();
    if(ownResult.error && (ownResult.error.code==='42703' || /wilaya/i.test(ownResult.error.message||''))){
     hasWilayaColumn=false;
     ownResult=await supabase.from('profiles')
-     .select('id,full_name,phone,university,specialty,role,verification_status,bio,profile_avatar_path,cover_url,username')
+     .select('id,full_name,phone,university,specialty,role,verification_status,is_verified,account_status,bio,profile_avatar_path,cover_url,username')
      .eq('id',user.id)
      .single();
    }
    if(ownResult.error || !ownResult.data)throw new Error('لم نتمكن من العثور على بيانات حسابك.');
+   if(ownResult.data.account_status!=='active' && ownResult.data.role!=='admin'){
+    await supabase.auth.signOut();
+    window.location.replace('auth.html');
+    return;
+   }
    profile={...ownResult.data,wilaya:ownResult.data.wilaya||null};
   }else{
    const {data,error}=await supabase.rpc('get_student_profile',{
@@ -1412,7 +1408,7 @@ async function loadStudent(){
 
    if(error)throw error;
    if(!data || data.length===0)throw new Error('هذا الحساب غير متاح أو لم يتم اعتماده.');
-   profile=data[0];
+   profile={...data[0],account_status:'active'};
   }
 
   if(!viewingOwnProfile && !profile.wilaya){
@@ -1452,7 +1448,7 @@ async function loadStudent(){
     $('publicProfileLink').classList.remove('hidden');
    }
 
-   const canEditMedia=isAdmin||profile.verification_status==='approved';
+   const canEditMedia=isAdmin||profile.account_status==='active';
 
    if(canEditMedia){
     $('avatarWrap').classList.add('editable');
@@ -1464,9 +1460,9 @@ async function loadStudent(){
    $('profileCompletion').classList.remove('hidden');
    updateProfileCompletion(profile);
 
-   $('statusNotice').textContent=profile.verification_status==='approved'
-    ? 'تم اعتماد حسابك بنجاح. مرحباً بك في مجتمع CAMPUS ONE.'
-    : 'حسابك قيد مراجعة الإدارة. ستظهر حالة التوثيق هنا.';
+   $('statusNotice').textContent=profile.is_verified===true
+    ? 'تم توثيق حسابك من إدارة CAMPUS ONE. مرحباً بك.'
+    : 'يمكنك استعمال جميع وظائف CAMPUS ONE. العلامة الزرقاء تمنحها الإدارة بعد مراجعة البطاقة.';
 
    $('statusNotice').classList.remove('hidden');
   }else{
