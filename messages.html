@@ -1578,7 +1578,7 @@ async function init(){
  currentUser=user;
 
  const {data:profile,error:profileError}=await supabase.from('profiles')
-  .select('role,verification_status')
+  .select('role,account_status')
   .eq('id',user.id).single();
 
  if(profileError||!profile){
@@ -1586,8 +1586,8 @@ async function init(){
   return;
  }
 
- if(profile.verification_status!=='approved'&&profile.role!=='admin'){
-  $('conversationList').innerHTML='<div class="empty">الرسائل متاحة للحسابات المعتمدة فقط.</div>';
+ if(profile.account_status!=='active'&&profile.role!=='admin'){
+  $('conversationList').innerHTML='<div class="empty">هذا الحساب غير نشط. يرجى التواصل مع الإدارة.</div>';
   return;
  }
 
