@@ -1071,7 +1071,22 @@ function renderCardRequests(){
 async function loadCardRequests(){
  $("cardsError").classList.add("hidden");$("cardsCount").textContent="جارٍ التحميل...";
  const list=$("cardRequests");list.replaceChildren();const loading=document.createElement("div");loading.className="empty";loading.textContent="جارٍ تحميل طلبات البطاقات...";list.append(loading);
- try{const result=await callAdminFunction("list_card_requests");cardRequests=Array.isArray(result.requests)?result.requests:[];renderCardRequests()}
+ try{
+  const result=await callAdminFunction("list_card_requests");
+  cardRequests=Array.isArray(result.requests)?result.requests:[];
+  const legacy=cardRequests.filter(req=>cardPending(req.status)&&req.auto_check_result?.engine!=="campus-image-check-v1").slice(0,10);
+  for(const req of legacy){
+   try{
+    const scan=await callAdminFunction("scan_card",{requestId:req.id});
+    req.status=scan.status||req.status;
+    req.auto_check_result=scan.auto_check_result||req.auto_check_result||{};
+    req.auto_checked_at=scan.auto_checked_at||null;
+   }catch(scanError){
+    req.auto_check_result={engine:"scan_error",file_valid:false,notes:["تعذر تنفيذ الفحص الآلي: "+scanError.message]};
+   }
+  }
+  renderCardRequests();
+ }
  catch(error){cardRequests=[];$("cardsCount").textContent="تعذر التحميل";$("cardsError").classList.remove("hidden");$("cardsError").textContent="تعذر تحميل طلبات البطاقات: "+error.message;list.replaceChildren()}
 }
 $("searchCards").addEventListener("input",renderCardRequests);
