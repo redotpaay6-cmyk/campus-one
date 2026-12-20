@@ -1608,16 +1608,20 @@ $("refreshStories").addEventListener("click",loadAdminStories);
 
 /* صورة المدير *//* صورة المدير */
 async function refreshAvatar(){
-
  const name=myProfile.full_name||"المدير";
  let url=null;
 
- if(myProfile.avatar_url){
+ // Prefer the same private avatar used by the normal profile.
+ if(myProfile.profile_avatar_path){
+  const {data,error}=await supabase.storage.from("community-media")
+   .createSignedUrl(myProfile.profile_avatar_path,3600);
+  if(!error)url=data?.signedUrl||null;
+ }
 
-  const {data,error}=await supabase.storage
-   .from(AVATAR_BUCKET)
+ // Older admin avatars remain supported as a fallback.
+ if(!url && myProfile.avatar_url){
+  const {data,error}=await supabase.storage.from(AVATAR_BUCKET)
    .createSignedUrl(myProfile.avatar_url,3600);
-
   if(!error)url=data?.signedUrl||null;
  }
 
@@ -1681,7 +1685,7 @@ $("avatarFile").addEventListener("change",async()=>{
    .update({avatar_url:path})
    .eq("id",currentUser.id)
    .eq("role","admin")
-   .select("id,full_name,phone,role,created_at,avatar_url,bio")
+   .select("id,full_name,phone,role,created_at,avatar_url,profile_avatar_path,bio")
    .single();
 
   if(error){
@@ -1725,7 +1729,7 @@ $("deleteAvatar").addEventListener("click",async()=>{
    .update({avatar_url:null})
    .eq("id",currentUser.id)
    .eq("role","admin")
-   .select("id,full_name,phone,role,created_at,avatar_url,bio")
+   .select("id,full_name,phone,role,created_at,avatar_url,profile_avatar_path,bio")
    .single();
 
   if(error)throw error;
@@ -1768,7 +1772,7 @@ $("profileForm").addEventListener("submit",async e=>{
    phone:$("phone").value.trim()||null,
    bio:$("bio").value.trim()||null
   }).eq("id",user.id).eq("role","admin")
-    .select("id,full_name,phone,role,created_at,avatar_url,bio").maybeSingle();
+    .select("id,full_name,phone,role,created_at,avatar_url,profile_avatar_path,bio").maybeSingle();
   if(error)throw error;
   if(!data)throw new Error("لم يتم تحديث ملف المدير. أعد تحميل الصفحة ثم حاول مجدداً.");
   myProfile=data;
@@ -2076,7 +2080,7 @@ async function start(){
 
  const {data:profile,error}=await supabase
   .from("profiles")
-  .select("id,full_name,phone,role,created_at,avatar_url,bio")
+  .select("id,full_name,phone,role,created_at,avatar_url,profile_avatar_path,bio")
   .eq("id",currentUser.id)
   .single();
 
