@@ -2030,7 +2030,8 @@ async function loadMyPosts(){
  }
 }
 
-$("refreshPosts").addEventListener("click",loadMyPosts);
+// زر تحديث المنشورات غير موجود في الواجهة الحالية؛ لا توقف بقية تهيئة الأزرار بسببه.
+if($("refreshPosts"))$("refreshPosts").addEventListener("click",loadMyPosts);
 
 const enterNormalAccountMode=()=>{
  localStorage.setItem("campus_one_admin_view","account");
