@@ -139,7 +139,16 @@ button{cursor:pointer}
 .post-date{font-size:10px;color:var(--muted);margin-top:5px}
 .post-content{font-size:12px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
 .post-image{width:100%;max-height:360px;object-fit:contain;background:#061629;border-radius:12px}
-.card-review-image{display:block;width:100%;max-width:560px;max-height:420px;object-fit:contain;background:#061629;border:1px solid var(--line);border-radius:12px;margin-top:12px}.card-review-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;padding:12px 0;border-block:1px solid #ffffff10}.card-review-details small{display:block;color:#91a7c0;font-size:9px;margin-bottom:5px}.card-review-details strong{font-size:11px;overflow-wrap:anywhere}.card-state{display:inline-block;padding:6px 9px;border-radius:30px;font-size:9px}.card-state.good{background:#123e3b;color:#79e6b5}.card-state.bad{background:#512d3b;color:#ffb5bb}
+.card-review-image{display:block;width:100%;max-width:560px;max-height:420px;object-fit:contain;background:#061629;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.card-review-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;padding:12px 0;border-block:1px solid #ffffff10}
+.card-review-details small{display:block;color:#91a7c0;font-size:9px;margin-bottom:5px}
+.card-review-details strong{font-size:11px;overflow-wrap:anywhere}
+.card-state{display:inline-block;padding:6px 9px;border-radius:30px;font-size:9px}
+.auto-check{margin-top:12px;padding:12px;border:1px solid #35516f;border-radius:12px;background:#091e37;color:#cde2fa;font-size:11px;line-height:1.9}
+.ocr-box{margin-top:10px;padding:12px;border:1px solid #35516f;border-radius:12px;background:#081a31}
+.ocr-title{font-weight:bold;font-size:11px;color:#fff}.ocr-meta{font-size:10px;color:#9bb0ca;line-height:1.8;margin:6px 0}
+.ocr-text{direction:auto;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;color:#dbeafe;font-size:11px;line-height:1.8;margin:8px 0 0}
+.card-badge-action{background:#174d7b;color:#d7ecff}.card-badge-action.remove{background:#123e3b;color:#79e6b5}.card-state.good{background:#123e3b;color:#79e6b5}.card-state.bad{background:#512d3b;color:#ffb5bb}
 .post-actions{display:flex;justify-content:flex-end;margin-top:12px}
 .error{background:#512d3b;color:#ffc3c8;border:1px solid #824550;padding:12px;border-radius:11px;font-size:11px}
 .toast{position:fixed;bottom:20px;left:20px;z-index:30;background:#173d60;color:white;padding:13px 17px;border-radius:12px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;max-width:90vw}
@@ -260,12 +269,29 @@ button{cursor:pointer}
 
 <section id="cardsPage" class="hidden">
  <div class="management-head">
-  <div><h2>مراجعة بطاقات الطلبة</h2><p>راجع بيانات البطاقة واتخذ قرار القبول أو الرفض. قبول البطاقة لا يمنح العلامة الزرقاء تلقائياً.</p></div>
+  <div><h2>مركز فحص بطاقات الطلبة</h2><p>النظام يفحص سلامة الصورة ويكشف الصور المتطابقة، ثم يقرأ النص محلياً في متصفح المدير. القرار النهائي للمدير.</p></div>
   <button class="btn" id="refreshCards" type="button">تحديث الطلبات</button>
  </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-label">اجتازت فحص الملف</div><div class="stat-number" id="cardsAutoPassed">—</div><small>فحص تقني أولي فقط</small></div>
+  <div class="stat"><div class="stat-label">تحتاج تدقيقاً إضافياً</div><div class="stat-number" id="cardsNeedsReview">—</div><small>تكرار أو حالة غير معتادة</small></div>
+  <div class="stat"><div class="stat-label">قبلها المدير</div><div class="stat-number" id="cardsAccepted">—</div><small>قبول البطاقة منفصل عن العلامة</small></div>
+  <div class="stat"><div class="stat-label">رفضها المدير</div><div class="stat-number" id="cardsRejected">—</div><small>لا يؤدي إلى إيقاف الحساب</small></div>
+ </div>
  <div class="panel">
-  <div class="panel-head"><h3>طلبات التحقق</h3><span class="message" id="cardsCount">—</span></div>
-  <p class="message">صور البطاقات تظهر بروابط مؤقتة وآمنة عند توفرها.</p>
+  <div class="panel-head"><h3>طلبات البطاقات</h3><span class="message" id="cardsCount">—</span></div>
+  <p class="message">صور البطاقات محفوظة في تخزين خاص، وتُعرض برابط مؤقت للمدير فقط. قراءة OCR مساعدة للمقارنة وليست إثباتاً لصحة البطاقة.</p>
+  <div class="toolbar">
+   <input id="searchCards" type="search" placeholder="ابحث باسم الطالب أو البريد أو الجامعة...">
+   <select id="filterCards">
+    <option value="all">كل الطلبات</option>
+    <option value="pending">تحتاج قراراً</option>
+    <option value="auto_passed">اجتازت الفحص الأولي</option>
+    <option value="needs_review">تحتاج تدقيقاً</option>
+    <option value="verified">قبلها المدير</option>
+    <option value="rejected">مرفوضة</option>
+   </select>
+  </div>
   <div id="cardsError" class="error hidden"></div>
   <div id="cardRequests" class="account-list"><div class="empty">جارٍ تحميل الطلبات...</div></div>
  </div>
@@ -375,6 +401,10 @@ let allStudents=[];
 let myPosts=[];
 let selectedPostImage=null;
 let cardRequests=[];
+let cardOcrWorker=null;
+let cardOcrWorkerPromise=null;
+let cardOcrQueue=Promise.resolve();
+const cardOcrResults=new Map();
 
 function toast(message,type=""){
  const el=$("toast");
@@ -594,35 +624,30 @@ function makeStudentCard(s){
   actions.append(button);
  }
 
- /* العلامة الزرقاء مستقلة عن إيقاف الحساب */
- if(s.is_verified===true){
+ /* العلامة الزرقاء مستقلة عن إيقاف الحساب، وتتطلب قبول البطاقة */
+  if(s.is_verified===true){
+   addAction(
+    "سحب العلامة الزرقاء",
+    "verify",
+    "unbadge",
+    "هل تريد سحب العلامة الزرقاء من هذا الحساب؟"
+   );
+  }else if(s.email_confirmed&&s.card_status==="verified"){
+   addAction(
+    "منح العلامة الزرقاء",
+    "verify",
+    "badge",
+    "تم قبول البطاقة. هل تريد منح هذا الطالب العلامة الزرقاء؟"
+   );
+  }else{
+   const button=document.createElement("button");
+   button.className="action verify";
+   button.textContent=!s.email_confirmed?"أكد البريد أولاً":"اقبل البطاقة أولاً";
+   button.disabled=true;
+   actions.append(button);
+  }
 
-  addAction(
-   "سحب العلامة الزرقاء",
-   "verify",
-   "unbadge",
-   "هل تريد سحب العلامة الزرقاء من هذا الحساب؟"
-  );
-
- }else if(s.email_confirmed){
-
-  addAction(
-   "منح العلامة الزرقاء",
-   "verify",
-   "badge",
-   "هل راجعت الحساب وتريد منحه العلامة الزرقاء؟"
-  );
-
- }else{
-
-  const button=document.createElement("button");
-  button.className="action verify";
-  button.textContent="أكد البريد أولاً";
-  button.disabled=true;
-  actions.append(button);
- }
-
- /* إدارة حالة الحساب */
+  /* إدارة حالة الحساب */
  if(s.account_status==="suspended"){
 
   addAction(
@@ -851,7 +876,7 @@ document.querySelectorAll("[data-filter-chip]").forEach(button=>{
 $("refreshStudents").addEventListener("click",refreshAll);
 $("dashboardRefresh").addEventListener("click",refreshAll);
 
-/* مراجعة بطاقات الطلبة: القبول منفصل تماماً عن العلامة الزرقاء */
+/* فحص بطاقات الطلبة وقراءة OCR داخل متصفح المدير */
 function cardValue(obj,keys,fallback="غير متوفر"){
  for(const key of keys){const value=obj?.[key];if(value!==undefined&&value!==null&&String(value).trim()!=="")return String(value)}
  return fallback;
@@ -860,46 +885,177 @@ function cardDetail(label,value){
  const box=document.createElement("div");const small=document.createElement("small");small.textContent=label;
  const strong=document.createElement("strong");strong.textContent=value;box.append(small,strong);return box;
 }
+function cardStatusLabel(status){
+ return ({submitted:"قيد الفحص",auto_passed:"اجتازت الفحص الأولي",needs_review:"تحتاج تدقيقاً",verified:"قبلها المدير",rejected:"رفضها المدير"})[status]||status||"غير محدد";
+}
+function cardPending(status){return ["submitted","auto_passed","needs_review"].includes(status)}
+function updateCardStats(){
+ const count=status=>cardRequests.filter(r=>r.status===status).length;
+ $("cardsAutoPassed").textContent=count("auto_passed");
+ $("cardsNeedsReview").textContent=count("needs_review")+count("submitted");
+ $("cardsAccepted").textContent=count("verified");
+ $("cardsRejected").textContent=count("rejected");
+}
+function normalizeOcrText(value){
+ return String(value||"").toLocaleLowerCase().normalize("NFD")
+  .replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g,"")
+  .replace(/[أإآٱ]/g,"ا").replace(/[ىی]/g,"ي").replace(/ة/g,"ه")
+  .replace(/[^\p{L}\p{N}]+/gu," ").trim();
+}
+function compareOcr(expected,actual){
+ const normalized=normalizeOcrText(expected);const text=normalizeOcrText(actual);
+ const words=[...new Set(normalized.split(/\s+/).filter(w=>w.length>2))];
+ if(!words.length)return "لا توجد بيانات للمقارنة";
+ const hits=words.filter(w=>text.includes(w)).length;
+ if(hits===0)return "لم يظهر تطابق واضح";
+ if(hits/words.length>=0.7)return "ظهرت أغلب الكلمات";
+ return "مطابقة جزئية ("+hits+"/"+words.length+")";
+}
+async function ensureCardOcrWorker(){
+ if(cardOcrWorker)return cardOcrWorker;
+ if(!cardOcrWorkerPromise){
+  cardOcrWorkerPromise=(async()=>{
+   if(!window.Tesseract){
+    await new Promise((resolve,reject)=>{
+     const script=document.createElement("script");
+     script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+     script.onload=resolve;script.onerror=()=>reject(new Error("تعذر تحميل محرك قراءة النصوص."));
+     document.head.appendChild(script);
+    });
+   }
+   cardOcrWorker=await window.Tesseract.createWorker("ara+fra+eng",1);
+   return cardOcrWorker;
+  })().catch(error=>{cardOcrWorkerPromise=null;throw error});
+ }
+ return cardOcrWorkerPromise;
+}
+function showOcrResult(box,result,req){
+ box.replaceChildren();
+ const title=document.createElement("div");title.className="ocr-title";title.textContent="نتيجة القراءة الآلية (OCR)";
+ const meta=document.createElement("div");meta.className="ocr-meta";
+ meta.textContent="دقة المحرك التقريبية: "+Math.round(result.confidence||0)+"% · مطابقة الاسم: "+compareOcr(req.full_name,result.text)+" · مطابقة الجامعة: "+compareOcr(req.university,result.text);
+ const details=document.createElement("details");details.open=true;
+ const summary=document.createElement("summary");summary.textContent="النص المستخرج";
+ const pre=document.createElement("pre");pre.className="ocr-text";pre.textContent=result.text||"لم يتمكن المحرك من استخراج نص واضح.";
+ details.append(summary,pre);box.append(title,meta,details);
+}
+function scheduleCardOcr(req,box){
+ const cached=cardOcrResults.get(req.id);
+ if(cached){showOcrResult(box,cached,req);return}
+ if(!req.image_url){box.textContent="لا توجد صورة متاحة للقراءة.";return}
+ if(box.dataset.queued==="1")return;
+ box.dataset.queued="1";
+ box.textContent="جارٍ وضع البطاقة في قائمة القراءة الآلية...";
+ cardOcrQueue=cardOcrQueue.then(async()=>{
+  if(!box.isConnected)return;
+  box.textContent="جارٍ تجهيز محرك القراءة العربية والفرنسية والإنجليزية...";
+  try{
+   const worker=await ensureCardOcrWorker();
+   if(!box.isConnected)return;
+   box.textContent="جارٍ قراءة النص من صورة البطاقة...";
+   const response=await fetch(req.image_url);
+   if(!response.ok)throw new Error("تعذر تحميل صورة البطاقة من التخزين الخاص.");
+   const imageBlob=await response.blob();
+   const result=await worker.recognize(imageBlob);
+   const parsed={text:String(result?.data?.text||"").trim(),confidence:Number(result?.data?.confidence||0)};
+   cardOcrResults.set(req.id,parsed);
+   if(box.isConnected)showOcrResult(box,parsed,req);
+  }catch(error){
+   box.textContent="تعذرت القراءة الآلية: "+(error.message||"خطأ غير معروف")+". راجع الصورة يدوياً.";
+  }
+ });
+}
 function renderCardRequests(){
- const list=$("cardRequests");list.replaceChildren();$("cardsCount").textContent=cardRequests.length+" طلب";
- if(!cardRequests.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="لا توجد طلبات بطاقات قيد المراجعة حالياً.";list.append(empty);return}
- cardRequests.forEach(req=>{
+ const list=$("cardRequests");list.replaceChildren();updateCardStats();
+ const q=$("searchCards").value.trim().toLocaleLowerCase();const filter=$("filterCards").value;
+ const data=cardRequests.filter(req=>{
+  const hay=[req.full_name,req.email,req.university,req.specialty].filter(Boolean).join(" ").toLocaleLowerCase();
+  if(q&&!hay.includes(q))return false;
+  if(filter==="pending"&&!cardPending(req.status))return false;
+  if(filter!=="all"&&filter!=="pending"&&req.status!==filter)return false;
+  return true;
+ });
+ $("cardsCount").textContent=data.length+" من "+cardRequests.length+" طلب";
+ if(!data.length){
+  const empty=document.createElement("div");empty.className="empty";
+  empty.textContent=cardRequests.length?"لا توجد نتائج مطابقة للبحث.":"لا توجد طلبات بطاقات حتى الآن.";
+  list.append(empty);return;
+ }
+ data.forEach(req=>{
   const card=document.createElement("article");card.className="account";
   const head=document.createElement("div");head.className="account-head";
   const identity=document.createElement("div");identity.className="identity";
-  const avatar=document.createElement("div");avatar.className="student-avatar";avatar.textContent=initials(cardValue(req,["full_name","name"],"ط"));
-  const info=document.createElement("div");const name=document.createElement("div");name.className="student-name";name.textContent=cardValue(req,["full_name","name","student_name"],"طالب بدون اسم");
-  const email=document.createElement("div");email.className="student-email";email.textContent=cardValue(req,["email","student_email"],"لا يوجد بريد");info.append(name,email);identity.append(avatar,info);
-  const status=document.createElement("span");status.className="card-state";status.textContent=cardValue(req,["status","verification_status"],"قيد المراجعة");
+  const avatar=document.createElement("div");avatar.className="student-avatar";avatar.textContent=initials(req.full_name||"ط");
+  const info=document.createElement("div");
+  const name=document.createElement("div");name.className="student-name";name.textContent=req.full_name||"طالب بدون اسم";
+  const email=document.createElement("div");email.className="student-email";email.textContent=req.email||"لا يوجد بريد";
+  info.append(name,email);identity.append(avatar,info);
+  const status=document.createElement("span");status.className="card-state "+(req.status==="verified"?"good":req.status==="rejected"||req.status==="needs_review"?"bad":"");status.textContent=cardStatusLabel(req.status);
   head.append(identity,status);card.append(head);
+
   const details=document.createElement("div");details.className="card-review-details";
   details.append(
    cardDetail("الجامعة",cardValue(req,["university"])),
-   cardDetail("التخصص",cardValue(req,["specialty","department"])),
-   cardDetail("تاريخ الإرسال",dateLabel(req.submitted_at||req.created_at)),
-   cardDetail("معرّف الطلب",cardValue(req,["id"]))
+   cardDetail("التخصص",cardValue(req,["specialty"])),
+   cardDetail("تأكيد البريد",req.email_confirmed?"مؤكد":"غير مؤكد"),
+   cardDetail("تاريخ الإرسال",dateLabel(req.submitted_at))
   );card.append(details);
-  const imageUrl=cardValue(req,["image_url","signed_url","signedUrl","card_url"],"");
-  if(imageUrl){const img=document.createElement("img");img.className="card-review-image";img.src=imageUrl;img.alt="بطاقة الطالب";img.loading="lazy";img.addEventListener("error",()=>{img.alt="تعذر تحميل صورة البطاقة";img.removeAttribute("src")});card.append(img)}
-  const reason=cardValue(req,["rejection_reason"],"");
-  if(reason){const note=document.createElement("p");note.className="message";note.textContent="سبب الرفض السابق: "+reason;card.append(note)}
+
+  const auto=req.auto_check_result||{};const size=Number(auto.size_bytes||0);
+  const check=document.createElement("div");check.className="auto-check";
+  check.textContent="الفحص التقني الآلي: "+(auto.file_valid?"الصورة صالحة من ناحية النوع":"لم تكتمل كل الفحوص")
+   +" · النوع: "+(auto.mime_type||"غير معروف")
+   +(size?" · الحجم: "+(size/1024/1024).toFixed(2)+" MB":"")
+   +" · صورة مكررة: "+(auto.duplicate_image?"نعم، تحتاج تدقيقاً":"لم يُكتشف تطابق");
+  if(Array.isArray(auto.notes)&&auto.notes.length){const note=document.createElement("div");note.textContent=auto.notes.join(" ");note.style.marginTop="5px";check.append(note)}
+  card.append(check);
+
+  if(req.image_url){
+   const img=document.createElement("img");img.className="card-review-image";img.src=req.image_url;img.alt="بطاقة الطالب";img.loading="lazy";
+   img.addEventListener("error",()=>{img.alt="تعذر تحميل صورة البطاقة";img.removeAttribute("src")});card.append(img);
+   const ocrBox=document.createElement("div");ocrBox.className="ocr-box";ocrBox.textContent="ستبدأ قراءة البطاقة آلياً...";card.append(ocrBox);
+   scheduleCardOcr(req,ocrBox);
+  }else{
+   const noImage=document.createElement("p");noImage.className="message";noImage.textContent=req.image_error||"لا توجد صورة متاحة.";card.append(noImage);
+  }
+
+  if(req.rejection_reason&&req.status==="rejected"){const note=document.createElement("p");note.className="message";note.textContent="سبب الرفض: "+req.rejection_reason;card.append(note)}
   const actions=document.createElement("div");actions.className="actions";
-  const accept=document.createElement("button");accept.className="action activate";accept.type="button";accept.textContent="قبول البطاقة";
-  accept.addEventListener("click",async()=>{
-   if(!confirm("تأكيد قبول بطاقة الطالب؟ هذا الإجراء لا يمنح العلامة الزرقاء."))return;
-   accept.disabled=true;reject.disabled=true;accept.textContent="جارٍ القبول...";
-   try{const result=await callAdminFunction("review_card",{requestId:req.id,decision:"accept"});toast(result.message||"تم قبول البطاقة.");await loadCardRequests();await refreshAll()}
-   catch(error){toast("تعذر قبول البطاقة: "+error.message,"error");accept.disabled=false;reject.disabled=false;accept.textContent="قبول البطاقة"}
-  });
-  const reject=document.createElement("button");reject.className="action delete";reject.type="button";reject.textContent="رفض البطاقة";
-  reject.addEventListener("click",async()=>{
-   if(!confirm("هل تريد رفض هذه البطاقة؟"))return;
-   const rejectionReason=prompt("سبب الرفض (اختياري):")||"";
-   accept.disabled=true;reject.disabled=true;reject.textContent="جارٍ الرفض...";
-   try{const result=await callAdminFunction("review_card",{requestId:req.id,decision:"reject",rejection_reason:rejectionReason});toast(result.message||"تم رفض البطاقة.");await loadCardRequests();await refreshAll()}
-   catch(error){toast("تعذر رفض البطاقة: "+error.message,"error");accept.disabled=false;reject.disabled=false;reject.textContent="رفض البطاقة"}
-  });
-  actions.append(accept,reject);card.append(actions);list.append(card);
+  if(cardPending(req.status)){
+   const accept=document.createElement("button");accept.className="action activate";accept.type="button";accept.textContent="قبول البطاقة";
+   const reject=document.createElement("button");reject.className="action delete";reject.type="button";reject.textContent="رفض البطاقة";
+   accept.addEventListener("click",async()=>{
+    if(!confirm("تأكيد قبول البطاقة؟ هذا لا يمنح العلامة الزرقاء تلقائياً."))return;
+    accept.disabled=true;reject.disabled=true;accept.textContent="جارٍ القبول...";
+    try{const result=await callAdminFunction("review_card",{requestId:req.id,decision:"accept"});toast(result.message||"تم قبول البطاقة.");await loadCardRequests();await refreshAll()}
+    catch(error){toast("تعذر قبول البطاقة: "+error.message,"error");accept.disabled=false;reject.disabled=false;accept.textContent="قبول البطاقة"}
+   });
+   reject.addEventListener("click",async()=>{
+    if(!confirm("هل تريد رفض البطاقة؟ لن يتم إيقاف حساب الطالب."))return;
+    const rejectionReason=prompt("سبب الرفض (اختياري):")||"";
+    accept.disabled=true;reject.disabled=true;reject.textContent="جارٍ الرفض...";
+    try{const result=await callAdminFunction("review_card",{requestId:req.id,decision:"reject",rejection_reason:rejectionReason});toast(result.message||"تم رفض البطاقة.");await loadCardRequests();await refreshAll()}
+    catch(error){toast("تعذر رفض البطاقة: "+error.message,"error");accept.disabled=false;reject.disabled=false;reject.textContent="رفض البطاقة"}
+   });
+   actions.append(accept,reject);
+  }else if(req.status==="verified"){
+   const badge=document.createElement("button");badge.type="button";
+   badge.className="action card-badge-action"+(req.is_verified?" remove":"");
+   badge.textContent=req.is_verified?"سحب العلامة الزرقاء":"منح العلامة الزرقاء";
+   badge.disabled=!req.is_verified&&(!req.email_confirmed||req.account_status!=="active");
+   badge.title=badge.disabled?"تأكد من البريد وأن الحساب نشط":"العلامة الزرقاء قرار مستقل عن قبول البطاقة";
+   badge.addEventListener("click",async()=>{
+    const action=req.is_verified?"unbadge":"badge";
+    if(!confirm(req.is_verified?"هل تريد سحب العلامة الزرقاء؟":"تم قبول البطاقة. هل تريد منح العلامة الزرقاء لهذا الطالب؟"))return;
+    badge.disabled=true;
+    try{const result=await callAdminFunction(action,{studentId:req.user_id});toast(result.message||"تم تحديث العلامة.");await loadCardRequests();await refreshAll()}
+    catch(error){toast(error.message,"error");badge.disabled=false}
+   });
+   actions.append(badge);
+  }else{
+   const done=document.createElement("span");done.className="message";done.textContent="تم إغلاق مراجعة هذا الطلب.";actions.append(done);
+  }
+  card.append(actions);list.append(card);
  });
 }
 async function loadCardRequests(){
@@ -908,6 +1064,8 @@ async function loadCardRequests(){
  try{const result=await callAdminFunction("list_card_requests");cardRequests=Array.isArray(result.requests)?result.requests:[];renderCardRequests()}
  catch(error){cardRequests=[];$("cardsCount").textContent="تعذر التحميل";$("cardsError").classList.remove("hidden");$("cardsError").textContent="تعذر تحميل طلبات البطاقات: "+error.message;list.replaceChildren()}
 }
+$("searchCards").addEventListener("input",renderCardRequests);
+$("filterCards").addEventListener("change",renderCardRequests);
 $("refreshCards").addEventListener("click",loadCardRequests);
 
 /* صورة المدير */
