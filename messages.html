@@ -218,6 +218,18 @@ header{
 </main>
 
 <div id="groupModal" class="note-modal hidden"><div class="note-dialog group-dialog"><h3>إنشاء مجموعة جديدة</h3><p>اختر اسماً للمجموعة وأضف زملاءك.</p><input id="groupTitle" class="search-input" maxlength="80" placeholder="اسم المجموعة"><input id="groupStudentSearch" class="search-input" type="search" placeholder="ابحث عن الطلبة لإضافتهم..." autocomplete="off"><div id="groupSearchResults" class="group-search-results"></div><div class="group-selected"><strong>الأعضاء المختارون</strong><div id="groupSelectedList"></div></div><div class="note-actions"><button type="button" id="createGroupConfirm" class="note-save">إنشاء المجموعة</button><button type="button" id="cancelGroupCreate" class="note-cancel">إلغاء</button></div><div id="groupCreateMessage" class="group-create-message"></div></div></div>
+
+<div id="chatActionsModal" class="note-modal hidden" role="dialog" aria-modal="true" aria-label="خيارات المحادثة">
+ <div class="note-dialog">
+  <h3>خيارات المحادثة</h3>
+  <p id="chatActionsDescription">اختر الإجراء الذي تريد تنفيذه.</p>
+  <div class="note-actions">
+   <button type="button" id="blockChatPartnerBtn" class="note-delete">حظر الحساب</button>
+   <button type="button" id="hideChatBtn" class="note-cancel">إخفاء المحادثة</button>
+  </div>
+  <div class="note-actions"><button type="button" id="cancelChatActionsBtn" class="note-save">إلغاء</button></div>
+ </div>
+</div>
 <div id="noteModal" class="note-modal hidden">
  <div class="note-dialog">
   <h3>ملاحظتك الجديدة ✨</h3>
@@ -604,6 +616,9 @@ async function createDirectConversation(partner){
 async function startConversation(partner){
  if(!partner||partner.id===currentUser.id)return;
  try{
+  const {data:blocked,error:blockCheckError}=await supabase.rpc('is_user_blocked_between',{p_other_user:partner.id});
+  if(blockCheckError)throw blockCheckError;
+  if(blocked){alert('لا يمكن بدء المراسلة بين الحسابين بسبب الحظر.');return}
   let conversation;
   try{conversation=await createDirectConversation(partner)}
   catch(error){
@@ -1528,10 +1543,40 @@ $('createGroupConfirm').addEventListener('click',async()=>{
  }catch(error){$('groupCreateMessage').textContent='تعذر إنشاء المجموعة: '+(error.message||'خطأ غير معروف')}
  finally{b.disabled=false;b.textContent='إنشاء المجموعة'}
 });
-async function hideCurrentConversation(){
+function closeChatActions(){$('chatActionsModal').classList.add('hidden')}
+async function openChatActions(){
+ if(!currentConversation)return;
+ const isGroup=currentConversation.conversation_type==='group';
+ $('chatActionsDescription').textContent=isGroup
+  ?'يمكنك مغادرة هذه المجموعة أو العودة إلى المحادثة.'
+  :'يمكنك حظر هذا الحساب أو إخفاء المحادثة من قائمتك.';
+ $('blockChatPartnerBtn').hidden=isGroup;
+ $('hideChatBtn').textContent=isGroup?'مغادرة المجموعة':'إخفاء المحادثة';
+ $('chatActionsModal').classList.remove('hidden');
+}
+async function blockCurrentChatPartner(){
+ if(!currentConversation||currentConversation.conversation_type==='group'||!currentPartner?.id)return;
+ if(!confirm('هل تريد حظر هذا الحساب؟ سيُمنع الطرفان من إرسال واستقبال الرسائل بينهما.'))return;
+ const button=$('blockChatPartnerBtn');button.disabled=true;
+ try{
+  const {error}=await supabase.from('user_blocks').insert({
+   blocker_id:currentUser.id,
+   blocked_id:currentPartner.id
+  });
+  if(error&&error.code!=='23505')throw error;
+  closeChatActions();
+  await hideCurrentConversation(true);
+  await loadMessageRequests();
+  alert('تم حظر الحساب. يمكنك إدارة الحسابات المحظورة من ملفك الشخصي.');
+ }catch(error){
+  console.error('Block chat partner:',error);
+  alert('تعذر حظر الحساب: '+(error.message||'خطأ غير معروف'));
+ }finally{button.disabled=false}
+}
+async function hideCurrentConversation(skipConfirm=false){
  if(!currentConversation||!currentUser)return;
  const c=currentConversation,isGroup=c.conversation_type==='group';
- if(!confirm(isGroup?'هل تريد مغادرة المجموعة وإزالتها من قائمتك؟':'هل تريد حذف هذه الدردشة من قائمتك فقط؟ ستبقى عند الطرف الآخر.'))return;
+ if(!skipConfirm&&!confirm(isGroup?'هل تريد مغادرة المجموعة وإزالتها من قائمتك؟':'هل تريد حذف هذه الدردشة من قائمتك فقط؟ ستبقى عند الطرف الآخر.'))return;
  $('chatMenuButton').disabled=true;
  try{
   if(isGroup){
@@ -1550,7 +1595,11 @@ async function hideCurrentConversation(){
  }catch(error){alert('تعذر تنفيذ العملية: '+error.message)}
  finally{$('chatMenuButton').disabled=false}
 }
-$('chatMenuButton').addEventListener('click',hideCurrentConversation);
+$('chatMenuButton').addEventListener('click',openChatActions);
+$('blockChatPartnerBtn').addEventListener('click',blockCurrentChatPartner);
+$('hideChatBtn').addEventListener('click',async()=>{closeChatActions();await hideCurrentConversation()});
+$('cancelChatActionsBtn').addEventListener('click',closeChatActions);
+$('chatActionsModal').addEventListener('click',e=>{if(e.target===$('chatActionsModal'))closeChatActions()});
 
 /* الأحداث */
 $('studentSearch').addEventListener('input',event=>{
