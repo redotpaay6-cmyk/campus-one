@@ -218,20 +218,9 @@ async function initialize(){
  }
 
  if(record){
-  if(record.status==="verified"||record.status==="auto_passed"){
-   location.replace("student.html");
-   return;
-  }
-
-  if(record.status==="submitted"||record.status==="needs_review"){
-   showStatus("تم استلام طلبك. بطاقتك قيد الفحص حالياً. سنسمح بالدخول بعد اعتماد نتيجة التحقق.");
-   return;
-  }
-
-  if(record.status==="rejected"){
-   showStatus("لم تتم الموافقة على طلبك. يرجى التواصل مع إدارة CAMPUS ONE لمعرفة الخطوة التالية.");
-   return;
-  }
+  showStatus("سبق أن أرسلت بطاقة الطالب. يمكنك استعمال CAMPUS ONE الآن.");
+  location.replace("student.html");
+  return;
  }
 
  message("حسابك جاهز لإرسال بطاقة الطالب.");
@@ -330,7 +319,8 @@ $("submitBtn").addEventListener("click",async()=>{
   $("cardFile").value="";
   button.textContent="تم إرسال البطاقة";
 
-  showStatus("تم استلام بطاقتك بنجاح. طلبك الآن قيد الفحص، وسيتم تفعيل الدخول بعد قبول نتيجة التحقق.");
+  showStatus("تم استلام بطاقتك بنجاح. يمكنك الآن استعمال CAMPUS ONE مباشرة. قرار منح العلامة الزرقاء يتخذه المدير بشكل مستقل.");
+  setTimeout(()=>location.replace("student.html"),900);
 
  }catch(error){
   console.error(error);
