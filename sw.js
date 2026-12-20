@@ -1,10 +1,11 @@
 
-const CACHE_NAME = 'campus-one-v5';
+const CACHE_NAME = 'campus-one-v6';
 
 const APP_FILES = [
   './',
   './index.html',
   './dashboard.html',
+  './posts.html',
   './manifest.json',
   './campus-icon-192.png',
   './campus-icon-512.png'
