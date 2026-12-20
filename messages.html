@@ -1591,7 +1591,7 @@ async function hideCurrentConversation(skipConfirm=false){
   currentConversation=null;currentPartner=null;currentConversationMembers=[];loadedMessages=[];
   $('chatName').textContent='الرسائل';$('chatStatus').textContent='اختر محادثة للبدء';$('chatMenuButton').classList.add('hidden');
   $('messagesArea').classList.add('hidden');$('messageForm').classList.add('hidden');$('chatPlaceholder').classList.remove('hidden');
-  $('layout').classList.remove('chat-open');await loadConversations();alert(isGroup?'غادرت المجموعة.':'تم حذف الدردشة من قائمتك.');
+  $('layout').classList.remove('chat-open');await loadConversations();if(!skipConfirm)alert(isGroup?'غادرت المجموعة.':'تم حذف الدردشة من قائمتك.');
  }catch(error){alert('تعذر تنفيذ العملية: '+error.message)}
  finally{$('chatMenuButton').disabled=false}
 }
