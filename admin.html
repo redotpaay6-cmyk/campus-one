@@ -214,7 +214,18 @@ button{cursor:pointer}
   <div class="stat"><div class="stat-label">الحسابات الموقوفة</div><div class="stat-number" id="suspendedStudents">—</div><small>إيقاف إداري</small></div>
  </div>
 
- <div class="grid">
+ <div class="panel">
+   <div class="panel-head"><h3>مركز التحقق من بطاقات الطلبة</h3><button class="btn primary" data-open-page="cards">إدارة البطاقات</button></div>
+   <p class="desc">متابعة الفحص الآلي والقرارات الإدارية دون ربطها بحالة دخول الطالب.</p>
+   <div class="stats">
+    <div class="stat"><div class="stat-label">قيد القرار</div><div class="stat-number" id="dashboardCardsPending">—</div><small>تنتظر مراجعة المدير</small></div>
+    <div class="stat"><div class="stat-label">اجتازت الفحص الأولي</div><div class="stat-number" id="dashboardCardsAuto">—</div><small>فحص تقني فقط</small></div>
+    <div class="stat"><div class="stat-label">بطاقات مقبولة</div><div class="stat-number" id="dashboardCardsAccepted">—</div><small>بعد مراجعة المدير</small></div>
+    <div class="stat"><div class="stat-label">بطاقات مرفوضة</div><div class="stat-number" id="dashboardCardsRejected">—</div><small>لا توقف الحساب</small></div>
+   </div>
+  </div>
+
+  <div class="grid">
   <div class="panel">
    <div class="panel-head"><h3>نظرة عامة على الحسابات</h3><button class="btn" id="dashboardRefresh">تحديث</button></div>
    <p class="desc">توزيع الحسابات حسب العلامة الزرقاء وحالة الإيقاف.</p>
@@ -859,8 +870,22 @@ async function loadStudents(){
  }
 }
 
+async function loadDashboardCardStats(){
+ try{
+  const result=await callAdminFunction("card_stats");
+  const stats=result.stats||{};
+  $("dashboardCardsPending").textContent=stats.pending??0;
+  $("dashboardCardsAuto").textContent=stats.auto_passed??0;
+  $("dashboardCardsAccepted").textContent=stats.verified??0;
+  $("dashboardCardsRejected").textContent=stats.rejected??0;
+ }catch(error){
+  console.warn("Card dashboard stats unavailable:",error);
+  ["dashboardCardsPending","dashboardCardsAuto","dashboardCardsAccepted","dashboardCardsRejected"].forEach(id=>$(id).textContent="—");
+ }
+}
+
 async function refreshAll(){
- await loadStudents();
+ await Promise.all([loadStudents(),loadDashboardCardStats()]);
 }
 
 $("searchStudents").addEventListener("input",renderStudents);
