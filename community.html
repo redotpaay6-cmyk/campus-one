@@ -1263,6 +1263,25 @@ function createPostCard(post,likes,commentCount,reposts){
  actor.appendChild(info);
  head.appendChild(actor);
 
+ if(post.author_id===currentUser.id){
+  const edit=document.createElement('button');
+  edit.className='more-btn';
+  edit.textContent='تعديل';
+  edit.addEventListener('click',async()=>{
+   const next=prompt('عدّل نص المنشور:',post.content||'');if(next===null)return;
+   edit.disabled=true;
+   const {data,error}=await supabase.from('posts').update({content:next.trim(),updated_at:new Date().toISOString()})
+    .eq('id',post.id).eq('author_id',currentUser.id).select('id,content,updated_at').maybeSingle();
+   if(error||!data){toast('تعذر تعديل المنشور.');edit.disabled=false;return}
+   post.content=data.content;
+   const oldText=card.querySelector('.post-content');
+   if(data.content){if(oldText)oldText.textContent=data.content;else{const node=document.createElement('div');node.className='post-content';node.textContent=data.content;card.insertBefore(node,card.querySelector('.post-image')||card.querySelector('.post-stats'));}}
+   else if(oldText)oldText.remove();
+   toast('تم تعديل المنشور.');
+   edit.disabled=false;
+  });
+  head.appendChild(edit);
+ }
  if(post.author_id===currentUser.id||myProfile.role==='admin'){
   const more=document.createElement('button');
   more.className='more-btn';
@@ -1475,6 +1494,20 @@ async function loadComments(postId,area){
 
   row.appendChild(body);
 
+  if(comment.author_id===currentUser.id){
+   const edit=document.createElement('button');
+   edit.className='delete-comment';
+   edit.textContent='تعديل';
+   edit.addEventListener('click',async()=>{
+    const next=prompt('عدّل تعليقك:',comment.content);if(next===null)return;
+    const value=next.trim();if(!value){toast('لا يمكن ترك التعليق فارغاً.');return}
+    const {error}=await supabase.from('comments').update({content:value,updated_at:new Date().toISOString()})
+     .eq('id',comment.id).eq('author_id',currentUser.id);
+    if(error){toast('تعذر تعديل التعليق.');return}
+    toast('تم تعديل تعليقك.');await loadComments(postId,area);
+   });
+   row.appendChild(edit);
+  }
   if(comment.author_id===currentUser.id||myProfile.role==='admin'){
    const del=document.createElement('button');
    del.className='delete-comment';
