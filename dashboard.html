@@ -1343,8 +1343,8 @@ async function loadPosts(){
   if(profilesError)throw profilesError;
   publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
 
-  const selectedWilaya=document.getElementById('wilayaSelect')?.value
-   || localStorage.getItem('campus_one_wilaya') || '';
+  const wilayaControl=document.getElementById('wilayaSelect');
+  const selectedWilaya=wilayaControl ? wilayaControl.value : (localStorage.getItem('campus_one_wilaya') || '');
 
   let postsQuery=supabase.from('posts')
    .select('id,author_id,content,image_path,created_at,space_id')
