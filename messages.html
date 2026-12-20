@@ -134,6 +134,7 @@ header{
 @media(min-width:701px){.bottom-nav{max-width:700px;left:50%;right:auto;transform:translateX(-50%);bottom:12px;width:calc(100% - 30px);border:1px solid rgba(110,168,229,.3);border-radius:20px;padding:8px 9px;box-shadow:0 8px 35px rgba(0,0,0,.32)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+.message-requests-box{padding:11px 13px;border-bottom:1px solid rgba(115,165,220,.14)}.requests-heading{width:100%;display:flex;align-items:center;justify-content:space-between;padding:9px 11px;border-radius:11px;border:1px solid rgba(106,177,255,.25);background:#0a2548;color:#dceeff;font-size:11px;font-weight:800}.request-count{min-width:21px;height:21px;padding:0 6px;border-radius:20px;background:#176bce;color:#fff;display:grid;place-items:center}.message-requests-list{display:grid;gap:8px;padding:10px 2px 0;max-height:260px;overflow:auto}.message-request{padding:10px;border:1px solid var(--border);border-radius:12px;background:#071e3e}.message-request strong{font-size:11px}.message-request p{font-size:10px;color:#a9c0df;line-height:1.7;margin:5px 0}.request-actions{display:flex;gap:7px;margin-top:8px}.request-actions button{border:0;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800}.request-accept{background:#126348;color:#d4ffe9}.request-reject{background:#51293b;color:#ffc2cc}.request-pending{font-size:10px;color:#8fcaff}.conversation-item .group-avatar{background:linear-gradient(145deg,#1f75c9,#523ac0);font-size:19px}.chat-menu-button{width:38px;height:38px;min-width:38px;font-size:23px}.group-dialog{max-height:min(85vh,720px);overflow:auto}.group-dialog .search-input{margin-top:9px}.group-search-results{display:grid;gap:7px;max-height:190px;overflow:auto;margin-top:8px}.group-candidate{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:#071d3a;border:1px solid var(--border);color:#e6f2ff;font-size:11px}.group-candidate input{accent-color:#1687ff;width:17px;height:17px}.group-selected{margin-top:12px;padding:10px;border-radius:12px;background:#071d3a;border:1px solid var(--border);font-size:11px}.group-chip{border:1px solid #3476bb;background:#103967;color:#e4f2ff;border-radius:20px;padding:6px 9px;font-size:10px}.group-create-message{font-size:10px;color:#a9c4e3;line-height:1.7;margin-top:9px}.message-group-sender{display:block;font-size:10px;font-weight:900;color:#7dc5ff;margin-bottom:4px}
 </style>
 <link rel="stylesheet" href="./campus-ui.css">
 </head>
@@ -157,7 +158,8 @@ header{
 
  <div class="layout" id="layout">
   <section class="panel list-panel">
-   <div class="panel-header"><h2>المحادثات</h2><span style="color:#2563eb;font-size:12px">رسائلك</span></div>
+   <div class="panel-header"><h2>المحادثات</h2><button type="button" id="createGroupButton" class="start-button">＋ مجموعة</button></div>
+   <section class="message-requests-box"><button type="button" id="toggleRequestsButton" class="requests-heading"><span>طلبات المراسلة</span><span id="requestCount" class="request-count">0</span></button><div id="messageRequestsList" class="message-requests-list hidden"><div class="empty">جارٍ تحميل الطلبات...</div></div></section>
 
    <div class="notes-section">
     <div class="notes-heading">
@@ -182,6 +184,7 @@ header{
      <div id="chatName" class="chat-header-name">الرسائل</div>
      <div id="chatStatus" class="chat-header-status">اختر محادثة للبدء</div>
     </div>
+    <button type="button" id="chatMenuButton" class="icon-button chat-menu-button hidden" aria-label="خيارات المحادثة">⋯</button>
    </div>
 
    <div id="partnerNote" class="chat-note hidden"></div>
@@ -214,6 +217,7 @@ header{
  </div>
 </main>
 
+<div id="groupModal" class="note-modal hidden"><div class="note-dialog group-dialog"><h3>إنشاء مجموعة جديدة</h3><p>اختر اسماً للمجموعة وأضف زملاءك.</p><input id="groupTitle" class="search-input" maxlength="80" placeholder="اسم المجموعة"><input id="groupStudentSearch" class="search-input" type="search" placeholder="ابحث عن الطلبة لإضافتهم..." autocomplete="off"><div id="groupSearchResults" class="group-search-results"></div><div class="group-selected"><strong>الأعضاء المختارون</strong><div id="groupSelectedList"></div></div><div class="note-actions"><button type="button" id="createGroupConfirm" class="note-save">إنشاء المجموعة</button><button type="button" id="cancelGroupCreate" class="note-cancel">إلغاء</button></div><div id="groupCreateMessage" class="group-create-message"></div></div></div>
 <div id="noteModal" class="note-modal hidden">
  <div class="note-dialog">
   <h3>ملاحظتك الجديدة ✨</h3>
@@ -319,6 +323,9 @@ let notesChannel=null;
 let searchTimer=null;
 let profilesMap=new Map();
 let conversationsData=[];
+let currentConversationMembers=[];
+let selectedGroupMembers=new Map();
+let groupSearchTimer=null;
 let typingTimer=null;
 let remoteTypingTimer=null;
 let lastTypingSent=0;
@@ -530,7 +537,7 @@ function startPresence(){
 }
 
 function updateChatPresence(){
- if(!currentPartner||$('chatStatus').textContent==='يكتب الآن...')return;
+ if(!currentPartner||currentConversation?.conversation_type==='group'||$('chatStatus').textContent==='يكتب الآن...')return;
  $('chatStatus').innerHTML=presenceUsers.has(currentPartner.id)
   ?'<span class="online-dot"></span>متصل الآن'
   :'غير متصل';
@@ -538,97 +545,79 @@ function updateChatPresence(){
 
 /* المحادثات */
 function getPartner(conversation){
+ if(conversation.conversation_type==='group')return {id:null,full_name:conversation.title||'مجموعة CAMPUS ONE',isGroup:true};
  const id=conversation.user_one===currentUser.id?conversation.user_two:conversation.user_one;
  return profilesMap.get(id)||{id,full_name:'طالب CAMPUS ONE',username:''};
 }
-
 async function loadConversations(){
  $('conversationList').innerHTML='<div class="empty">جارٍ تحميل المحادثات...</div>';
-
- const {data,error}=await supabase.from('conversations')
-  .select('id,user_one,user_two,created_at,last_message_at')
-  .or(`user_one.eq.${currentUser.id},user_two.eq.${currentUser.id}`)
-  .order('last_message_at',{ascending:false});
-
- if(error){
-  console.error(error);
-  $('conversationList').innerHTML='<div class="empty">تعذر تحميل المحادثات.</div>';
-  return;
- }
-
- conversationsData=data||[];
- if(!conversationsData.length){
-  $('conversationList').innerHTML='<div class="empty">لا توجد محادثات بعد.<br>ابحث عن طالب وابدأ أول محادثة.</div>';
-  return;
- }
-
- const ids=conversationsData.map(c=>c.id);
- const {data:messages,error:msgError}=await supabase.from('messages')
-  .select('conversation_id,content,message_type,image_path,created_at')
-  .in('conversation_id',ids)
-  .order('created_at',{ascending:false});
-
- if(msgError)console.error(msgError);
-
- const latest=new Map();
- (messages||[]).forEach(m=>{
-  if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m);
- });
-
- $('conversationList').innerHTML=conversationsData.map(c=>{
-  const p=getPartner(c);
-  const last=latest.get(c.id);
-  let preview='ابدأ المحادثة الآن';
-
-  if(last){
-   if(last.message_type==='image')preview='📷 صورة';
-   else if(last.message_type==='audio')preview='🎤 رسالة صوتية';
-   else preview=last.content;
-  }
-
-  return `<div class="conversation-item" data-conversation="${c.id}">
-   <div class="avatar">${escapeHTML(initials(p.full_name))}</div>
-   <div class="conversation-info">
-    <div class="conversation-name">${escapeHTML(p.full_name)}</div>
-    <div class="conversation-preview">${escapeHTML(preview)}</div>
-   </div>
-  </div>`;
- }).join('');
-
- document.querySelectorAll('.conversation-item').forEach(item=>{
-  item.addEventListener('click',()=>{
-   const c=conversationsData.find(x=>x.id===item.dataset.conversation);
-   if(c)openConversation(c);
-  });
- });
+ try{
+  const {data:memberships,error:membershipError}=await supabase.from('conversation_members').select('conversation_id,user_id,member_role').eq('user_id',currentUser.id);
+  if(membershipError)throw membershipError;
+  const ids=[...new Set((memberships||[]).map(row=>row.conversation_id))];
+  if(!ids.length){conversationsData=[];$('conversationList').innerHTML='<div class="empty">لا توجد محادثات بعد.<br>ابحث عن طالب أو أنشئ مجموعة.</div>';return}
+  const [cr,hr,mr]=await Promise.all([
+   supabase.from('conversations').select('id,user_one,user_two,conversation_type,title,created_by,created_at,last_message_at').in('id',ids).order('last_message_at',{ascending:false}),
+   supabase.from('conversation_hidden_for').select('conversation_id').eq('user_id',currentUser.id),
+   supabase.from('conversation_members').select('conversation_id,user_id,member_role').in('conversation_id',ids)
+  ]);
+  if(cr.error)throw cr.error;if(hr.error)throw hr.error;if(mr.error)throw mr.error;
+  const hidden=new Set((hr.data||[]).map(x=>x.conversation_id)),byId=new Map();
+  (mr.data||[]).forEach(x=>{if(!byId.has(x.conversation_id))byId.set(x.conversation_id,[]);byId.get(x.conversation_id).push(x)});
+  conversationsData=(cr.data||[]).filter(x=>!hidden.has(x.id)).map(x=>({...x,_members:byId.get(x.id)||[]}));
+  if(!conversationsData.length){$('conversationList').innerHTML='<div class="empty">لا توجد محادثات ظاهرة.<br>ابحث عن طالب أو أنشئ مجموعة.</div>';return}
+  const visible=conversationsData.map(x=>x.id);
+  const {data:messages,error:msgError}=await supabase.from('messages').select('conversation_id,content,message_type,created_at,deleted_for_everyone').in('conversation_id',visible).order('created_at',{ascending:false});
+  if(msgError)console.error(msgError);
+  const latest=new Map();(messages||[]).forEach(m=>{if(!latest.has(m.conversation_id))latest.set(m.conversation_id,m)});
+  $('conversationList').innerHTML=conversationsData.map(c=>{
+   const p=getPartner(c),last=latest.get(c.id),group=c.conversation_type==='group';
+   let preview='ابدأ المحادثة الآن';
+   if(last){if(last.deleted_for_everyone)preview='تم حذف رسالة';else if(last.message_type==='image')preview='📷 صورة';else if(last.message_type==='audio')preview='🎤 رسالة صوتية';else preview=last.content}
+   return `<div class="conversation-item" data-conversation="${escapeHTML(c.id)}"><div class="avatar ${group?'group-avatar':''}">${group?'👥':escapeHTML(initials(p.full_name))}</div><div class="conversation-info"><div class="conversation-name">${escapeHTML(p.full_name)}</div><div class="conversation-preview">${escapeHTML(group?((c._members.length||0)+' أعضاء · '+preview):preview)}</div></div></div>`;
+  }).join('');
+  document.querySelectorAll('.conversation-item').forEach(item=>item.addEventListener('click',()=>{const c=conversationsData.find(x=>x.id===item.dataset.conversation);if(c)openConversation(c)}));
+ }catch(error){console.error('Conversations load error:',error);$('conversationList').innerHTML='<div class="empty">تعذر تحميل المحادثات: '+escapeHTML(error.message)+'</div>'}
 }
-
+async function createDirectConversation(partner){
+ const {data:allowed,error:allowError}=await supabase.rpc('can_start_conversation',{other_user:partner.id});
+ if(allowError)throw allowError;
+ if(!allowed)throw new Error('MESSAGE_REQUEST_REQUIRED');
+ const existing=conversationsData.find(c=>c.conversation_type==='direct'&&c._members?.some(m=>m.user_id===partner.id));
+ if(existing)return existing;
+ const filter=`and(user_one.eq.${currentUser.id},user_two.eq.${partner.id}),and(user_one.eq.${partner.id},user_two.eq.${currentUser.id})`;
+ const {data:created,error:createError}=await supabase.from('conversations')
+  .insert({user_one:currentUser.id,user_two:partner.id,created_by:currentUser.id,conversation_type:'direct'})
+  .select('id,user_one,user_two,conversation_type,title,created_by,created_at,last_message_at').single();
+ let conversation=created;
+ if(createError){
+  const {data:retry,error:retryError}=await supabase.from('conversations').select('id,user_one,user_two,conversation_type,title,created_by,created_at,last_message_at').or(filter).maybeSingle();
+  if(retryError||!retry)throw createError;conversation=retry;
+ }
+ const {error:memberError}=await supabase.from('conversation_members').insert([
+  {conversation_id:conversation.id,user_id:currentUser.id,member_role:'owner'},
+  {conversation_id:conversation.id,user_id:partner.id,member_role:'member'}
+ ]);
+ if(memberError&&memberError.code!=='23505')throw memberError;
+ return conversation;
+}
 async function startConversation(partner){
  if(!partner||partner.id===currentUser.id)return;
-
- const filter=`and(user_one.eq.${currentUser.id},user_two.eq.${partner.id}),and(user_one.eq.${partner.id},user_two.eq.${currentUser.id})`;
- const {data:existing,error}=await supabase.from('conversations')
-  .select('id,user_one,user_two,created_at,last_message_at')
-  .or(filter).maybeSingle();
-
- if(error){console.error(error);alert('تعذر التحقق من المحادثة.');return}
-
- let conversation=existing;
- if(!conversation){
-  const {data:newConversation,error:createError}=await supabase.from('conversations')
-   .insert({user_one:currentUser.id,user_two:partner.id}).select().single();
-
-  if(createError){
-   const {data:retry}=await supabase.from('conversations')
-    .select('id,user_one,user_two,created_at,last_message_at').or(filter).maybeSingle();
-
-   if(!retry){console.error(createError);alert('تعذر إنشاء المحادثة.');return}
-   conversation=retry;
-  }else conversation=newConversation;
- }
-
- await loadConversations();
- await openConversation(conversation);
+ try{
+  let conversation;
+  try{conversation=await createDirectConversation(partner)}
+  catch(error){
+   if(error.message!=='MESSAGE_REQUEST_REQUIRED')throw error;
+   const message=prompt('لا توجد متابعة متبادلة بينكما. أرسل طلب مراسلة مع رسالة تعريفية (اختياري):','');
+   if(message===null)return;
+   const {error:requestError}=await supabase.from('message_requests').insert({requester_id:currentUser.id,recipient_id:partner.id,initial_message:message.trim()||null,status:'pending'});
+   if(requestError)alert(requestError.code==='23505'?'لديك طلب مراسلة معلّق بالفعل.':'تعذر إرسال الطلب. ربما يوجد حظر بين الحسابين.');
+   else alert('تم إرسال طلب المراسلة. يمكنك الكتابة بعد قبول الطرف الآخر.');
+   await loadMessageRequests();return;
+  }
+  await loadConversations();
+  await openConversation(conversationsData.find(c=>c.id===conversation.id)||conversation);
+ }catch(error){console.error('Start conversation:',error);alert('تعذر بدء المحادثة: '+(error.message||'خطأ غير معروف'))}
 }
 
 /* فتح المحادثة */
@@ -645,6 +634,11 @@ async function openConversation(conversation){
 
  currentConversation=conversation;
  currentPartner=getPartner(conversation);
+ currentConversationMembers=conversation._members||[];
+ if(!currentConversationMembers.length){
+  const {data:rows,error:membersError}=await supabase.from('conversation_members').select('conversation_id,user_id,member_role').eq('conversation_id',conversation.id);
+  if(!membersError)currentConversationMembers=rows||[];
+ }
  loadedMessages=[];
  oldestMessageTime=null;
  hasMoreMessages=false;
@@ -656,9 +650,9 @@ async function openConversation(conversation){
  $('messagesArea').classList.remove('hidden');
  $('messageForm').classList.remove('hidden');
  $('chatName').textContent=currentPartner.full_name||'طالب';
- $('chatAvatar').textContent=initials(currentPartner.full_name);
- $('chatStatus').textContent='جارٍ الاتصال...';
-
+ $('chatAvatar').textContent=conversation.conversation_type==='group'?'👥':initials(currentPartner.full_name);
+ $('chatStatus').textContent=conversation.conversation_type==='group'?'مجموعة · '+currentConversationMembers.length+' أعضاء':'جارٍ الاتصال...';
+ $('chatMenuButton').classList.remove('hidden');
  renderPartnerNote();
 
  document.querySelectorAll('.conversation-item').forEach(item=>{
@@ -700,7 +694,7 @@ async function loadMessages(){
  area.innerHTML='<div class="empty" style="color:#aaa">جارٍ تحميل الرسائل...</div>';
 
  const {data,error}=await supabase.from('messages')
-  .select('id,sender_id,content,message_type,image_path,created_at')
+  .select('id,sender_id,content,message_type,image_path,created_at,deleted_for_everyone,edited_at')
   .eq('conversation_id',conversationId)
   .order('created_at',{ascending:false})
   .limit(PAGE_SIZE+1);
@@ -742,7 +736,7 @@ async function loadOlderMessages(){
  const previousOldest=oldestMessageTime;
 
  const {data,error}=await supabase.from('messages')
-  .select('id,sender_id,content,message_type,image_path,created_at')
+  .select('id,sender_id,content,message_type,image_path,created_at,deleted_for_everyone,edited_at')
   .eq('conversation_id',conversationId)
   .lt('created_at',previousOldest)
   .order('created_at',{ascending:false})
@@ -1100,75 +1094,35 @@ document.addEventListener('keydown',event=>{
 
 /* بناء الرسائل */
 async function renderMessages(scrollToBottom=true){
- const area=$('messagesArea');
- const conversationId=currentConversation?.id;
- const token=++renderingToken;
-
+ const area=$('messagesArea'),conversationId=currentConversation?.id,token=++renderingToken;
  let html='';
-
- if(hasMoreMessages){
-  html+='<button type="button" id="loadOlderTop" class="load-older">تحميل الرسائل الأقدم</button>';
- }
-
- if(!loadedMessages.length){
-  html+='<div class="empty" style="color:#999">هذه بداية المحادثة.<br>أرسل أول رسالة الآن.</div>';
- }else{
+ if(hasMoreMessages)html+='<button type="button" id="loadOlderTop" class="load-older">تحميل الرسائل الأقدم</button>';
+ if(!loadedMessages.length)html+='<div class="empty" style="color:#999">هذه بداية المحادثة.<br>أرسل أول رسالة الآن.</div>';
+ else{
   const rendered=await Promise.all(loadedMessages.map(async m=>{
-   const mine=m.sender_id===currentUser.id;
-   const side=mine?'mine':'theirs';
-   const time=formatTime(m.created_at);
-   let body='';
-   const isAudio=m.message_type==='audio';
-   const isMedia=m.message_type==='image'||isAudio;
-
-   if(m.message_type==='image'){
+   const mine=m.sender_id===currentUser.id,side=mine?'mine':'theirs',time=formatTime(m.created_at);
+   let body='',isAudio=m.message_type==='audio',isMedia=m.message_type==='image'||isAudio;
+   if(m.deleted_for_everyone){body='تم حذف هذه الرسالة';isMedia=false}
+   else if(m.message_type==='image'){
     const url=await getMediaUrl(mediaPathFromMessage(m));
-    body=url
-     ?`<img class="message-image" src="${escapeHTML(url)}" alt="صورة مرسلة" data-view-image="${escapeHTML(url)}">`
-     :'<span class="message-file-error">تعذر تحميل الصورة</span>';
+    body=url?`<img class="message-image" src="${escapeHTML(url)}" alt="صورة مرسلة" data-view-image="${escapeHTML(url)}">`:'<span class="message-file-error">تعذر تحميل الصورة</span>';
    }else if(isAudio){
     const url=await getMediaUrl(mediaPathFromMessage(m));
-    body=url
-     ?audioPlayerHTML(url)
-     :'<span class="message-file-error">تعذر تحميل التسجيل الصوتي</span>';
-   }else{
-    body=escapeHTML(m.content);
-   }
-
-   const avatar=mine?'':`<div class="message-avatar">${escapeHTML(initials(currentPartner?.full_name))}</div>`;
-   const audioClass=isAudio?' audio-bubble':'';
-
-   return `<div class="message-row ${side}">
-    ${avatar}
-    <div class="message ${side} ${isMedia?'media-message':''}${audioClass}"
-     data-message-id="${escapeHTML(m.id)}"
-     data-message-type="${escapeHTML(m.message_type||'text')}">${body}<span class="message-time">${time}</span></div>
-   </div>`;
+    body=url?audioPlayerHTML(url):'<span class="message-file-error">تعذر تحميل التسجيل الصوتي</span>';
+   }else body=escapeHTML(m.content);
+   const senderProfile=profilesMap.get(m.sender_id);
+   const avatar=mine?'':`<div class="message-avatar">${escapeHTML(initials(currentConversation?.conversation_type==='group'?senderProfile?.full_name:currentPartner?.full_name))}</div>`;
+   const senderName=currentConversation?.conversation_type==='group'&&!mine?`<span class="message-group-sender">${escapeHTML(senderProfile?.full_name||'عضو')}</span>`:'';
+   return `<div class="message-row ${side}">${avatar}<div class="message ${side} ${isMedia?'media-message':''}${isAudio?' audio-bubble':''}${m.deleted_for_everyone?' deleted':''}" data-message-id="${escapeHTML(m.id)}" data-message-type="${escapeHTML(m.message_type||'text')}">${senderName}${body}<span class="message-time">${time}${m.edited_at?' · معدّلة':''}</span></div></div>`;
   }));
-
   html+=rendered.join('');
  }
-
  if(currentConversation?.id!==conversationId||token!==renderingToken)return;
-
  area.innerHTML=html;
-
- const olderButton=$('loadOlderTop');
- if(olderButton)olderButton.addEventListener('click',loadOlderMessages);
-
- area.querySelectorAll('[data-view-image]').forEach(img=>{
-  img.addEventListener('click',()=>{
-   $('viewerImage').src=img.dataset.viewImage;
-   $('imageViewer').classList.remove('hidden');
-  });
- });
-
- setupAudioPlayers();
- bindMessageContextMenu();
-
- if(scrollToBottom){
-  area.scrollTop=area.scrollHeight;
- }
+ const olderButton=$('loadOlderTop');if(olderButton)olderButton.addEventListener('click',loadOlderMessages);
+ area.querySelectorAll('[data-view-image]').forEach(img=>img.addEventListener('click',()=>{$('viewerImage').src=img.dataset.viewImage;$('imageViewer').classList.remove('hidden')}));
+ setupAudioPlayers();bindMessageContextMenu();
+ if(scrollToBottom)area.scrollTop=area.scrollHeight;
 }
 
 /* Realtime */
@@ -1510,6 +1464,94 @@ async function searchStudents(term){
  });
 }
 
+async function loadMessageRequests(){
+ const box=$('messageRequestsList');if(!box||!currentUser)return;
+ box.innerHTML='<div class="empty">جارٍ تحميل الطلبات...</div>';
+ const {data:rows,error}=await supabase.from('message_requests').select('id,requester_id,recipient_id,initial_message,status,created_at').or(`requester_id.eq.${currentUser.id},recipient_id.eq.${currentUser.id}`).eq('status','pending').order('created_at',{ascending:false});
+ if(error){console.error(error);box.innerHTML='<div class="empty">تعذر تحميل طلبات المراسلة.</div>';return}
+ const pending=rows||[];$('requestCount').textContent=String(pending.filter(r=>r.recipient_id===currentUser.id).length);
+ if(!pending.length){box.innerHTML='<div class="empty">لا توجد طلبات مراسلة جديدة.</div>';return}
+ box.innerHTML=pending.map(r=>{
+  const incoming=r.recipient_id===currentUser.id,otherId=incoming?r.requester_id:r.recipient_id,other=profilesMap.get(otherId)||{full_name:'طالب CAMPUS ONE'};
+  return `<article class="message-request"><strong>${escapeHTML(other.full_name||'طالب')}</strong><p>${escapeHTML(r.initial_message||'طلب بدء محادثة')}</p>${incoming?`<div class="request-actions"><button type="button" class="request-accept" data-accept-request="${escapeHTML(r.id)}">قبول</button><button type="button" class="request-reject" data-reject-request="${escapeHTML(r.id)}">رفض</button></div>`:'<span class="request-pending">بانتظار رد الطرف الآخر</span>'}</article>`;
+ }).join('');
+ box.querySelectorAll('[data-accept-request]').forEach(b=>b.addEventListener('click',()=>respondToMessageRequest(b.dataset.acceptRequest,'accepted')));
+ box.querySelectorAll('[data-reject-request]').forEach(b=>b.addEventListener('click',()=>respondToMessageRequest(b.dataset.rejectRequest,'rejected')));
+}
+async function respondToMessageRequest(id,status){
+ const {data:r,error:re}=await supabase.from('message_requests').select('id,requester_id,recipient_id').eq('id',id).maybeSingle();
+ if(re||!r||r.recipient_id!==currentUser.id){alert('تعذر العثور على الطلب.');return}
+ const {data,error}=await supabase.from('message_requests').update({status,responded_at:new Date().toISOString()}).eq('id',id).eq('recipient_id',currentUser.id).eq('status','pending').select('id').maybeSingle();
+ if(error||!data){alert('تعذر تحديث الطلب. ربما يوجد حظر بين الحسابين.');return}
+ await loadMessageRequests();
+ if(status==='accepted')await startConversation(profilesMap.get(r.requester_id)||{id:r.requester_id,full_name:'طالب'});
+ else alert('تم رفض طلب المراسلة.');
+}
+$('toggleRequestsButton').addEventListener('click',()=>$('messageRequestsList').classList.toggle('hidden'));
+
+function openGroupModal(){selectedGroupMembers=new Map();$('groupTitle').value='';$('groupStudentSearch').value='';$('groupSearchResults').innerHTML='';$('groupCreateMessage').textContent='';renderSelectedGroupMembers();$('groupModal').classList.remove('hidden')}
+function closeGroupModal(){$('groupModal').classList.add('hidden')}
+function renderSelectedGroupMembers(){
+ const target=$('groupSelectedList');
+ if(!selectedGroupMembers.size){target.innerHTML='<span class="request-pending">لم تختر أعضاء بعد.</span>';return}
+ target.innerHTML=[...selectedGroupMembers.values()].map(p=>`<button type="button" class="group-chip" data-remove-group-member="${escapeHTML(p.id)}">${escapeHTML(p.full_name)} ×</button>`).join('');
+ target.querySelectorAll('[data-remove-group-member]').forEach(b=>b.addEventListener('click',()=>{selectedGroupMembers.delete(b.dataset.removeGroupMember);renderSelectedGroupMembers();renderGroupSearchResults()}));
+}
+let latestGroupSearch=[];
+function renderGroupSearchResults(){
+ const term=$('groupStudentSearch').value.trim(),target=$('groupSearchResults');
+ if(term.length<2){target.innerHTML='';return}
+ const rows=latestGroupSearch.filter(p=>(p.full_name||'').toLocaleLowerCase('ar').includes(term.toLocaleLowerCase('ar'))||String(p.username||'').toLowerCase().includes(term.toLowerCase()));
+ if(!rows.length){target.innerHTML='<div class="empty">لا توجد نتائج.</div>';return}
+ target.innerHTML=rows.map(p=>`<label class="group-candidate"><input type="checkbox" data-group-member="${escapeHTML(p.id)}" ${selectedGroupMembers.has(p.id)?'checked':''}><span>${escapeHTML(p.full_name||'طالب')}</span></label>`).join('');
+ target.querySelectorAll('[data-group-member]').forEach(input=>input.addEventListener('change',()=>{const p=rows.find(x=>x.id===input.dataset.groupMember);if(!p)return;if(input.checked)selectedGroupMembers.set(p.id,p);else selectedGroupMembers.delete(p.id);renderSelectedGroupMembers();renderGroupSearchResults()}));
+}
+async function searchGroupStudents(term){
+ if(term.length<2){$('groupSearchResults').innerHTML='';return}
+ $('groupSearchResults').innerHTML='<div class="empty">جارٍ البحث...</div>';
+ const {data,error}=await supabase.rpc('search_students',{search_term:term});
+ if(error){$('groupSearchResults').innerHTML='<div class="empty">تعذر البحث.</div>';return}
+ latestGroupSearch=(data||[]).filter(p=>p.id!==currentUser.id);renderGroupSearchResults();
+}
+$('groupStudentSearch').addEventListener('input',()=>{clearTimeout(groupSearchTimer);const term=$('groupStudentSearch').value.trim();groupSearchTimer=setTimeout(()=>searchGroupStudents(term),300)});
+$('createGroupButton').addEventListener('click',openGroupModal);$('cancelGroupCreate').addEventListener('click',closeGroupModal);
+$('groupModal').addEventListener('click',e=>{if(e.target===$('groupModal'))closeGroupModal()});
+$('createGroupConfirm').addEventListener('click',async()=>{
+ const title=$('groupTitle').value.trim();
+ if(title.length<2){$('groupCreateMessage').textContent='اسم المجموعة يجب أن يحتوي على حرفين على الأقل.';return}
+ if(selectedGroupMembers.size<2){$('groupCreateMessage').textContent='اختر عضوين على الأقل لإنشاء المجموعة.';return}
+ const b=$('createGroupConfirm');b.disabled=true;b.textContent='جارٍ الإنشاء...';
+ try{
+  const {data:id,error}=await supabase.rpc('create_group_conversation',{p_title:title,p_member_ids:[...selectedGroupMembers.keys()]});
+  if(error)throw error;closeGroupModal();await loadConversations();
+  const c=conversationsData.find(x=>x.id===id);if(c)await openConversation(c);else alert('تم إنشاء المجموعة.');
+ }catch(error){$('groupCreateMessage').textContent='تعذر إنشاء المجموعة: '+(error.message||'خطأ غير معروف')}
+ finally{b.disabled=false;b.textContent='إنشاء المجموعة'}
+});
+async function hideCurrentConversation(){
+ if(!currentConversation||!currentUser)return;
+ const c=currentConversation,isGroup=c.conversation_type==='group';
+ if(!confirm(isGroup?'هل تريد مغادرة المجموعة وإزالتها من قائمتك؟':'هل تريد حذف هذه الدردشة من قائمتك فقط؟ ستبقى عند الطرف الآخر.'))return;
+ $('chatMenuButton').disabled=true;
+ try{
+  if(isGroup){
+   const {error}=await supabase.from('conversation_members').delete().eq('conversation_id',c.id).eq('user_id',currentUser.id);
+   if(error)throw error;
+  }else{
+   const {data:existing,error:readError}=await supabase.from('conversation_hidden_for').select('id').eq('conversation_id',c.id).eq('user_id',currentUser.id).maybeSingle();
+   if(readError)throw readError;
+   if(!existing){const {error}=await supabase.from('conversation_hidden_for').insert({conversation_id:c.id,user_id:currentUser.id});if(error)throw error}
+  }
+  if(messageChannel){await supabase.removeChannel(messageChannel);messageChannel=null}
+  currentConversation=null;currentPartner=null;currentConversationMembers=[];loadedMessages=[];
+  $('chatName').textContent='الرسائل';$('chatStatus').textContent='اختر محادثة للبدء';$('chatMenuButton').classList.add('hidden');
+  $('messagesArea').classList.add('hidden');$('messageForm').classList.add('hidden');$('chatPlaceholder').classList.remove('hidden');
+  $('layout').classList.remove('chat-open');await loadConversations();alert(isGroup?'غادرت المجموعة.':'تم حذف الدردشة من قائمتك.');
+ }catch(error){alert('تعذر تنفيذ العملية: '+error.message)}
+ finally{$('chatMenuButton').disabled=false}
+}
+$('chatMenuButton').addEventListener('click',hideCurrentConversation);
+
 /* الأحداث */
 $('studentSearch').addEventListener('input',event=>{
  clearTimeout(searchTimer);
@@ -1595,6 +1637,7 @@ async function init(){
  await loadPublicProfiles();
  await loadNotes();
  await loadConversations();
+ await loadMessageRequests();
  startPresence();
  subscribeToNotes();
 }
