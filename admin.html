@@ -147,7 +147,7 @@ button{cursor:pointer}
 .auto-check{margin-top:12px;padding:12px;border:1px solid #35516f;border-radius:12px;background:#091e37;color:#cde2fa;font-size:11px;line-height:1.9}
 .ocr-box{margin-top:10px;padding:12px;border:1px solid #35516f;border-radius:12px;background:#081a31}
 .ocr-title{font-weight:bold;font-size:11px;color:#fff}.ocr-meta{font-size:10px;color:#9bb0ca;line-height:1.8;margin:6px 0}
-.ocr-text{direction:auto;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;color:#dbeafe;font-size:11px;line-height:1.8;margin:8px 0 0}
+.ocr-text{direction:rtl;text-align:start;white-space:pre-wrap;overflow-wrap:anywhere;max-height:230px;overflow:auto;color:#dbeafe;font-size:11px;line-height:1.8;margin:8px 0 0}
 .card-badge-action{background:#174d7b;color:#d7ecff}.card-badge-action.remove{background:#123e3b;color:#79e6b5}.card-state.good{background:#123e3b;color:#79e6b5}.card-state.bad{background:#512d3b;color:#ffb5bb}
 .post-actions{display:flex;justify-content:flex-end;margin-top:12px}
 .error{background:#512d3b;color:#ffc3c8;border:1px solid #824550;padding:12px;border-radius:11px;font-size:11px}
@@ -886,7 +886,7 @@ function cardDetail(label,value){
  const strong=document.createElement("strong");strong.textContent=value;box.append(small,strong);return box;
 }
 function cardStatusLabel(status){
- return ({submitted:"قيد الفحص",auto_passed:"اجتازت الفحص الأولي",needs_review:"تحتاج تدقيقاً",verified:"قبلها المدير",rejected:"رفضها المدير"})[status]||status||"غير محدد";
+ return ({submitted:"قيد الفحص",auto_passed:"اجتازت الفحص الأولي",needs_review:"تحتاج تدقيقاً",verified:"قُبلت البطاقة",rejected:"رفضها المدير"})[status]||status||"غير محدد";
 }
 function cardPending(status){return ["submitted","auto_passed","needs_review"].includes(status)}
 function updateCardStats(){
@@ -981,6 +981,8 @@ function renderCardRequests(){
   empty.textContent=cardRequests.length?"لا توجد نتائج مطابقة للبحث.":"لا توجد طلبات بطاقات حتى الآن.";
   list.append(empty);return;
  }
+ data.sort((a,b)=>Number(cardPending(b.status))-Number(cardPending(a.status))||new Date(b.submitted_at||0)-new Date(a.submitted_at||0));
+ let pendingOcrCount=0;
  data.forEach(req=>{
   const card=document.createElement("article");card.className="account";
   const head=document.createElement("div");head.className="account-head";
@@ -1014,7 +1016,15 @@ function renderCardRequests(){
    const img=document.createElement("img");img.className="card-review-image";img.src=req.image_url;img.alt="بطاقة الطالب";img.loading="lazy";
    img.addEventListener("error",()=>{img.alt="تعذر تحميل صورة البطاقة";img.removeAttribute("src")});card.append(img);
    const ocrBox=document.createElement("div");ocrBox.className="ocr-box";ocrBox.textContent="ستبدأ قراءة البطاقة آلياً...";card.append(ocrBox);
-   scheduleCardOcr(req,ocrBox);
+   if(cardOcrResults.has(req.id)){
+    showOcrResult(ocrBox,cardOcrResults.get(req.id),req);
+   }else if(cardPending(req.status)&&pendingOcrCount<10){
+    pendingOcrCount++;scheduleCardOcr(req,ocrBox);
+   }else if(cardPending(req.status)){
+    ocrBox.textContent="تم ترتيب هذه البطاقة في قائمة انتظار لاحقة لتجنب الضغط على الجهاز.";
+   }else{
+    ocrBox.textContent="القراءة الآلية للطلبات المغلقة غير مطلوبة حالياً.";
+   }
   }else{
    const noImage=document.createElement("p");noImage.className="message";noImage.textContent=req.image_error||"لا توجد صورة متاحة.";card.append(noImage);
   }
