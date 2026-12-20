@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061b3b">
+<title>CAMPUS ONE | المنشورات</title>
+<link rel="stylesheet" href="./campus-ui.css">
+<style>
+:root{--navy:#061b3b;--panel:#0b2850;--blue:#1677ff;--line:rgba(123,177,235,.22);--muted:#9db6d7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#164d8b45,transparent 34%),linear-gradient(150deg,#061b3b,#020d20);color:#f3f8ff;font-family:Arial,sans-serif;padding-bottom:110px}
+header{position:sticky;top:0;z-index:10;background:rgba(5,24,52,.92);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);padding:16px max(16px,calc((100vw - 900px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;font-size:17px;letter-spacing:.5px}
+.header-link{color:#cfe5ff;text-decoration:none;font-size:12px;border:1px solid var(--line);background:#ffffff0a;border-radius:12px;padding:10px 13px}
+main{width:min(900px,100% - 24px);margin:24px auto 60px}
+h1{font-size:23px;margin:0 0 7px}
+.subtitle{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 18px}
+.tabs{display:flex;gap:8px;margin:0 0 15px}
+.tab{border:1px solid var(--line);border-radius:12px;padding:10px 16px;background:#0a2547;color:#b9d2ef;font-size:12px;font-weight:800}
+.tab.active{background:linear-gradient(110deg,#2563eb,#1687ff);color:white;border-color:#60aaff}
+.feed{display:grid;gap:13px}
+.post{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(15,48,88,.94),rgba(6,28,58,.98));padding:16px;box-shadow:0 12px 30px #0002}
+.post-head{display:flex;align-items:center;gap:11px}
+.avatar{width:43px;height:43px;min-width:43px;border-radius:15px;background:linear-gradient(145deg,#2d9bff,#154caa);display:grid;place-items:center;overflow:hidden;font-weight:900;color:white}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.author{font-weight:900;color:#f4f8ff;text-decoration:none;font-size:13px}
+.meta{font-size:10px;color:#93acd0;margin-top:4px}
+.post-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;font-size:13px;margin:14px 0}
+.post-image{display:block;max-width:100%;width:100%;max-height:520px;object-fit:contain;border-radius:13px;background:#020d20;border:1px solid #ffffff14}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:13px}
+.action{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#102f55;color:#d9ebff;font-size:11px;font-weight:800}
+.action.danger{background:#482837;color:#ffb6c0;border-color:#75404a}
+.action:disabled{opacity:.5}
+.empty,.loading,.error{padding:24px 15px;text-align:center;border-radius:15px;background:#0b2548;border:1px solid var(--line);color:#a8c1df;font-size:12px;line-height:1.8}
+.error{color:#ffc2c7;background:#48232f}
+.editor{display:grid;gap:10px;margin-top:12px}
+.editor textarea{width:100%;min-height:110px;resize:vertical;padding:12px;border-radius:12px;border:1px solid #456b95;background:#051a36;color:white;font:13px/1.8 Arial}
+.editor-tools{display:flex;gap:8px;justify-content:flex-start}
+@media(max-width:600px){main{margin-top:17px}.post{padding:13px}.tabs{display:grid;grid-template-columns:1fr 1fr}.tab{padding:10px 6px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CAMPUS ONE</div><a class="header-link" href="dashboard.html">العودة للرئيسية</a></header>
+<main>
+ <h1>المنشورات</h1>
+ <p class="subtitle">تصفّح منشورات مجتمع CAMPUS ONE، وعدّل أو احذف منشوراتك الخاصة.</p>
+ <div class="tabs">
+  <button type="button" class="tab active" data-filter="all">كل المنشورات</button>
+  <button type="button" class="tab" data-filter="mine">منشوراتي</button>
+ </div>
+ <div id="feed" class="feed"><div class="loading">جارٍ تحميل المنشورات...</div></div>
+</main>
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+ <a href="dashboard.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg></span><span class="nav-label">الرئيسية</span></a>
+ <a href="community.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 7 0 0 1 14 0v1M17 8a3 3 0 1 0 0 6m1 2a5 5 0 0 1 4 4"/></svg></span><span class="nav-label">المجتمع</span></a>
+ <a href="search.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg></span><span class="nav-label">البحث</span></a>
+ <a href="community.html#composer"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="nav-label">إضافة منشور</span></a>
+ <a href="messages.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z"/></svg></span><span class="nav-label">الرسائل</span></a>
+ <a href="notifications.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span><span class="nav-label">الإشعارات</span></a>
+ <a href="student.html"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="nav-label">حسابي</span></a>
+</nav>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase=createClient('https://rpvoajlzkoynimfowzgl.supabase.co','sb_publishable_4KCDnpiH2lCjKhKj4s8dmA_Wv71o552');
+const $=id=>document.getElementById(id);
+let user=null,posts=[],profiles=new Map(),filter='all';
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function when(v){try{return new Date(v).toLocaleString('ar-DZ',{dateStyle:'medium',timeStyle:'short'})}catch{return ''}}
+async function load(){
+ $('feed').innerHTML='<div class="loading">جارٍ تحميل المنشورات...</div>';
+ try{
+  const auth=await supabase.auth.getUser();user=auth.data.user;
+  if(auth.error||!user){location.replace('auth.html');return}
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('role,account_status').eq('id',user.id).single();
+  if(profileError||!profile|| (profile.account_status!=='active'&&profile.role!=='admin')){location.replace('auth.html');return}
+  const [postResult,profileResult]=await Promise.all([
+   supabase.from('posts').select('id,author_id,content,image_path,created_at,updated_at,space_id').order('created_at',{ascending:false}).limit(100),
+   supabase.rpc('get_public_profiles_with_wilaya')
+  ]);
+  if(postResult.error)throw postResult.error;
+  if(profileResult.error)throw profileResult.error;
+  posts=postResult.data||[];
+  profiles=new Map((profileResult.data||[]).map(p=>[p.id,p]));
+  render();
+ }catch(error){
+  console.error(error);$('feed').innerHTML='<div class="error">تعذر تحميل المنشورات: '+esc(error.message)+'</div>';
+ }
+}
+async function render(){
+ const rows=filter==='mine'?posts.filter(p=>p.author_id===user.id):posts;
+ if(!rows.length){$('feed').innerHTML='<div class="empty">'+(filter==='mine'?'لم تنشر أي منشور بعد.':'لا توجد منشورات متاحة حالياً.')+'</div>';return}
+ const cards=await Promise.all(rows.map(async p=>{
+  const owner=profiles.get(p.author_id)||{full_name:'طالب CAMPUS ONE'};
+  let avatar=esc((owner.full_name||'ط').trim().charAt(0)||'ط');
+  if(owner.profile_avatar_path){
+   const signed=await supabase.storage.from('community-media').createSignedUrl(owner.profile_avatar_path,3600);
+   if(!signed.error&&signed.data?.signedUrl)avatar='<img src="'+esc(signed.data.signedUrl)+'" alt="">';
+  }
+  let image='';
+  if(p.image_path){
+   const signed=await supabase.storage.from('community-media').createSignedUrl(p.image_path,3600);
+   if(!signed.error&&signed.data?.signedUrl)image='<img class="post-image" src="'+esc(signed.data.signedUrl)+'" alt="صورة المنشور" loading="lazy">';
+  }
+  const own=p.author_id===user.id;
+  const edited=p.updated_at&&new Date(p.updated_at).getTime()-new Date(p.created_at).getTime()>1000;
+  return '<article class="post" data-post-id="'+esc(p.id)+'">'+
+   '<div class="post-head"><div class="avatar">'+avatar+'</div><div><a class="author" href="student.html?user='+encodeURIComponent(p.author_id)+'">'+esc(owner.full_name||'طالب CAMPUS ONE')+'</a><div class="meta">'+esc(when(p.created_at))+(edited?' · معدّل':'')+'</div></div></div>'+
+   (p.content?'<div class="post-text">'+esc(p.content)+'</div>':'')+image+
+   (own?'<div class="actions"><button class="action" data-edit="'+esc(p.id)+'">تعديل</button><button class="action danger" data-delete="'+esc(p.id)+'">حذف</button></div>':'')+
+   '</article>';
+ })).then(x=>x);
+ $('feed').innerHTML=cards.join('');
+ $('feed').querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const p=posts.find(x=>x.id===btn.dataset.edit);if(!p)return;
+  const next=prompt('عدّل نص المنشور:',p.content||'');if(next===null)return;
+  btn.disabled=true;
+  const {data,error}=await supabase.from('posts').update({content:next.trim(),updated_at:new Date().toISOString()}).eq('id',p.id).eq('author_id',user.id).select('id,content,updated_at').maybeSingle();
+  if(error||!data){alert('تعذر تعديل المنشور: '+(error?.message||'لم يتم التحديث'));btn.disabled=false;return}
+  p.content=data.content;p.updated_at=data.updated_at;render();
+ }));
+ $('feed').querySelectorAll('[data-delete]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const p=posts.find(x=>x.id===btn.dataset.delete);if(!p||!confirm('حذف هذا المنشور نهائياً؟'))return;
+  btn.disabled=true;
+  const {error}=await supabase.from('posts').delete().eq('id',p.id).eq('author_id',user.id);
+  if(error){alert('تعذر حذف المنشور: '+error.message);btn.disabled=false;return}
+  if(p.image_path)await supabase.storage.from('community-media').remove([p.image_path]);
+  posts=posts.filter(x=>x.id!==p.id);render();
+ }));
+}
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+ filter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b===btn));render();
+}));
+load();
+</script>
+<script type="module" src="./admin-mode.js"></script>
+</body></html>
