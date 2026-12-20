@@ -612,6 +612,7 @@ header{
   <a href="messages.html">الرسائل</a>
   <a href="notifications.html">الإشعارات</a>
   <a href="admin.html" id="adminMenuLink" hidden>لوحة الإدارة</a>
+  <a href="admin.html" id="adminModeBackLink" hidden>العودة إلى وضع الإدارة</a>
   <button id="logoutBtn" type="button">تسجيل الخروج</button>
  </div>
 </header>
@@ -1835,9 +1836,10 @@ async function loadDashboard(){
    location.replace('auth.html');
    return;
   }
+  const adminAccountView=profile.role==='admin' && localStorage.getItem('campus_one_admin_view')==='account';
   const name=profile.full_name||'طالب CAMPUS ONE';
   const verified=profile.is_verified===true;
-  const role=profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي';
+  const role=adminAccountView?'طالب جامعي':(profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي');
 
   main.innerHTML=`
    <section class="dashboard-tools">
@@ -1913,7 +1915,7 @@ async function loadDashboard(){
     <p>ستظهر هنا الفعاليات والإعلانات المهمة الخاصة بالمجتمع الجامعي.</p>
    </section>
 
-   ${profile.role==='admin'?`
+   ${profile.role==='admin' && !adminAccountView?`
     <section class="notice">
      <h3>لوحة الإدارة</h3>
      <p>إدارة حسابات الطلبة ومحتوى المنصة.</p>
@@ -1921,10 +1923,12 @@ async function loadDashboard(){
     </section>`:''}
   `;
 
-  if(profile.role==='admin')document.getElementById('adminMenuLink').hidden=false;
+  if(profile.role==='admin' && !adminAccountView)document.getElementById('adminMenuLink').hidden=false;
+  if(adminAccountView)document.getElementById('adminModeBackLink').hidden=false;
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
    const {error}=await supabase.auth.signOut();
+   if(!error)localStorage.removeItem('campus_one_admin_view');
 
    if(error){
     alert('تعذر تسجيل الخروج. حاول مجددًا.');
@@ -2067,5 +2071,6 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
+<script type="module" src="./admin-mode.js"></script>
 </body>
 </html>
