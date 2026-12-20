@@ -170,6 +170,108 @@ button{cursor:pointer}
  .action{flex:1}.action.delete{flex-basis:100%}
  .toast{bottom:80px;left:10px}
 }
+
+/* واجهة الإدارة: Glass Navy + Blue — متوافقة مع هوية CAMPUS ONE */
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 8% 0%,rgba(37,99,235,.22),transparent 34%),
+  radial-gradient(ellipse at 94% 30%,rgba(22,135,255,.14),transparent 32%),
+  linear-gradient(155deg,#071a32 0%,#081a31 52%,#0a2445 100%);
+}
+.sidebar{
+ background:linear-gradient(180deg,rgba(16,43,70,.96),rgba(5,20,40,.98));
+ border-left:1px solid rgba(120,178,255,.2);
+ box-shadow:0 14px 50px rgba(0,0,0,.18);backdrop-filter:blur(22px);
+}
+.brand{letter-spacing:.4px}
+.admin-mini{border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:15px}
+.nav{position:relative;gap:7px}
+.nav button{
+ position:relative;z-index:1;display:flex;align-items:center;gap:12px;
+ min-height:46px;padding:11px 14px;border-radius:13px;
+ transition:color .25s,transform .25s,background .25s;
+}
+.nav button:hover{transform:translateX(-3px);background:#ffffff0c}
+.nav button.active{background:transparent;box-shadow:none;color:white}
+.nav-indicator{
+ position:absolute;right:0;top:0;width:100%;height:46px;border-radius:13px;
+ background:linear-gradient(105deg,#2563eb,#1687ff);
+ box-shadow:0 8px 24px #1675ef45,inset 0 1px #ffffff40;
+ transition:transform .38s cubic-bezier(.22,1,.36,1),height .28s;pointer-events:none;z-index:0;
+}
+.nav-icon{width:23px;height:23px;display:grid;place-items:center;flex-shrink:0;color:inherit}
+.nav-icon svg,.mobile-nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav button span:last-child{font-weight:700}
+.logout{transition:background .2s,transform .2s,border-color .2s}
+.logout:hover{background:#ffffff18;border-color:#5a8ac0;transform:translateY(-2px)}
+.topbar{
+ background:rgba(7,26,49,.82);border-bottom:1px solid rgba(90,148,220,.2);
+ box-shadow:0 8px 30px rgba(0,0,0,.12);backdrop-filter:blur(20px);
+}
+.stat,.panel,.profile-card{
+ background:linear-gradient(145deg,rgba(17,48,79,.88),rgba(9,30,55,.91));
+ border-color:rgba(91,143,198,.28);
+ box-shadow:0 13px 32px rgba(0,0,0,.14),inset 0 1px rgba(255,255,255,.025);
+ backdrop-filter:blur(16px);
+}
+.stat{transition:transform .24s,border-color .24s,box-shadow .24s}
+.stat:hover{transform:translateY(-3px);border-color:#3989f7;box-shadow:0 14px 32px #0003,0 0 20px #1677ff14}
+.page-enter{animation:adminPageIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes adminPageIn{from{opacity:0;transform:translateY(13px) scale(.995);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.site-activity{margin-bottom:16px}
+.site-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.site-stat{min-width:0;padding:14px;border-radius:13px;background:linear-gradient(145deg,#14385c,#0b2340);border:1px solid #345a7d}
+.site-stat span{display:block;color:#a9bfd8;font-size:10px;line-height:1.7}
+.site-stat strong{display:block;color:#fff;font-size:24px;margin-top:8px;font-weight:900}
+.live-indicator{font-size:10px;color:#8bd0ff;padding:7px 11px;border-radius:30px;background:#1687ff18;border:1px solid #1687ff35;white-space:nowrap}
+.privacy-note{font-size:10px;color:#9bb0ca;line-height:1.8;margin:13px 0 0}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #ffffff12}
+.admin-tab{padding:10px 16px;border:1px solid #35516f;border-radius:11px;background:#0b2039;color:#adc3dc;font-size:11px;transition:.2s}
+.admin-tab.active{background:linear-gradient(100deg,#2563eb,#1687ff);border-color:#58a0ff;color:#fff;box-shadow:0 6px 17px #1675ef30}
+.admin-details-summary{cursor:pointer;font-weight:800;font-size:13px;list-style:none}
+.admin-details-summary::-webkit-details-marker{display:none}
+.admin-details-summary:after{content:"＋";float:left;color:#8fc8ff}
+details[open]>.admin-details-summary:after{content:"−"}
+.profile-public-link{display:inline-block;text-decoration:none;margin-top:5px}
+.moderation-image{display:block;width:100%;max-height:320px;object-fit:contain;border-radius:13px;background:#061629;margin-top:12px}
+.moderation-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:10px;color:#9bb0ca}
+.comment-review{border:1px solid var(--line);background:#0b2039;border-radius:13px;padding:13px}
+.comment-review p{font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}
+.space-review-card,.story-review-card{border:1px solid var(--line);background:#0b2039;border-radius:14px;padding:14px}
+.space-review-card h4,.story-review-card h4{margin:0 0 7px;font-size:13px}
+.review-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status.approved{background:#123e3b;color:#79e6b5}
+.status.rejected{background:#512d3b;color:#ffb5bb}
+.story-review-image{display:block;max-width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:10px;background:#061629}
+.mobile-nav{
+ grid-template-columns:repeat(7,minmax(0,1fr));
+ background:rgba(7,26,49,.92);border-top:1px solid rgba(90,148,220,.24);
+ box-shadow:0 -12px 35px rgba(0,0,0,.2);
+}
+.mobile-nav button{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ border:1px solid transparent;border-radius:12px;padding:8px 1px;
+ color:#9bb0ca;font-size:9px;min-width:0;transition:color .22s,background .22s,transform .22s;
+}
+.mobile-nav button.active{background:linear-gradient(145deg,#1f5fbd,#1b4f8d);color:#fff;box-shadow:0 5px 18px #1675ef35}
+.mobile-nav button:active{transform:scale(.94)}
+.mobile-nav span{white-space:nowrap}
+@media(max-width:700px){
+ .site-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .site-stat{padding:11px}.site-stat strong{font-size:22px}
+ .admin-tabs{overflow-x:auto;flex-wrap:nowrap}
+ .admin-tab{white-space:nowrap}
+ .management-head .actions{width:100%}
+ .management-head .actions .btn{flex:1}
+ .mobile-nav{gap:2px;padding-inline:4px}
+ .mobile-nav button{font-size:8px}
+ .mobile-nav svg{width:19px;height:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 
@@ -182,13 +284,16 @@ button{cursor:pointer}
   <div class="avatar" id="sideAvatar">A</div>
   <div><strong id="sideName">المدير</strong><small>Administrator</small></div>
  </div>
- <nav class="nav">
-  <button class="active" data-page="dashboard">▦　لوحة المدير</button>
-  <button data-page="students">♙　إدارة الطلاب</button>
-  <button data-page="cards">▣　بطاقات الطلبة</button>
-  <button data-page="posts">▤　المنشورات</button>
-  <button data-page="profile">●　الملف الشخصي</button>
- </nav>
+ <nav class="nav" id="adminNav" aria-label="قائمة الإدارة">
+  <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
+  <button class="active" data-page="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg></span><span>الرئيسية</span></button>
+  <button data-page="students"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg></span><span>إدارة الطلاب</span></button>
+  <button data-page="cards"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M6 16c.8-2 3.2-2 4 0M13 9h5M13 13h5"/></svg></span><span>بطاقات الطلبة</span></button>
+  <button data-page="posts"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h10M7 17h6"/></svg></span><span>مراجعة المحتوى</span></button>
+  <button data-page="community"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 16a4 4 0 0 1 5 4"/></svg></span><span>المجتمع الجامعي</span></button>
+  <button data-page="stories"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3"/><path d="M17.5 6.5h.01"/></svg></span><span>القصص</span></button>
+  <button data-page="profile"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>بروفيل المدير</span></button>
+</nav></nav>
  <button class="logout" id="logout">⇥　تسجيل الخروج</button>
 </aside>
 
@@ -225,6 +330,21 @@ button{cursor:pointer}
    </div>
   </div>
 
+
+  <div class="panel site-activity">
+   <div class="panel-head"><div><h3>نبض المنصة</h3><p class="desc">نظرة شاملة على نشاط CAMPUS ONE وأقسامه.</p></div><span class="live-indicator">مؤشرات مباشرة</span></div>
+   <div class="site-stats">
+    <div class="site-stat"><span>المنشورات</span><strong id="sitePostsCount">—</strong></div>
+    <div class="site-stat"><span>التعليقات</span><strong id="siteCommentsCount">—</strong></div>
+    <div class="site-stat"><span>المجتمعات</span><strong id="siteCommunitiesCount">—</strong></div>
+    <div class="site-stat"><span>القصص النشطة</span><strong id="siteStoriesCount">—</strong></div>
+    <div class="site-stat"><span>المحادثات</span><strong id="siteConversationsCount">—</strong></div>
+    <div class="site-stat"><span>الرسائل</span><strong id="siteMessagesCount">—</strong></div>
+    <div class="site-stat"><span>الإشعارات</span><strong id="siteNotificationsCount">—</strong></div>
+    <div class="site-stat"><span>نشطون خلال 24 ساعة</span><strong id="siteActiveDayCount">—</strong></div>
+   </div>
+   <p class="privacy-note">أعداد الرسائل والمحادثات إجمالية فقط؛ محتوى المحادثات الخاصة لا يظهر في لوحة المدير.</p>
+  </div>
   <div class="grid">
   <div class="panel">
    <div class="panel-head"><h3>نظرة عامة على الحسابات</h3><button class="btn" id="dashboardRefresh">تحديث</button></div>
@@ -310,17 +430,70 @@ button{cursor:pointer}
 
 <section id="postsPage" class="hidden">
  <div class="management-head">
-  <div><h2>منشوراتي الإدارية</h2><p>المنشورات التي نشرتها من حساب إدارة CAMPUS ONE.</p></div>
-  <button class="btn" id="refreshPosts">تحديث المنشورات</button>
+  <div><h2>مراجعة محتوى المنصة</h2><p>إدارة المنشورات والتعليقات العامة المنشورة في CAMPUS ONE.</p></div>
+  <div class="actions"><button class="btn" id="refreshModeration">تحديث المحتوى</button><button class="btn" data-open-page="community">إدارة المجتمعات</button><button class="btn" data-open-page="stories">مراجعة القصص</button></div>
  </div>
  <div class="panel">
-  <div class="panel-head"><h3>منشورات المدير</h3><span class="message" id="postsCount">—</span></div>
-  <p class="message">هذه المنشورات تُنشر باسم حساب المدير وتظهر ضمن منشورات المنصة.</p>
+  <div class="admin-tabs">
+   <button class="admin-tab active" data-moderation-tab="posts">المنشورات</button>
+   <button class="admin-tab" data-moderation-tab="comments">التعليقات</button>
+  </div>
+  <div id="moderationPostsWrap">
+   <div class="toolbar">
+    <input id="searchModerationPosts" type="search" placeholder="ابحث في نص المنشور أو اسم صاحبه...">
+    <select id="filterModerationPosts"><option value="all">كل المنشورات</option><option value="with_image">مع صورة</option><option value="text_only">نص فقط</option><option value="admin">منشورات الإدارة</option><option value="students">منشورات الطلبة</option></select>
+   </div>
+   <p class="message" id="moderationPostsCount">جارٍ تحميل المنشورات...</p>
+   <div id="moderationPostsError" class="error hidden"></div>
+   <div id="moderationPostsList" class="account-list"></div>
+  </div>
+  <div id="moderationCommentsWrap" class="hidden">
+   <p class="message" id="moderationCommentsCount">جارٍ تحميل التعليقات...</p>
+   <div id="moderationCommentsError" class="error hidden"></div>
+   <div id="moderationCommentsList" class="account-list"></div>
+  </div>
+ </div>
+ <details class="panel">
+  <summary class="admin-details-summary">منشورات حساب المدير الرسمية</summary>
+  <p class="message">المنشورات التي ينشرها حساب الإدارة باسم CAMPUS ONE.</p>
+  <div class="panel-head"><h3>منشوراتي الإدارية</h3><span class="message" id="postsCount">—</span></div>
   <div id="postsError" class="error hidden"></div>
   <div id="myPosts" class="account-list"></div>
+  <p class="message"><a href="profile.html" target="_blank" rel="noopener">معاينة البروفيل العام للمدير</a></p>
+ </details>
+</section></section>
+
+<section id="communityPage" class="hidden">
+ <div class="management-head">
+  <div><h2>إدارة المجتمع الجامعي</h2><p>راجع طلبات إنشاء المجتمعات، وافق عليها أو أخفها من الدليل العام.</p></div>
+  <button class="btn" id="refreshSpaces">تحديث المجتمعات</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-label">كل المجتمعات</div><div class="stat-number" id="spacesTotal">—</div></div>
+  <div class="stat"><div class="stat-label">بانتظار الموافقة</div><div class="stat-number" id="spacesPending">—</div></div>
+  <div class="stat"><div class="stat-label">معتمدة</div><div class="stat-number" id="spacesApproved">—</div></div>
+  <div class="stat"><div class="stat-label">مخفية / مرفوضة</div><div class="stat-number" id="spacesRejected">—</div></div>
+ </div>
+ <div class="panel">
+  <div class="toolbar"><input id="searchSpaces" type="search" placeholder="ابحث باسم المجتمع أو التصنيف أو صاحبه..."><select id="filterSpaces"><option value="all">كل الحالات</option><option value="pending">بانتظار الموافقة</option><option value="approved">معتمدة</option><option value="rejected">مخفية / مرفوضة</option></select></div>
+  <div id="spacesError" class="error hidden"></div>
+  <div id="spacesList" class="account-list"><div class="empty">جارٍ تحميل المجتمعات...</div></div>
+ </div>
+ <div class="panel"><h3>سياسة الإدارة</h3><p class="message">إخفاء المجتمع لا يحذف حساب صاحبه ولا يوقفه. حذف المجتمع نهائي، أما المنشورات العامة المرتبطة به فتبقى موجودة.</p></div>
+</section>
+<section id="storiesPage" class="hidden">
+ <div class="management-head">
+  <div><h2>إدارة القصص</h2><p>معاينة القصص المنشورة وإزالة المحتوى المخالف. القصص المنتهية تظهر بحالة منفصلة.</p></div>
+  <button class="btn" id="refreshStories">تحديث القصص</button>
+ </div>
+ <div class="panel">
+  <div class="panel-head"><h3>قصص المنصة</h3><span class="message" id="storiesCount">—</span></div>
+  <p class="message">القصص المؤقتة تنتهي تلقائياً وفق وقت انتهائها، ويمكن للمدير حذفها عند الحاجة.</p>
+  <div class="toolbar"><input id="searchStories" type="search" placeholder="ابحث باسم صاحب القصة أو محتواها..."><select id="filterStories"><option value="all">كل القصص</option><option value="active">نشطة</option><option value="expired">منتهية</option></select></div>
+  <div id="storiesError" class="error hidden"></div>
+  <div id="storiesList" class="account-list"><div class="empty">جارٍ تحميل القصص...</div></div>
  </div>
 </section>
-
 <section id="profilePage" class="hidden">
  <div class="management-head">
   <div><h2>الملف الشخصي للمدير</h2><p>إدارة هويتك الإدارية والنشر باسم CAMPUS ONE.</p></div>
@@ -332,6 +505,7 @@ button{cursor:pointer}
     <div class="profile-avatar" id="profileAvatar">A</div>
     <h3 id="profileDisplayName">المدير</h3>
     <p>الحساب الرسمي لإدارة CAMPUS ONE</p>
+     <a class="btn profile-public-link" href="profile.html" target="_blank" rel="noopener">معاينة البروفيل العام</a>
     <p>
      <input type="file" id="avatarFile" accept="image/jpeg,image/png,image/webp" hidden>
      <button class="btn" id="chooseAvatar">اختيار صورة</button>
@@ -384,13 +558,15 @@ button{cursor:pointer}
 </main>
 </div>
 
-<nav class="mobile-nav">
- <button class="active" data-page="dashboard">الرئيسية</button>
- <button data-page="students">الطلاب</button>
- <button data-page="cards">البطاقات</button>
- <button data-page="posts">المنشورات</button>
- <button data-page="profile">ملفي</button>
-</nav>
+<nav class="mobile-nav" id="mobileNav" aria-label="تنقل الإدارة">
+  <button class="active" data-page="dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>الرئيسية</span></button>
+  <button data-page="students"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>الطلاب</span></button>
+  <button data-page="cards"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M13 9h5M13 13h5"/></svg><span>البطاقات</span></button>
+  <button data-page="posts"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h10M7 16h6"/></svg><span>المحتوى</span></button>
+  <button data-page="community"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/></svg><span>المجتمع</span></button>
+  <button data-page="stories"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3"/></svg><span>القصص</span></button>
+  <button data-page="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>ملفي</span></button>
+</nav></nav>
 
 <div class="toast" id="toast"></div>
 
@@ -416,6 +592,10 @@ let cardOcrWorker=null;
 let cardOcrWorkerPromise=null;
 let cardOcrQueue=Promise.resolve();
 const cardOcrResults=new Map();
+let moderationPosts=[];
+let moderationComments=[];
+let adminSpaces=[];
+let adminStories=[];
 
 function toast(message,type=""){
  const el=$("toast");
@@ -424,37 +604,45 @@ function toast(message,type=""){
  setTimeout(()=>el.classList.remove("show"),3500);
 }
 
+function syncNavIndicator(page){
+ const nav=$("adminNav"),indicator=$("navIndicator");
+ const button=nav?.querySelector('[data-page="'+page+'"]');
+ if(!nav||!indicator||!button)return;
+ indicator.style.height=button.offsetHeight+"px";
+ indicator.style.transform="translateY("+button.offsetTop+"px)";
+}
 function showPage(page){
  const pages={
-  dashboard:"dashboardPage",
-  students:"studentsPage",
-  cards:"cardsPage",
-  posts:"postsPage",
-  profile:"profilePage"
+  dashboard:"dashboardPage",students:"studentsPage",cards:"cardsPage",
+  posts:"postsPage",community:"communityPage",stories:"storiesPage",profile:"profilePage"
  };
-
+ if(!pages[page])return;
  Object.entries(pages).forEach(([key,id])=>{
   $(id).classList.toggle("hidden",key!==page);
  });
-
- document.querySelectorAll("[data-page]").forEach(button=>{
+ document.querySelectorAll("#adminNav [data-page]").forEach(button=>{
   button.classList.toggle("active",button.dataset.page===page);
  });
-
+ document.querySelectorAll("#mobileNav [data-page]").forEach(button=>{
+  button.classList.toggle("active",button.dataset.page===page);
+ });
+ syncNavIndicator(page);
  $("pageTitle").textContent={
-  dashboard:"لوحة المدير",
-  students:"إدارة الطلاب",
-  cards:"مراجعة بطاقات الطلبة",
-  posts:"المنشورات",
-  profile:"الملف الشخصي للمدير"
+  dashboard:"مركز إدارة CAMPUS ONE",students:"إدارة حسابات الطلاب",
+  cards:"مراجعة بطاقات الطلبة",posts:"مراجعة محتوى المنصة",
+  community:"إدارة المجتمع الجامعي",stories:"إدارة القصص",profile:"بروفيل المدير"
  }[page];
-
+ const target=$(pages[page]);
+ target.classList.remove("page-enter");
+ void target.offsetWidth;
+ target.classList.add("page-enter");
  window.scrollTo({top:0,behavior:"smooth"});
-
- if(page==="posts")loadMyPosts();
+ if(page==="posts"){loadModerationPosts();loadModerationComments();loadMyPosts()}
  if(page==="cards")loadCardRequests();
+ if(page==="community")loadAdminSpaces();
+ if(page==="stories")loadAdminStories();
+ if(page==="dashboard")refreshAll();
 }
-
 document.querySelectorAll("[data-page]").forEach(button=>{
  button.addEventListener("click",()=>showPage(button.dataset.page));
 });
@@ -885,7 +1073,7 @@ async function loadDashboardCardStats(){
 }
 
 async function refreshAll(){
- await Promise.all([loadStudents(),loadDashboardCardStats()]);
+ await Promise.all([loadStudents(),loadDashboardCardStats(),loadSiteOverview()]);
 }
 
 $("searchStudents").addEventListener("input",renderStudents);
@@ -1118,7 +1306,282 @@ $("searchCards").addEventListener("input",renderCardRequests);
 $("filterCards").addEventListener("change",renderCardRequests);
 $("refreshCards").addEventListener("click",loadCardRequests);
 
-/* صورة المدير */
+
+/* إحصائيات عامة مع الإبقاء على خصوصية الرسائل */
+async function loadSiteOverview(){
+ try{
+  const result=await callAdminFunction("overview_stats");
+  const stats=result.stats||{};
+  const mapping={
+   sitePostsCount:"posts",siteCommentsCount:"comments",siteCommunitiesCount:"communities",
+   siteStoriesCount:"active_stories",siteConversationsCount:"conversations",
+   siteMessagesCount:"messages",siteNotificationsCount:"notifications",siteActiveDayCount:"active_last_day"
+  };
+  Object.entries(mapping).forEach(([id,key])=>$(id).textContent=Number(stats[key]||0).toLocaleString("ar-DZ"));
+ }catch(error){
+  ["sitePostsCount","siteCommentsCount","siteCommunitiesCount","siteStoriesCount","siteConversationsCount","siteMessagesCount","siteNotificationsCount","siteActiveDayCount"].forEach(id=>$(id).textContent="—");
+  console.warn("Site overview unavailable:",error);
+ }
+}
+function adminNode(tag,className,text){
+ const el=document.createElement(tag);
+ if(className)el.className=className;
+ if(text!==undefined&&text!==null)el.textContent=String(text);
+ return el;
+}
+
+/* المنشورات العامة */
+function renderModerationPosts(){
+ const target=$("moderationPostsList");target.replaceChildren();
+ const q=$("searchModerationPosts").value.trim().toLocaleLowerCase();
+ const filter=$("filterModerationPosts").value;
+ const rows=moderationPosts.filter(post=>{
+  const search=[post.content,post.author_name].filter(Boolean).join(" ").toLocaleLowerCase();
+  if(q&&!search.includes(q))return false;
+  if(filter==="with_image"&&!post.image_path)return false;
+  if(filter==="text_only"&&post.image_path)return false;
+  if(filter==="admin"&&post.author_role!=="admin")return false;
+  if(filter==="students"&&post.author_role==="admin")return false;
+  return true;
+ });
+ $("moderationPostsCount").textContent="عرض "+rows.length+" من "+moderationPosts.length+" منشور";
+ if(!rows.length){target.append(adminNode("div","empty","لا توجد منشورات تطابق البحث."));return}
+ rows.forEach(post=>{
+  const card=adminNode("article","post-card");
+  const head=adminNode("div","post-head");
+  const avatar=adminNode("div","avatar",initials(post.author_name));
+  const info=adminNode("div","");
+  info.append(
+   adminNode("strong","",post.author_name||"مستخدم"),
+   adminNode("div","post-date",dateLabel(post.created_at)+(post.author_role==="admin"?" · إدارة المنصة":" · طالب"))
+  );
+  head.append(avatar,info);card.append(head);
+  if(post.content)card.append(adminNode("div","post-content",post.content));
+  if(post.image_url){
+   const img=adminNode("img","moderation-image");
+   img.src=post.image_url;img.alt="مرفق المنشور";img.loading="lazy";card.append(img);
+  }
+  const meta=adminNode("div","moderation-meta");
+  meta.append(adminNode("span","","♥ "+Number(post.likes_count||0)),adminNode("span","","التعليقات "+Number(post.comments_count||0)));
+  card.append(meta);
+  const actions=adminNode("div","post-actions");
+  const del=adminNode("button","btn danger","حذف المنشور");
+  del.type="button";
+  del.addEventListener("click",async()=>{
+   if(!confirm("حذف هذا المنشور نهائياً؟ ستُحذف التعليقات والتفاعلات التابعة له أيضاً."))return;
+   del.disabled=true;del.textContent="جارٍ الحذف...";
+   try{
+    const result=await callAdminFunction("delete_moderation_post",{postId:post.id});
+    toast(result.message||"تم حذف المنشور.");
+    await Promise.all([loadModerationPosts(),loadModerationComments(),loadSiteOverview()]);
+   }catch(error){toast(error.message,"error");del.disabled=false;del.textContent="حذف المنشور"}
+  });
+  actions.append(del);card.append(actions);target.append(card);
+ });
+}
+async function loadModerationPosts(){
+ const target=$("moderationPostsList");target.replaceChildren();target.append(adminNode("div","empty","جارٍ تحميل المنشورات..."));
+ $("moderationPostsError").classList.add("hidden");
+ try{
+  const result=await callAdminFunction("list_moderation_posts");
+  moderationPosts=Array.isArray(result.posts)?result.posts:[];
+  renderModerationPosts();
+ }catch(error){
+  target.replaceChildren();$("moderationPostsError").classList.remove("hidden");
+  $("moderationPostsError").textContent="تعذر تحميل المنشورات: "+error.message;
+ }
+}
+
+/* التعليقات العامة */
+function renderModerationComments(){
+ const target=$("moderationCommentsList");target.replaceChildren();
+ $("moderationCommentsCount").textContent=moderationComments.length+" تعليق";
+ if(!moderationComments.length){target.append(adminNode("div","empty","لا توجد تعليقات لعرضها."));return}
+ moderationComments.forEach(comment=>{
+  const card=adminNode("article","comment-review");
+  const head=adminNode("div","review-row");
+  head.append(adminNode("strong","",comment.author_name||"مستخدم"),adminNode("small","message",dateLabel(comment.created_at)));
+  card.append(head,adminNode("p","",comment.content||""),adminNode("div","message","على المنشور: "+(comment.post_preview||"منشور")));
+  const actions=adminNode("div","actions");
+  const del=adminNode("button","action delete","حذف التعليق");
+  del.type="button";
+  del.addEventListener("click",async()=>{
+   if(!confirm("هل تريد حذف هذا التعليق؟"))return;
+   del.disabled=true;
+   try{
+    await callAdminFunction("delete_moderation_comment",{commentId:comment.id});
+    toast("تم حذف التعليق.");
+    await Promise.all([loadModerationComments(),loadSiteOverview()]);
+   }catch(error){toast(error.message,"error");del.disabled=false}
+  });
+  actions.append(del);card.append(actions);target.append(card);
+ });
+}
+async function loadModerationComments(){
+ const target=$("moderationCommentsList");target.replaceChildren();target.append(adminNode("div","empty","جارٍ تحميل التعليقات..."));
+ $("moderationCommentsError").classList.add("hidden");
+ try{
+  const result=await callAdminFunction("list_moderation_comments");
+  moderationComments=Array.isArray(result.comments)?result.comments:[];
+  renderModerationComments();
+ }catch(error){
+  target.replaceChildren();$("moderationCommentsError").classList.remove("hidden");
+  $("moderationCommentsError").textContent="تعذر تحميل التعليقات: "+error.message;
+ }
+}
+document.querySelectorAll("[data-moderation-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const tab=button.dataset.moderationTab;
+  $("moderationPostsWrap").classList.toggle("hidden",tab!=="posts");
+  $("moderationCommentsWrap").classList.toggle("hidden",tab!=="comments");
+  document.querySelectorAll("[data-moderation-tab]").forEach(item=>item.classList.toggle("active",item===button));
+ });
+});
+$("searchModerationPosts").addEventListener("input",renderModerationPosts);
+$("filterModerationPosts").addEventListener("change",renderModerationPosts);
+$("refreshModeration").addEventListener("click",()=>Promise.all([loadModerationPosts(),loadModerationComments(),loadSiteOverview()]));
+
+/* المجتمعات */
+function renderAdminSpaces(){
+ const target=$("spacesList");target.replaceChildren();
+ const q=$("searchSpaces").value.trim().toLocaleLowerCase(),filter=$("filterSpaces").value;
+ const rows=adminSpaces.filter(space=>{
+  const value=[space.name,space.category,space.creator_name].filter(Boolean).join(" ").toLocaleLowerCase();
+  return (!q||value.includes(q))&&(filter==="all"||space.status===filter);
+ });
+ const count=status=>adminSpaces.filter(space=>space.status===status).length;
+ $("spacesTotal").textContent=adminSpaces.length.toLocaleString("ar-DZ");
+ $("spacesPending").textContent=count("pending").toLocaleString("ar-DZ");
+ $("spacesApproved").textContent=count("approved").toLocaleString("ar-DZ");
+ $("spacesRejected").textContent=count("rejected").toLocaleString("ar-DZ");
+ if(!rows.length){target.append(adminNode("div","empty","لا توجد مجتمعات في هذه القائمة."));return}
+ rows.forEach(space=>{
+  const card=adminNode("article","space-review-card");
+  const head=adminNode("div","review-row");
+  const statusText=space.status==="approved"?"معتمد":space.status==="pending"?"بانتظار الموافقة":"مخفي / مرفوض";
+  head.append(adminNode("h4","",space.name||"مجتمع بدون اسم"),adminNode("span","status "+(space.status==="approved"?"approved":space.status==="pending"?"pending":"rejected"),statusText));
+  card.append(head,adminNode("p","message",space.description||"لا يوجد وصف"));
+  const meta=adminNode("div","moderation-meta");
+  meta.append(
+   adminNode("span","","التصنيف: "+(space.category||"غير محدد")),
+   adminNode("span","","صاحب الطلب: "+(space.creator_name||"غير معروف")),
+   adminNode("span","","الأعضاء: "+Number(space.member_count||0)),
+   adminNode("span","",dateLabel(space.created_at))
+  );
+  card.append(meta);
+  const actions=adminNode("div","actions");
+  const nextStatus=space.status==="approved"?"rejected":"approved";
+  const toggle=adminNode("button",space.status==="approved"?"action suspend":"action activate",space.status==="approved"?"إخفاء من الدليل":"اعتماد المجتمع");
+  toggle.type="button";
+  toggle.addEventListener("click",async()=>{
+   const question=space.status==="approved"?"إخفاء هذا المجتمع من الدليل؟":"اعتماد هذا المجتمع ليظهر للطلبة؟";
+   if(!confirm(question))return;
+   toggle.disabled=true;
+   try{
+    await callAdminFunction("update_community_space",{spaceId:space.id,status:nextStatus});
+    toast("تم تحديث المجتمع.");
+    await Promise.all([loadAdminSpaces(),loadSiteOverview()]);
+   }catch(error){toast(error.message,"error");toggle.disabled=false}
+  });
+  actions.append(toggle);
+  if(space.status==="pending"||space.status==="rejected"){
+   const reject=adminNode("button","action delete","رفض الطلب");
+   reject.type="button";
+   reject.addEventListener("click",async()=>{
+    if(!confirm("رفض طلب إنشاء هذا المجتمع؟"))return;
+    reject.disabled=true;
+    try{
+     await callAdminFunction("update_community_space",{spaceId:space.id,status:"rejected"});
+     toast("تم رفض الطلب.");await loadAdminSpaces();
+    }catch(error){toast(error.message,"error");reject.disabled=false}
+   });
+   actions.append(reject);
+  }
+  const del=adminNode("button","action delete","حذف نهائي");
+  del.type="button";
+  del.addEventListener("click",async()=>{
+   if(!confirm("حذف المجتمع نهائياً؟ لا يمكن التراجع عن هذا الإجراء."))return;
+   del.disabled=true;
+   try{
+    const result=await callAdminFunction("delete_community_space",{spaceId:space.id});
+    toast(result.message||"تم حذف المجتمع.");
+    await Promise.all([loadAdminSpaces(),loadSiteOverview()]);
+   }catch(error){toast(error.message,"error");del.disabled=false}
+  });
+  actions.append(del);card.append(actions);target.append(card);
+ });
+}
+async function loadAdminSpaces(){
+ const target=$("spacesList");target.replaceChildren();target.append(adminNode("div","empty","جارٍ تحميل المجتمعات..."));
+ $("spacesError").classList.add("hidden");
+ try{
+  const result=await callAdminFunction("list_community_spaces");
+  adminSpaces=Array.isArray(result.spaces)?result.spaces:[];
+  renderAdminSpaces();
+ }catch(error){
+  target.replaceChildren();$("spacesError").classList.remove("hidden");
+  $("spacesError").textContent="تعذر تحميل المجتمعات: "+error.message;
+ }
+}
+$("searchSpaces").addEventListener("input",renderAdminSpaces);
+$("filterSpaces").addEventListener("change",renderAdminSpaces);
+$("refreshSpaces").addEventListener("click",()=>Promise.all([loadAdminSpaces(),loadSiteOverview()]));
+
+/* القصص */
+function renderAdminStories(){
+ const target=$("storiesList");target.replaceChildren();
+ const q=$("searchStories").value.trim().toLocaleLowerCase(),filter=$("filterStories").value;
+ const rows=adminStories.filter(story=>{
+  const value=[story.author_name,story.content].filter(Boolean).join(" ").toLocaleLowerCase();
+  return (!q||value.includes(q))&&(filter==="all"||(filter==="expired"?story.expired:!story.expired));
+ });
+ $("storiesCount").textContent=rows.length+" من "+adminStories.length+" قصة";
+ if(!rows.length){target.append(adminNode("div","empty","لا توجد قصص تطابق البحث."));return}
+ rows.forEach(story=>{
+  const card=adminNode("article","story-review-card");
+  const head=adminNode("div","review-row");
+  head.append(adminNode("h4","",story.author_name||"مستخدم"),adminNode("span","status "+(story.expired?"rejected":"approved"),story.expired?"منتهية":"نشطة"));
+  card.append(head);
+  if(story.content)card.append(adminNode("p","post-content",story.content));
+  if(story.image_url){
+   const img=adminNode("img","story-review-image");img.src=story.image_url;img.alt="صورة القصة";img.loading="lazy";card.append(img);
+  }
+  const meta=adminNode("div","moderation-meta");
+  meta.append(adminNode("span","","النشر: "+dateLabel(story.created_at)),adminNode("span","","الانتهاء: "+dateLabel(story.expires_at)));
+  card.append(meta);
+  const actions=adminNode("div","actions");
+  const del=adminNode("button","action delete","حذف القصة");
+  del.type="button";
+  del.addEventListener("click",async()=>{
+   if(!confirm("حذف هذه القصة نهائياً؟"))return;
+   del.disabled=true;
+   try{
+    const result=await callAdminFunction("delete_admin_story",{storyId:story.id});
+    toast(result.message||"تم حذف القصة.");
+    await Promise.all([loadAdminStories(),loadSiteOverview()]);
+   }catch(error){toast(error.message,"error");del.disabled=false}
+  });
+  actions.append(del);card.append(actions);target.append(card);
+ });
+}
+async function loadAdminStories(){
+ const target=$("storiesList");target.replaceChildren();target.append(adminNode("div","empty","جارٍ تحميل القصص..."));
+ $("storiesError").classList.add("hidden");
+ try{
+  const result=await callAdminFunction("list_admin_stories");
+  adminStories=Array.isArray(result.stories)?result.stories:[];
+  renderAdminStories();
+ }catch(error){
+  target.replaceChildren();$("storiesError").classList.remove("hidden");
+  $("storiesError").textContent="تعذر تحميل القصص: "+error.message;
+ }
+}
+$("searchStories").addEventListener("input",renderAdminStories);
+$("filterStories").addEventListener("change",renderAdminStories);
+$("refreshStories").addEventListener("click",loadAdminStories);
+
+
+/* صورة المدير *//* صورة المدير */
 async function refreshAvatar(){
 
  const name=myProfile.full_name||"المدير";
@@ -1551,14 +2014,17 @@ $("refreshPosts").addEventListener("click",loadMyPosts);
 
 /* تسجيل الخروج */
 $("logout").addEventListener("click",async()=>{
-
- if(!confirm("هل تريد تسجيل الخروج؟"))return;
-
- await supabase.auth.signOut();
- window.location.replace("auth.html");
+ if(!confirm("هل تريد تسجيل الخروج من حساب المدير على هذا الجهاز؟"))return;
+ const button=$("logout");button.disabled=true;
+ try{
+  const {error}=await supabase.auth.signOut({scope:"local"});
+  if(error)throw error;
+  window.location.replace("auth.html");
+ }catch(error){
+  toast("تعذر تسجيل الخروج: "+error.message,"error");
+  button.disabled=false;
+ }
 });
-
-/* التحقق من صلاحيات المدير */
 async function start(){
 
  const {data:sessionData,error:sessionError}=
