@@ -75,7 +75,7 @@ async function openCampus(){
 
   const {data:profile,error}=await supabase
    .from("profiles")
-   .select("role,verification_status")
+   .select("role,account_status")
    .eq("id",session.user.id)
    .maybeSingle();
 
@@ -91,12 +91,16 @@ async function openCampus(){
    return;
   }
 
-  if(profile.verification_status==="approved"){
-   window.location.replace("student.html");
+  if(profile.account_status!=="active"){
+   await supabase.auth.signOut();
+   window.location.replace("auth.html");
    return;
   }
-
-  window.location.replace("auth.html");
+  const {data:card,error:cardError}=await supabase
+   .from("student_card_verifications").select("id")
+   .eq("user_id",session.user.id).maybeSingle();
+  if(cardError)throw cardError;
+  window.location.replace(card?"student.html":"card-verification.html");
 
  }catch(error){
   console.error("CAMPUS ONE navigation:",error);
