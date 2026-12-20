@@ -279,6 +279,12 @@ details[open]>.admin-details-summary:after{content:"−"}
 @media(max-width:1100px){.logout-mobile{display:inline-flex;align-items:center;justify-content:center}}
 @media(max-width:420px){.topbar-actions{gap:7px}.logout-mobile{padding:7px 8px;font-size:10px}#adminEmail{max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 
+
+.mode-switch,.mode-switch-mobile{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(94,158,235,.45);border-radius:12px;background:linear-gradient(110deg,#123d70,#174f91);color:#e7f3ff;padding:11px 13px;font-size:11px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.16);transition:transform .2s,background .2s}
+.mode-switch svg,.mode-switch-mobile svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mode-switch-mobile{display:none;width:37px;height:37px;padding:7px;border-radius:11px}
+@media(max-width:1100px){.mode-switch-mobile{display:inline-flex;align-items:center;justify-content:center}.topbar-actions{gap:8px}}
+
 </style>
 </head>
 
@@ -301,6 +307,7 @@ details[open]>.admin-details-summary:after{content:"−"}
   <button data-page="stories"><span class="nav-icon"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3"/><path d="M17.5 6.5h.01"/></svg></span><span>القصص</span></button>
   <button data-page="profile"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span>بروفيل المدير</span></button>
 </nav>
+ <button class="mode-switch" id="modeToAccount" type="button"><svg viewBox="0 0 24 24"><path d="M4 7h10a4 4 0 0 1 0 8H8"/><path d="m8 11-4 4 4 4"/></svg><span>التبديل إلى وضع الحساب العادي</span></button>
  <button class="logout" id="logout">⇥　تسجيل الخروج</button>
 </aside>
 
@@ -309,6 +316,7 @@ details[open]>.admin-details-summary:after{content:"−"}
  <strong id="pageTitle">لوحة المدير</strong>
  <div class="topbar-actions">
   <small id="adminEmail">جارٍ التحقق...</small>
+  <button class="mode-switch-mobile" id="modeToAccountMobile" type="button" title="وضع الحساب العادي" aria-label="التبديل إلى وضع الحساب العادي"><svg viewBox="0 0 24 24"><path d="M4 7h10a4 4 0 0 1 0 8H8"/><path d="m8 11-4 4 4 4"/></svg></button>
   <button class="logout-mobile" id="logoutMobile" type="button" title="تسجيل الخروج" aria-label="تسجيل الخروج">⇥ خروج</button>
  </div>
 </header>
@@ -1736,41 +1744,40 @@ $("deleteAvatar").addEventListener("click",async()=>{
  }
 });
 
+async function getVerifiedAdminUser(){
+ const {data,error}=await supabase.auth.getUser();
+ const user=data?.user;
+ if(error||!user)throw new Error("انتهت جلسة الدخول. أعد تسجيل الدخول ثم حاول مجدداً.");
+ const {data:profile,error:profileError}=await supabase.from("profiles")
+  .select("id,role").eq("id",user.id).maybeSingle();
+ if(profileError||!profile||profile.role!=="admin")throw new Error("تعذر التأكد من صلاحيات المدير.");
+ currentUser=user;
+ return user;
+}
 $("profileForm").addEventListener("submit",async e=>{
-
  e.preventDefault();
-
  const button=$("saveProfile");
  button.disabled=true;
-
+ $("profileMessage").textContent="جارٍ حفظ المعلومات...";
  try{
-
-  const {data,error}=await supabase
-   .from("profiles")
-   .update({
-    full_name:$("fullName").value.trim(),
-    phone:$("phone").value.trim()||null,
-    bio:$("bio").value.trim()||null
-   })
-   .eq("id",currentUser.id)
-   .eq("role","admin")
-   .select("id,full_name,phone,role,created_at,avatar_url,bio")
-   .single();
-
+  const user=await getVerifiedAdminUser();
+  const fullName=$("fullName").value.trim();
+  if(!fullName)throw new Error("اكتب الاسم الكامل أولاً.");
+  const {data,error}=await supabase.from("profiles").update({
+   full_name:fullName,
+   phone:$("phone").value.trim()||null,
+   bio:$("bio").value.trim()||null
+  }).eq("id",user.id).eq("role","admin")
+    .select("id,full_name,phone,role,created_at,avatar_url,bio").maybeSingle();
   if(error)throw error;
-
+  if(!data)throw new Error("لم يتم تحديث ملف المدير. أعد تحميل الصفحة ثم حاول مجدداً.");
   myProfile=data;
   await loadProfile();
-
   $("profileMessage").textContent="تم حفظ المعلومات بنجاح.";
-
  }catch(error){
-
-  $("profileMessage").textContent=
-   "تعذر الحفظ: "+error.message;
- }
-
- button.disabled=false;
+  console.error("Admin profile save failed:",error);
+  $("profileMessage").textContent="تعذر الحفظ: "+(error?.message||"خطأ غير معروف");
+ }finally{button.disabled=false;}
 });
 
 /* صورة المنشور */
@@ -2029,6 +2036,13 @@ async function loadMyPosts(){
 
 $("refreshPosts").addEventListener("click",loadMyPosts);
 
+const enterNormalAccountMode=()=>{
+ localStorage.setItem("campus_one_admin_view","account");
+ window.location.href="dashboard.html";
+};
+$("modeToAccount").addEventListener("click",enterNormalAccountMode);
+$("modeToAccountMobile").addEventListener("click",enterNormalAccountMode);
+
 /* تسجيل الخروج من جلسة المدير الحالية */
 async function signOutAdmin(){
  if(!confirm("هل تريد تسجيل الخروج من حساب المدير على هذا الجهاز؟"))return;
@@ -2036,6 +2050,7 @@ async function signOutAdmin(){
  buttons.forEach(button=>button.disabled=true);
  try{
   const {error}=await supabase.auth.signOut({scope:"local"});
+  localStorage.removeItem("campus_one_admin_view");
   if(error)throw error;
   window.location.replace("auth.html");
  }catch(error){
@@ -2048,6 +2063,7 @@ $("logoutMobile").addEventListener("click",signOutAdmin);
 
 async function start(){
 
+ localStorage.setItem("campus_one_admin_view","admin");
  const {data:sessionData,error:sessionError}=
   await supabase.auth.getSession();
 
