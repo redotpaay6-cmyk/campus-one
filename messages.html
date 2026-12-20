@@ -1640,6 +1640,18 @@ async function init(){
  await loadMessageRequests();
  startPresence();
  subscribeToNotes();
+
+ const requestedUser=new URLSearchParams(location.search).get('user');
+ if(requestedUser && requestedUser!==currentUser.id){
+  const {data:target,error:targetError}=await supabase.rpc('get_student_profile',{target_id:requestedUser});
+  if(targetError)console.error('Target profile:',targetError);
+  else if(target?.length){
+   await startConversation({id:target[0].id,full_name:target[0].full_name,username:target[0].username||''});
+  }else{
+   alert('هذا الحساب غير متاح لبدء المراسلة.');
+  }
+  history.replaceState(null,'',location.pathname);
+ }
 }
 
 init();
