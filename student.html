@@ -1422,6 +1422,7 @@ async function loadStudent(){
 
   const name=profile.full_name||'طالب';
   const isAdmin=profile.role==='admin';
+  const adminAccountView=isAdmin && localStorage.getItem('campus_one_admin_view')==='account';
 
   setText('fullName',name);
   setText('detailName',name);
@@ -1433,8 +1434,8 @@ async function loadStudent(){
   refreshWilayaDisplay(profile.wilaya);
 
   $('avatarLetter').textContent=[...name.trim()][0]||'C';
-  $('roleLabel').textContent=isAdmin?'إدارة CAMPUS ONE':'طالب جامعي';
-  setText('accountRole',isAdmin?'مدير المنصة':'طالب');
+  $('roleLabel').textContent=isAdmin && !adminAccountView?'إدارة CAMPUS ONE':'طالب جامعي';
+  setText('accountRole',isAdmin && !adminAccountView?'مدير المنصة':'طالب');
 
   displayUsername(profile.username);
   setVerification(profile);
@@ -1443,7 +1444,7 @@ async function loadStudent(){
    setText('email',user.email);
    setText('phone',profile.phone);
 
-   if(isAdmin){
+   if(isAdmin && !adminAccountView){
     $('adminLink').classList.remove('hidden');
     $('publicProfileLink').classList.remove('hidden');
    }
@@ -1492,6 +1493,7 @@ populateWilayas();
 
 $('logoutBtn').addEventListener('click',async()=>{
  const {error}=await supabase.auth.signOut();
+ if(!error)localStorage.removeItem('campus_one_admin_view');
 
  if(error){
   alert('تعذر تسجيل الخروج. حاول مرة أخرى.');
@@ -1503,5 +1505,6 @@ $('logoutBtn').addEventListener('click',async()=>{
 
 loadStudent();
 </script>
+<script type="module" src="./admin-mode.js"></script>
 </body>
 </html>
