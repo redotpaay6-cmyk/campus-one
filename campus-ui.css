@@ -202,3 +202,14 @@
 @media(max-width:899px){
  body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
 }
+
+/* Smooth same-origin page transitions, with a restrained fallback. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:campus-page-out .16s ease both}
+::view-transition-new(root){animation:campus-page-in .22s ease both}
+@keyframes campus-page-in{from{opacity:.82;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes campus-page-out{from{opacity:1}to{opacity:.88}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){
+ ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
