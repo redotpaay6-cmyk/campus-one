@@ -71,9 +71,7 @@
   stroke-linejoin:round!important;
 }
 .bottom-nav .nav-icon{display:grid!important;place-items:center!important}
-.bottom-nav .nav-label,
-.bottom-nav> a > span:last-child,
-.bottom-nav> button > span:last-child{
+.bottom-nav .nav-label{
   display:block!important;
   max-width:100%!important;
   overflow:hidden!important;
@@ -112,9 +110,7 @@
   .bottom-nav svg,.bottom-nav .nav-icon,.bottom-nav .nav-icon svg{
     width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important
   }
-  .bottom-nav .nav-label,
-  .bottom-nav> a > span:last-child,
-  .bottom-nav> button > span:last-child{font-size:8px!important}
+  .bottom-nav .nav-label{font-size:8px!important}
 }
 @media(prefers-reduced-motion:reduce){
  .bottom-nav,.bottom-nav *{transition:none!important;scroll-behavior:auto!important}
