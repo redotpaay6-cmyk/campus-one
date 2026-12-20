@@ -87,7 +87,8 @@ async function openCampus(){
   }
 
   if(profile.role==="admin"){
-   window.location.replace("admin.html");
+   const viewMode=localStorage.getItem("campus_one_admin_view");
+   window.location.replace(viewMode==="account"?"dashboard.html":"admin.html");
    return;
   }
 
