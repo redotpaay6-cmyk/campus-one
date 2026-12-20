@@ -953,7 +953,7 @@ function profileLink(profile){
  link.className='actor-name';
  link.href='student.html?user='+encodeURIComponent(profile.id);
  link.textContent=profile.full_name||'طالب';
- if(profile.verification_status==='approved'){
+ if(profile.is_verified===true){
   const check=document.createElement('span');
   check.className='verified';
   check.textContent=' ✓';
@@ -982,7 +982,7 @@ async function start(){
 
  const {data:profile,error:profileError}=await supabase
   .from('profiles')
-  .select('id,full_name,role,verification_status,profile_avatar_path')
+  .select('id,full_name,role,is_verified,account_status,profile_avatar_path')
   .eq('id',currentUser.id)
   .maybeSingle();
 
@@ -993,9 +993,9 @@ async function start(){
  myProfile=profile;
  profiles[currentUser.id]=profile;
 
- const approved=profile.verification_status==='approved'||profile.role==='admin';
- if(!approved){
-  $('spacesGrid').innerHTML='<div class="empty">حسابك قيد المراجعة. ستتمكن من استخدام المجتمع بعد توثيق حسابك.</div>';
+ const active=profile.account_status==='active'||profile.role==='admin';
+ if(!active){
+  $('spacesGrid').innerHTML='<div class="empty">هذا الحساب غير نشط. يرجى التواصل مع الإدارة.</div>';
   $('requestSpaceBtn').disabled=true;
   return;
  }
