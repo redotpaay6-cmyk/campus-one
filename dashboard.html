@@ -1157,6 +1157,7 @@ let storyMusicObjectUrl = null;
 let storyMentionSearchTimer = null;
 let storyMentionSearchSequence = 0;
 let selectedStoryDecorationId = null;
+let storyLocationCache = null;
 
 const iconPaths = {
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -1623,16 +1624,23 @@ async function addStoryApproxLocation(){
  if(button){button.disabled=true;button.style.opacity='.55';}
  navigator.geolocation.getCurrentPosition(async position=>{
   try{
-   const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ar&lat='+
-    encodeURIComponent(position.coords.latitude)+'&lon='+encodeURIComponent(position.coords.longitude);
-   const response=await fetch(url,{headers:{'Accept':'application/json'}});
+   const lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
+   if(storyLocationCache&&Math.abs(storyLocationCache.lat-lat)<.012&&Math.abs(storyLocationCache.lon-lon)<.012){
+    addStoryDecoration('location','📍 '+storyLocationCache.label+' · © OpenStreetMap');
+    return;
+   }
+   const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ar&zoom=10&lat='+
+    encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon);
+   const response=await fetch(url,{headers:{'Accept':'application/json'},referrerPolicy:'strict-origin-when-cross-origin'});
    if(!response.ok)throw new Error('تعذر تحديد المنطقة.');
    const result=await response.json();
    const address=result.address||{};
    const area=address.city||address.town||address.village||address.municipality||address.county||address.state_district||address.state;
    if(!area)throw new Error('تعذر تحديد اسم المنطقة.');
    const region=address.state&&address.state!==area?' · '+address.state:'';
-   addStoryDecoration('location','📍 '+area+region);
+   const label=area+region;
+   storyLocationCache={lat,lon,label};
+   addStoryDecoration('location','📍 '+label+' · © OpenStreetMap');
   }catch(error){
    console.warn('Approx location lookup:',error);
    alert('تعذر تحديد اسم المنطقة. تأكد من اتصال الإنترنت وحاول مجددًا.');
