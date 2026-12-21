@@ -2015,22 +2015,38 @@ async function showCurrentStory(){
   chip.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(item.scale)||1)+')');
   content.appendChild(chip);
  });
+ let storyAudioPlayer=null;
  if(story.music_path){
   const {data:musicData,error:musicError}=await supabase.storage.from('campus-story-audio').createSignedUrl(story.music_path,3600);
   if(!musicError&&musicData?.signedUrl){
    const audio=document.createElement('audio');
-   audio.className='story-viewer-audio';audio.controls=true;audio.preload='none';
+   storyAudioPlayer=audio;
+   audio.className='story-viewer-audio';audio.controls=true;audio.preload='metadata';
    audio.src=musicData.signedUrl;audio.setAttribute('aria-label','موسيقى القصة');
    const musicTitle=document.createElement('div');musicTitle.className='story-viewer-music-title';musicTitle.textContent='♫ '+(story.music_title||'موسيقى القصة');
    content.appendChild(musicTitle);content.appendChild(audio);
+   audio.addEventListener('loadedmetadata',()=>{
+    if(storyFlatList[currentStoryIndex]?.id!==story.id)return;
+    const duration=Number.isFinite(audio.duration)?Math.max(2000,audio.duration*1000):18000;
+    renderStoryProgress(story,duration);
+   });
+   audio.addEventListener('play',()=>{
+    if(storyFlatList[currentStoryIndex]?.id!==story.id)return;
+    if(Number.isFinite(audio.duration))renderStoryProgress(story,Math.max(2000,audio.duration*1000));
+   });
+   audio.addEventListener('ended',()=>{
+    if(storyFlatList[currentStoryIndex]?.id===story.id)moveStory(1);
+   });
+  }else{
+   console.warn('Story music URL:',musicError);
   }
  }
 
  const hasSticker=await loadStorySticker(story);
- const storyDuration=(hasSticker||story.music_path)?18000:6500;
+ const storyDuration=(hasSticker||storyAudioPlayer)?18000:6500;
  renderStoryProgress(story,storyDuration);
  if(storyAdvanceTimer)clearTimeout(storyAdvanceTimer);
- if(!hasSticker&&!story.music_path)storyAdvanceTimer=setTimeout(()=>moveStory(1),6500);
+ if(!hasSticker&&!storyAudioPlayer)storyAdvanceTimer=setTimeout(()=>moveStory(1),6500);
  document.getElementById('storyViewersList').classList.remove('show');
 
  const isMine = story.user_id===currentUserId;
