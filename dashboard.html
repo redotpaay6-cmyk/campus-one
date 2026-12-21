@@ -1181,6 +1181,22 @@ const main = document.getElementById('mainContent');
 const notificationCount = document.getElementById('notificationCount');
 const navNotificationCount = document.getElementById('navNotificationCount');
 
+function withDashboardTimeout(promise, milliseconds, message){
+ let timeoutId;
+ const timeout=new Promise((_,reject)=>{
+  timeoutId=window.setTimeout(()=>reject(new Error(message)),milliseconds);
+ });
+ return Promise.race([promise,timeout]).finally(()=>window.clearTimeout(timeoutId));
+}
+
+function showDashboardRetry(message){
+ main.innerHTML=`<div class="loading" role="alert">
+  <p>${message}</p>
+  <button id="dashboardRetryBtn" type="button" style="margin-top:14px;padding:11px 18px;border:1px solid #438de8;border-radius:12px;background:#123b70;color:#fff;font-weight:700">إعادة المحاولة</button>
+ </div>`;
+ document.getElementById('dashboardRetryBtn')?.addEventListener('click',()=>window.location.reload());
+}
+
 let currentUserId = null;
 let notificationChannel = null;
 let publicProfiles = new Map();
@@ -3003,21 +3019,34 @@ async function publishDashboardPost(){
 
 async function loadDashboard(){
  try{
-  const {data:{user},error:userError}=await supabase.auth.getUser();
+  const {data:{session},error:sessionError}=await withDashboardTimeout(
+   supabase.auth.getSession(),
+   12000,
+   'انتهت مهلة التحقق من جلسة الدخول.'
+  );
 
-  if(userError || !user){
+  if(sessionError)throw sessionError;
+
+  const user=session?.user;
+  if(!user){
    location.replace('auth.html');
    return;
   }
 
   currentUserId=user.id;
 
-  const {data:profile,error:profileError}=await supabase.from('profiles')
-   .select('full_name,university,specialty,role,is_verified,account_status')
-   .eq('id',user.id).single();
+  const {data:profile,error:profileError}=await withDashboardTimeout(
+   supabase.from('profiles')
+    .select('full_name,university,specialty,role,is_verified,account_status')
+    .eq('id',user.id).maybeSingle(),
+   15000,
+   'انتهت مهلة تحميل بيانات الحساب.'
+  );
 
   if(profileError || !profile){
-   main.innerHTML='<div class="loading">تعذر تحميل بيانات الحساب. حاول تحديث الصفحة.</div>';
+   console.error('CAMPUS ONE profile loading:',profileError||'Profile row not found');
+   showDashboardRetry('تعذر تحميل بيانات حسابك من الخادم. تحقق من الاتصال ثم أعد المحاولة.');
+   window.dispatchEvent(new Event('campus-dashboard-ready'));
    return;
   }
 
@@ -3113,7 +3142,9 @@ async function loadDashboard(){
     </section>`:''}
   `;
 
-  if(profile.role==='admin' && !adminAccountView)document.getElementById('adminMenuLink').hidden=false;
+  window.dispatchEvent(new Event('campus-dashboard-ready'));
+
+   if(profile.role==='admin' && !adminAccountView)document.getElementById('adminMenuLink').hidden=false;
   if(adminAccountView)document.getElementById('adminModeBackLink').hidden=false;
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
@@ -3189,8 +3220,9 @@ async function loadDashboard(){
   subscribeToNotifications();
 
  }catch(error){
-  console.error(error);
-  main.innerHTML='<div class="loading">حدث خطأ أثناء تحميل الصفحة.</div>';
+  console.error('CAMPUS ONE dashboard startup:',error);
+  showDashboardRetry('تعذر تحميل الصفحة الرئيسية. تحقق من اتصال الإنترنت ثم أعد المحاولة.');
+  window.dispatchEvent(new Event('campus-dashboard-ready'));
  }
 }
 
@@ -3398,6 +3430,17 @@ document.querySelectorAll('.bottom-nav a').forEach(item=>{
 });
 
 loadDashboard();
+</script>
+
+<script>
+(() => {
+ const timer=window.setTimeout(()=>{
+  const main=document.getElementById('mainContent');
+  if(!main || !main.textContent.includes('جارٍ تحميل حسابك'))return;
+  main.innerHTML='<div class="loading" role="alert"><p>تعذر تشغيل الصفحة الرئيسية. تحقق من الاتصال ثم أعد المحاولة.</p><button type="button" style="margin-top:14px;padding:11px 18px;border:1px solid #438de8;border-radius:12px;background:#123b70;color:#fff;font-weight:700" onclick="window.location.reload()">إعادة المحاولة</button></div>';
+ },25000);
+ window.addEventListener('campus-dashboard-ready',()=>window.clearTimeout(timer),{once:true});
+})();
 </script>
 
 <script>
