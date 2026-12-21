@@ -304,7 +304,6 @@ header{
  border-radius:11px;font-weight:bold;font-size:12px;cursor:pointer;
 }
 .comment-submit:disabled{opacity:.5}
-.comment-owner-tools{display:flex;gap:7px;margin-top:7px}.comment-owner-tools button{border:1px solid #31577e;border-radius:8px;padding:5px 9px;background:#12365c;color:#cfe5ff;font-size:10px;font-weight:700}.comment-owner-tools button[data-comment-delete]{background:#482837;border-color:#75404a;color:#ffb6c0}
 .comments-empty{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 .empty-feed{
  background:white;border:1px dashed #cbd5e1;border-radius:16px;
@@ -577,469 +576,7 @@ header{
  .wilaya-art{height:99px}
 }
 
-
-/* Interactive story sticker composer and viewer */
-.story-compose{max-height:90dvh;overflow:auto}
-.story-sticker-settings{margin-top:14px;padding:13px;border:1px solid #dbe7f7;border-radius:14px;background:#f7faff}
-.story-sticker-settings>strong{display:block;font-size:13px;color:#17395f;margin-bottom:8px}
-.story-sticker-settings select,.story-sticker-settings input{width:100%;min-height:40px;margin-top:7px;border:1px solid #d5e2f2;border-radius:10px;padding:9px 11px;background:#fff;color:#1c3554;font:12px Arial;outline:none}
-.story-sticker-settings textarea{width:100%;min-height:70px;margin-top:8px;border:1px solid #d5e2f2;border-radius:10px;padding:10px;background:#fff;color:#1c3554;font:13px Arial;resize:vertical}
-.story-sticker-settings label{display:block;font-size:11px;color:#61758e;margin-top:9px}
-.story-sticker-settings .story-sticker-help{font-size:10px;color:#718096;line-height:1.6;margin-top:8px}
-.story-sticker-options{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}
-.story-sticker-correct{display:flex;align-items:center;gap:8px;margin-top:7px}
-.story-sticker-correct select{flex:1;margin:0}
-.story-interaction-card{position:absolute;z-index:8;left:12px;right:12px;bottom:72px;max-height:42%;overflow:auto;padding:13px;border:1px solid rgba(168,210,255,.42);border-radius:16px;background:rgba(3,17,39,.90);color:#f7fbff;box-shadow:0 12px 35px #0007;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-.story-interaction-card[hidden]{display:none!important}
-.story-interaction-card h4{font-size:14px;line-height:1.6;margin-bottom:9px}
-.story-interaction-choice{display:flex;align-items:center;gap:9px;padding:10px;margin-top:7px;border:1px solid rgba(145,190,241,.28);border-radius:11px;background:rgba(255,255,255,.07);font-size:12px}
-.story-interaction-choice input{accent-color:#3b9cff;width:17px;height:17px}
-.story-interaction-card textarea{width:100%;min-height:66px;margin-top:8px;padding:10px;border:1px solid rgba(145,190,241,.35);border-radius:10px;background:#071b38;color:white;font:12px Arial;resize:vertical}
-.story-interaction-card input[type=range]{width:100%;accent-color:#3b9cff;margin:12px 0}
-.story-interaction-submit{width:100%;margin-top:9px;padding:10px;border:0;border-radius:11px;background:linear-gradient(120deg,#278bff,#1958d7);color:#fff;font-weight:800;font-size:12px}
-.story-interaction-note{font-size:10px;color:#c1d8f3;line-height:1.7;margin-top:7px}
-.story-results-row{margin-top:8px}
-.story-results-label{display:flex;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:5px}
-.story-results-track{height:7px;border-radius:20px;background:#ffffff1d;overflow:hidden}
-.story-results-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#31a8ff,#6c8cff)}
-.story-answer-item{padding:8px 9px;margin-top:6px;border-radius:10px;background:#ffffff12;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
-@media(max-width:420px){.story-interaction-card{left:8px;right:8px;bottom:68px;padding:10px}.story-sticker-options{grid-template-columns:1fr}}
-
-
-/* CAMPUS ONE — Photo-first Instagram-style story editor */
-.story-create-modal{padding:0!important;align-items:stretch!important;overflow:hidden!important}
-.story-create-modal .story-modal-backdrop{background:rgba(1,8,22,.94)!important;backdrop-filter:blur(18px)!important}
-.story-create-shell.story-instagram-shell{
- width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
- display:flex!important;flex-direction:column!important;overflow:hidden!important;
- padding:0!important;border:0!important;border-radius:0!important;
- background:radial-gradient(ellipse at 50% 0%,#0d3568 0%,#061a38 48%,#020c1c 100%)!important;
- color:#f4f8ff!important;
-}
-.story-instagram-shell .story-create-head{
- flex:0 0 66px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:14px!important;padding:9px 16px!important;position:relative!important;z-index:20!important;
- background:rgba(3,17,39,.82)!important;border-bottom:1px solid rgba(135,188,255,.18)!important;
-}
-.story-instagram-shell .story-create-brand{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
-.story-instagram-shell .story-create-brand strong{font-size:15px!important;color:#fff!important}
-.story-instagram-shell .story-create-brand small{font-size:9px!important;color:#8db8ed!important;letter-spacing:1px!important}
-.story-instagram-shell .story-create-close{
- width:40px!important;height:40px!important;flex:0 0 40px!important;
- display:grid!important;place-items:center!important;border:1px solid #ffffff24!important;
- border-radius:50%!important;background:rgba(255,255,255,.07)!important;color:#fff!important;
- font-size:25px!important;
-}
-.story-instagram-shell .story-publish-rail{
- width:auto!important;min-width:83px!important;min-height:40px!important;flex:0 0 auto!important;
- margin:0!important;padding:0 15px!important;display:flex!important;flex-direction:row!important;
- gap:8px!important;border:1px solid rgba(120,185,255,.45)!important;border-radius:24px!important;
- background:linear-gradient(145deg,#258bff,#0751d2)!important;color:#fff!important;
- font-size:12px!important;font-weight:900!important;box-shadow:0 5px 18px #0759d744!important;
-}
-.story-instagram-shell .story-publish-rail svg{width:17px!important;height:17px!important}
-.story-instagram-workspace{
- position:relative!important;display:block!important;flex:1 1 auto!important;min-height:0!important;
- padding:12px 78px 16px 12px!important;overflow:hidden!important;
-}
-.story-instagram-workspace .story-canvas-column{
- width:100%!important;height:100%!important;min-width:0!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
-}
-.story-instagram-workspace .story-create-canvas{
- position:relative!important;isolation:isolate!important;
- width:auto!important;height:min(100%,790px)!important;max-width:100%!important;max-height:100%!important;
- min-height:0!important;aspect-ratio:9/16!important;overflow:hidden!important;
- border:1px solid rgba(139,194,255,.5)!important;border-radius:20px!important;
- background:linear-gradient(145deg,#164f96,#0a234b 60%,#050f25)!important;
- box-shadow:0 18px 48px #0008,0 0 28px #176cce22!important;
-}
-.story-instagram-workspace .story-create-canvas .story-preview-image{
- position:absolute!important;inset:0!important;z-index:0!important;
- background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
-}
-.story-instagram-workspace .story-draw-canvas{
- position:absolute!important;inset:0!important;z-index:3!important;width:100%!important;height:100%!important;
- pointer-events:none!important;touch-action:none!important;
-}
-.story-instagram-workspace .story-draw-canvas.drawing{pointer-events:auto!important;cursor:crosshair!important}
-.story-instagram-workspace .story-canvas-shade{
- position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
- background:linear-gradient(180deg,rgba(2,11,27,.45),transparent 24%,transparent 70%,rgba(2,11,27,.32))!important;
-}
-.story-instagram-workspace .story-canvas-top{
- position:absolute!important;top:13px!important;left:13px!important;right:13px!important;z-index:5!important;
- display:flex!important;align-items:center!important;gap:8px!important;direction:ltr!important;color:#fff!important;
-}
-.story-instagram-workspace .story-canvas-top div{display:flex!important;flex-direction:column!important;gap:3px!important;text-align:left!important}
-.story-instagram-workspace .story-canvas-top strong{font-size:11px!important;letter-spacing:.4px!important}
-.story-instagram-workspace .story-canvas-top small{font-size:9px!important;color:#d1e6ff!important}
-.story-instagram-workspace .story-preview-text{
- position:absolute!important;top:22%!important;left:8%!important;right:8%!important;z-index:4!important;
- max-height:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important;
- padding:10px!important;color:#fff!important;text-align:center!important;
- font-size:clamp(18px,4vw,27px)!important;line-height:1.8!important;font-weight:900!important;
- text-shadow:0 2px 16px #00152dcc!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
-}
-.story-instagram-workspace .story-preview-text[hidden]{display:none!important}
-.story-instagram-workspace .story-preview-sticker{
- position:absolute!important;left:8%!important;right:8%!important;bottom:16%!important;z-index:6!important;
- max-height:42%!important;overflow:auto!important;padding:12px!important;
- border:1px solid #ffffff85!important;border-radius:17px!important;
- background:rgba(255,255,255,.96)!important;color:#142c4a!important;
- box-shadow:0 10px 28px #0005!important;backdrop-filter:blur(15px)!important;
-}
-.story-instagram-workspace .story-canvas-bottom{
- position:absolute!important;left:13px!important;right:13px!important;bottom:11px!important;z-index:5!important;
- display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
- color:#ffffffa8!important;font-size:9px!important;
-}
-.story-glass-tools{
- position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;
- z-index:15!important;width:56px!important;min-width:56px!important;padding:7px 5px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;gap:9px!important;
- border:1px solid rgba(151,197,255,.25)!important;border-radius:22px!important;
- background:rgba(9,31,65,.5)!important;box-shadow:0 12px 30px #0005!important;
- backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
-}
-.story-glass-tools .story-tool{
- width:46px!important;min-height:55px!important;flex:0 0 55px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
- padding:4px 2px!important;border:1px solid rgba(191,219,254,.19)!important;border-radius:15px!important;
- background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.045))!important;
- color:#fff!important;font:700 9px Arial,sans-serif!important;
- box-shadow:inset 0 1px rgba(255,255,255,.18),0 6px 14px #0003!important;
- backdrop-filter:blur(15px)!important;-webkit-backdrop-filter:blur(15px)!important;
-}
-.story-glass-tools .story-tool:active,.story-glass-tools .story-tool.active{
- border-color:rgba(82,169,255,.8)!important;background:linear-gradient(145deg,rgba(32,131,255,.54),rgba(12,62,137,.52))!important;
-}
-.story-glass-tools .story-tool-icon{
- width:29px!important;height:29px!important;display:grid!important;place-items:center!important;
- border:1px solid rgba(255,255,255,.21)!important;border-radius:10px!important;
- background:rgba(255,255,255,.11)!important;color:#f6fbff!important;
-}
-.story-glass-tools .story-tool-icon svg{width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.story-glass-tools .story-tool-icon b{font-size:19px!important}
-.story-bottom-sheet{
- position:absolute!important;left:12px!important;right:12px!important;bottom:13px!important;z-index:30!important;
- width:auto!important;max-height:min(48dvh,440px)!important;overflow-y:auto!important;
- padding:14px!important;border:1px solid rgba(143,194,255,.3)!important;border-radius:22px!important;
- background:linear-gradient(145deg,rgba(9,35,75,.96),rgba(3,17,39,.97))!important;
- color:#f4f8ff!important;box-shadow:0 18px 55px #0009!important;
- backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;
-}
-.story-bottom-sheet[hidden]{display:none!important}
-.story-sheet-grabber{width:48px!important;height:4px!important;border-radius:9px!important;background:#8fb8e9!important;margin:0 auto 12px!important}
-.story-sheet-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:12px!important}
-.story-sheet-heading strong{font-size:13px!important;color:#fff!important;font-weight:900!important}
-.story-sheet-heading button{min-width:30px!important;height:30px!important;padding:0 8px!important;border:1px solid #ffffff25!important;border-radius:10px!important;background:#ffffff0d!important;color:#d9eaff!important;font-size:18px!important}
-.story-text-counter{font-size:9px!important;color:#89acd4!important;text-align:left!important;margin-bottom:5px!important}
-.story-text-sheet .story-text-input{
- min-height:82px!important;max-height:130px!important;resize:vertical!important;
- border:1px solid rgba(145,190,245,.25)!important;border-radius:13px!important;
- background:rgba(1,13,31,.72)!important;color:#fff!important;font:13px/1.8 Arial,sans-serif!important;
-}
-.story-text-sheet .story-text-input::placeholder{color:#819fc2!important}
-.story-mention-row{display:flex!important;gap:8px!important}
-.story-mention-row input{
- flex:1!important;min-width:0!important;height:42px!important;padding:0 12px!important;
- border:1px solid rgba(145,190,245,.28)!important;border-radius:12px!important;
- background:rgba(1,13,31,.72)!important;color:#fff!important;font:12px Arial,sans-serif!important;
-}
-.story-mention-row button{border:0!important;border-radius:12px!important;padding:0 15px!important;background:#1677ff!important;color:#fff!important;font-weight:900!important}
-.story-mention-sheet>small,.story-draw-sheet>small{display:block!important;color:#86a6ca!important;font-size:9px!important;margin-top:8px!important}
-.story-draw-colors{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
-.story-draw-colors>button{width:27px!important;height:27px!important;border:2px solid #ffffff80!important;border-radius:50%!important;background:var(--draw-color)!important;box-shadow:0 0 0 2px #ffffff10!important}
-.story-draw-colors>button[data-draw-color="#ffffff"]{--draw-color:#fff}
-.story-draw-colors>button[data-draw-color="#1683ff"]{--draw-color:#1683ff}
-.story-draw-colors>button[data-draw-color="#ff4fa0"]{--draw-color:#ff4fa0}
-.story-draw-colors>button[data-draw-color="#ffcf45"]{--draw-color:#ffcf45}
-.story-draw-colors>button[data-draw-color="#35d39a"]{--draw-color:#35d39a}
-.story-draw-colors>button[data-draw-color="#111827"]{--draw-color:#111827}
-.story-draw-colors>button.active{outline:2px solid #69baff!important;outline-offset:3px!important}
-.story-draw-colors label{display:flex!important;align-items:center!important;gap:8px!important;color:#abc8e9!important;font-size:10px!important}
-.story-draw-colors input{width:100px!important;accent-color:#268bff!important}
-.story-sticker-sheet{padding:12px 13px 16px!important}
-.story-sticker-grid,.story-interactive-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
-.story-interactive-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.story-sticker-tile{
- min-width:0!important;min-height:67px!important;padding:7px 3px!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
- border:1px solid rgba(190,220,255,.22)!important;border-radius:14px!important;
- background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045))!important;
- color:#eaf4ff!important;font:700 9px Arial,sans-serif!important;
- box-shadow:inset 0 1px rgba(255,255,255,.13),0 5px 12px #0002!important;
-}
-.story-sticker-tile:active{transform:scale(.96)!important;border-color:#4d9dff!important}
-.story-sticker-tile-icon{width:29px!important;height:29px!important;display:grid!important;place-items:center!important;color:#dceeff!important}
-.story-sticker-tile-icon svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
-.story-sticker-tile-icon b{font-size:22px!important}
-.story-sticker-emoji{font-size:24px!important;line-height:1!important}
-.story-sheet-divider{height:1px!important;margin:12px 2px 9px!important;background:rgba(181,211,249,.17)!important}
-.story-sheet-subtitle{font-size:10px!important;font-weight:900!important;color:#a9c9ed!important;margin:0 2px 8px!important}
-.story-interactive-tile{min-height:67px!important;border-color:rgba(67,151,255,.42)!important;background:linear-gradient(145deg,rgba(26,104,197,.36),rgba(7,37,78,.55))!important}
-.story-sticker-settings-modern{margin-top:12px!important;padding:12px!important;border:1px solid rgba(130,182,242,.22)!important;border-radius:14px!important;background:rgba(1,13,31,.65)!important}
-.story-sticker-settings-modern[hidden]{display:none!important}
-.story-sticker-settings-modern textarea,.story-sticker-settings-modern input{
- background:rgba(4,19,42,.9)!important;color:#f4f8ff!important;border-color:rgba(139,185,241,.25)!important;
-}
-.story-sticker-options-modern{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
-.story-sticker-options-modern input{min-height:37px!important;min-width:0!important;border-radius:9px!important;font-size:10px!important}
-.story-sticker-correct-modern{display:flex!important;align-items:center!important;gap:8px!important;color:#c7dcf6!important;font-size:10px!important}
-.story-sticker-correct-modern select{min-height:34px!important;background:#0b2445!important;color:#fff!important}
-.story-emoji-panel .story-emoji-grid{display:none!important}
-.story-decorations-layer{position:absolute!important;inset:0!important;z-index:7!important;pointer-events:none!important}
-.story-decor-chip{
- position:relative!important;display:inline-flex!important;align-items:center!important;gap:6px!important;
- margin:5px!important;padding:8px 12px!important;border:1px solid #ffffff55!important;border-radius:20px!important;
- background:rgba(8,28,60,.78)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;
- backdrop-filter:blur(12px)!important;box-shadow:0 5px 18px #0005!important;
-}
-@media(max-width:520px){
- .story-instagram-shell .story-create-head{flex-basis:60px!important;padding:7px 12px!important}
- .story-instagram-workspace{padding:9px 69px 10px 7px!important}
- .story-instagram-workspace .story-create-canvas{height:min(100%,690px)!important;border-radius:17px!important}
- .story-glass-tools{right:7px!important;width:53px!important;min-width:53px!important;padding:6px 4px!important;gap:7px!important}
- .story-glass-tools .story-tool{width:45px!important;min-height:51px!important;flex-basis:51px!important}
- .story-glass-tools .story-tool-icon{width:27px!important;height:27px!important}
- .story-glass-tools .story-tool-icon svg{width:18px!important;height:18px!important}
- .story-bottom-sheet{left:7px!important;right:7px!important;bottom:8px!important;max-height:47dvh!important;padding:11px!important;border-radius:19px!important}
- .story-sticker-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
- .story-interactive-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
- .story-sticker-tile{min-height:60px!important;font-size:8px!important}
- .story-sticker-tile-icon{width:25px!important;height:25px!important}
- .story-sticker-tile-icon svg{width:21px!important;height:21px!important}
-}
-@media(max-height:620px){
- .story-instagram-workspace{padding-top:5px!important;padding-bottom:5px!important}
- .story-glass-tools{gap:4px!important}
- .story-glass-tools .story-tool{min-height:45px!important;flex-basis:45px!important}
- .story-glass-tools .story-tool-icon{width:24px!important;height:24px!important}
- .story-bottom-sheet{max-height:42dvh!important}
-}
-
-
-/* CAMPUS ONE — advanced movable story elements */
-.story-glass-tools .story-tool{border:1px solid rgba(190,224,255,.34)!important;background:linear-gradient(145deg,rgba(235,246,255,.25),rgba(104,160,229,.08) 48%,rgba(7,27,58,.44))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.32),inset 0 -1px rgba(3,15,37,.22),0 7px 20px rgba(0,0,0,.32)!important;backdrop-filter:blur(24px) saturate(165%)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important}
-.story-glass-tools .story-tool-icon{border:1px solid rgba(218,238,255,.42)!important;background:linear-gradient(145deg,rgba(255,255,255,.29),rgba(78,143,219,.12))!important;box-shadow:inset 0 1px rgba(255,255,255,.28),0 3px 9px #061a3b66!important}
-.story-bottom-sheet{border-color:rgba(147,200,255,.43)!important;box-shadow:0 22px 65px rgba(0,0,0,.56),inset 0 1px rgba(255,255,255,.12)!important}
-.story-create-canvas .story-preview-text,.story-create-canvas .story-preview-sticker,.story-decor-chip{touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;cursor:grab!important}
-.story-create-canvas .story-preview-text{left:50%!important;top:42%!important;right:auto!important;width:86%!important;transform:translate(-50%,-50%)!important;transform-origin:center!important}
-.story-create-canvas .story-preview-sticker{left:50%!important;top:76%!important;right:auto!important;bottom:auto!important;width:84%!important;transform:translate(-50%,-50%)!important;transform-origin:center!important}
-.story-decorations-layer{position:absolute!important;inset:0!important;z-index:8!important;pointer-events:none!important}
-.story-decor-chip{position:absolute!important;left:50%;top:55%;margin:0!important;transform:translate(-50%,-50%)!important;pointer-events:auto!important;white-space:nowrap!important}
-.story-text-format-row{display:grid!important;grid-template-columns:1fr 1fr!important;gap:9px!important;margin:4px 0 9px!important}
-.story-text-format-row label,.story-size-control{display:flex!important;flex-direction:column!important;gap:6px!important;color:#a9c9ed!important;font-size:10px!important;font-weight:800!important}
-.story-text-format-row select{min-width:0!important;height:36px!important;padding:0 9px!important;border:1px solid rgba(145,190,245,.27)!important;border-radius:10px!important;background:#0a2447!important;color:#f4f8ff!important;font:11px Arial,sans-serif!important}
-.story-text-format-row input,.story-size-control input{width:100%!important;accent-color:#288cff!important}
-.story-size-control{margin:10px 0!important}
-.story-mention-suggestions{display:grid!important;gap:5px!important;max-height:155px!important;overflow:auto!important;margin-top:8px!important}
-.story-mention-suggestions[hidden]{display:none!important}
-.story-mention-result{width:100%!important;display:flex!important;align-items:center!important;gap:9px!important;padding:9px 10px!important;border:1px solid rgba(152,198,255,.22)!important;border-radius:11px!important;background:rgba(255,255,255,.075)!important;color:#fff!important;text-align:right!important;font:11px Arial,sans-serif!important}
-.story-mention-result strong{display:block!important;font-size:11px!important}
-.story-mention-result small{display:block!important;margin-top:3px!important;color:#8bb6e6!important;font-size:9px!important;direction:ltr!important;text-align:right!important}
-.story-music-picker{min-height:85px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:7px!important;border:1px dashed rgba(126,187,255,.55)!important;border-radius:15px!important;background:rgba(34,104,180,.13)!important;color:#eff7ff!important;text-align:center!important;cursor:pointer!important}
-.story-music-picker strong{font-size:11px!important}.story-music-picker small,.story-music-note{color:#89add4!important;font-size:9px!important}
-.story-music-name{margin-top:8px!important;color:#cfe4ff!important;font-size:10px!important;text-align:center!important;overflow-wrap:anywhere!important}
-.story-music-sheet audio{width:100%!important;height:36px!important;margin-top:9px!important}
-.story-music-remove{display:block!important;margin:9px auto 0!important;padding:7px 13px!important;border:1px solid #ff9ca7!important;border-radius:10px!important;background:#7d2439!important;color:white!important;font-size:10px!important}
-.story-music-remove[hidden]{display:none!important}
-.story-music-note{display:block!important;margin-top:9px!important;line-height:1.6!important}
-.story-slider-emoji-wrap{margin-top:10px!important}.story-slider-emoji-wrap[hidden]{display:none!important}
-.story-slider-emoji-options{display:flex!important;gap:7px!important;flex-wrap:wrap!important}
-.story-slider-emoji-options button{width:37px!important;height:37px!important;border:1px solid rgba(156,197,247,.28)!important;border-radius:11px!important;background:rgba(255,255,255,.08)!important;font-size:20px!important}
-.story-slider-emoji-options button.active{border-color:#4ea0ff!important;background:#155aa0!important;box-shadow:0 0 0 2px #338bff33!important}
-.story-preview-slider{display:flex!important;align-items:center!important;gap:10px!important;margin-top:10px!important}
-.story-preview-slider-emoji{font-size:22px!important}.story-preview-slider-track{height:8px!important;flex:1!important;border-radius:20px!important;background:#d5e4f7!important;position:relative!important;overflow:visible!important}
-.story-preview-slider-track i{position:absolute!important;top:50%!important;left:50%!important;width:17px!important;height:17px!important;border:3px solid white!important;border-radius:50%!important;background:#267dff!important;transform:translate(-50%,-50%)!important;box-shadow:0 2px 6px #0004!important}
-.story-viewer-decor{position:absolute!important;z-index:4!important;max-width:86%!important;padding:8px 13px!important;border:1px solid #ffffff69!important;border-radius:22px!important;background:rgba(5,24,53,.78)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;backdrop-filter:blur(13px)!important;box-shadow:0 6px 20px #0006!important;white-space:nowrap!important}
-.story-viewer-audio{position:absolute!important;left:6%!important;right:6%!important;bottom:78px!important;z-index:7!important;width:88%!important;height:40px!important;max-width:88%!important;opacity:.96!important}
-.story-viewer-text-overlay{left:50%!important;top:42%!important;right:auto!important;width:86%!important;transform:translate(-50%,-50%)!important;transform-origin:center!important;max-height:55%!important;overflow-wrap:anywhere!important}
-.story-interaction-card{left:50%!important;right:auto!important;top:76%!important;bottom:auto!important;width:84%!important;max-width:84%!important;transform:translate(-50%,-50%)!important;transform-origin:center!important}
-.story-viewer-slider{display:flex!important;align-items:center!important;gap:9px!important;margin:12px 0!important}
-.story-viewer-slider-emoji{font-size:23px!important}.story-viewer-slider input{flex:1!important;min-width:0!important;accent-color:#267dff!important}
-@media(max-width:520px){.story-bottom-sheet{max-height:52dvh!important}.story-sticker-emoji-options button{width:34px!important;height:34px!important}}
-
-
-.story-viewer-music-title{position:absolute!important;left:7%!important;bottom:126px!important;z-index:7!important;max-width:86%!important;padding:5px 11px!important;border:1px solid #ffffff55!important;border-radius:18px!important;background:rgba(5,24,53,.76)!important;color:#f1f8ff!important;font-size:10px!important;font-weight:800!important;backdrop-filter:blur(12px)!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
-.story-music-picker .story-sticker-tile-icon{width:42px!important;height:42px!important;display:grid!important;place-items:center!important;border-radius:13px!important;background:linear-gradient(145deg,#248bff,#124db5)!important;color:#fff!important}
-
-
-.story-location-note{display:block!important;margin:8px 3px 2px!important;color:#8eafd5!important;font-size:9px!important;line-height:1.6!important;text-align:center!important}
-
-
-
-/* Fresh CAMPUS ONE dashboard layout */
-.home-dashboard{display:grid;gap:16px;max-width:900px;margin:0 auto}
-.home-welcome{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:158px;padding:22px 21px;border-radius:25px;background:linear-gradient(125deg,#081d38 0%,#102f55 52%,#174b80 100%);border:1px solid rgba(112,169,232,.24);box-shadow:0 13px 30px rgba(16,43,70,.16);color:#f7fbff}
-.home-welcome:before,.home-welcome:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
-.home-welcome:before{width:230px;height:230px;right:20%;top:-165px;border:1px solid rgba(157,201,255,.16);box-shadow:0 0 0 22px rgba(157,201,255,.025),0 0 0 48px rgba(157,201,255,.02)}
-.home-welcome:after{width:150px;height:150px;left:-78px;bottom:-100px;background:rgba(49,119,196,.18);filter:blur(3px)}
-.home-welcome-copy{position:relative;z-index:1;min-width:0}
-.home-eyebrow,.home-section-kicker{display:block;font-size:9px;letter-spacing:1.55px;font-weight:800;color:#8fbef0}
-.home-welcome h1{font-size:clamp(21px,4vw,28px);line-height:1.35;margin:10px 0 5px;color:#fff;font-weight:900}
-.home-welcome p{font-size:12px;line-height:1.8;color:#c4d8ef;max-width:440px}
-.home-account-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-.home-role,.home-verified{display:inline-flex;align-items:center;gap:5px;min-height:25px;padding:4px 9px;border-radius:30px;font-size:10px;font-weight:700;background:rgba(255,255,255,.09);border:1px solid rgba(195,220,250,.16);color:#e8f3ff}
-.home-verified{background:rgba(37,99,235,.23);color:#d7e9ff;border-color:rgba(124,177,255,.35)}
-.home-verified svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.home-welcome-symbol{position:relative;flex:0 0 106px;width:106px;height:106px;display:grid;place-items:center;color:#c5e3ff}
-.home-welcome-symbol>svg{position:relative;z-index:2;width:66px;height:66px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.2))}
-.home-orbit{position:absolute;inset:5px;border:1px solid rgba(179,214,255,.22);border-radius:28px;transform:rotate(30deg)}
-.home-orbit-two{inset:16px;border-color:rgba(179,214,255,.15);transform:rotate(60deg)}
-.home-toolbar{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(155px,.8fr);gap:10px}
-.home-search,.home-wilaya{min-width:0;height:49px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:16px;background:#fff;border:1px solid #e4ebf4;box-shadow:0 5px 15px rgba(16,43,70,.045)}
-.home-search svg,.home-wilaya svg{width:19px;height:19px;flex:0 0 auto;color:#52769d}
-.home-search input,.home-wilaya select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#173653;font:13px Arial,sans-serif}
-.home-search input::placeholder{color:#93a2b5}
-.home-wilaya{position:relative}
-.home-wilaya select{appearance:none;padding:0 2px 0 16px;cursor:pointer}
-.home-select-arrow{position:absolute;left:12px;top:12px;color:#6885a6;pointer-events:none}
-.home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.home-shortcut{position:relative;min-width:0;min-height:82px;padding:12px 11px;display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef6ff;border-radius:18px;background:linear-gradient(145deg,#153c67,#0c2848);border:1px solid rgba(88,145,206,.26);box-shadow:0 7px 18px rgba(16,43,70,.095);transition:transform .2s,border-color .2s,box-shadow .2s}
-.home-shortcut:active{transform:scale(.975)}
-.home-shortcut>span:not(.home-shortcut-icon):not(.home-shortcut-count):not(.home-shortcut-arrow){min-width:0;display:grid;gap:4px}
-.home-shortcut strong{font-size:12px;color:#fff}
-.home-shortcut small{font-size:9px;color:#b5cbe5;white-space:nowrap}
-.home-shortcut-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055));border:1px solid rgba(214,233,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.1);backdrop-filter:blur(12px);color:#d9edff}
-.home-shortcut-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.home-shortcut-arrow{margin-right:auto;color:#8fb7e1;font-size:16px}
-.home-shortcut-count{position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border-radius:20px;background:#2563eb;color:white;font-size:9px}
-.home-stories{margin:0}
-.home-stories .stories-heading{align-items:center}
-.home-stories .stories-heading h2{font-size:15px;color:#f5f9ff}
-.home-stories .stories-heading>div{display:grid;gap:4px}
-.home-stories-subtitle{font-size:10px;color:#a9c2df}
-.home-stories-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(181,214,249,.2);font-size:10px;font-weight:800;color:#d7eaff}
-.home-region-panel{padding:16px 14px 13px;border-radius:22px;background:linear-gradient(145deg,#0a2a4d,#102f53 70%,#123b66);border:1px solid rgba(76,139,205,.38);box-shadow:0 9px 22px rgba(16,43,70,.13)}
-.home-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
-.home-section-heading h2{margin:5px 0 4px;font-size:16px;color:#f5f9ff}
-.home-section-heading p{font-size:10px;color:#b5cce5}
-.home-section-symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(190,220,255,.17);color:#cae4ff}
-.home-section-symbol svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.home-region-panel .wilaya-strip{margin-top:4px}
-.home-feed{margin-top:2px}
-.home-feed-header{align-items:center}
-.home-feed-header .section-title{margin-top:5px}
-.home-feed-actions{display:flex;align-items:center;gap:8px}
-.home-refresh-button{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;border:1px solid #dce7f3;background:#fff;color:#24547f;cursor:pointer}
-.home-refresh-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.home-events{display:flex;align-items:center;gap:13px}
-.home-event-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(183,216,250,.18);color:#d9ebff}
-.home-event-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.home-events h3{margin:5px 0 5px}
-.home-admin-panel{padding:17px;border-radius:18px;background:#fff;border:1px solid #dce8f6;box-shadow:0 6px 18px rgba(16,43,70,.06)}
-.home-admin-panel h2{font-size:16px;color:#173a5c;margin:6px 0}
-.home-admin-panel p{font-size:12px;color:#6c7f95;margin-bottom:9px}
-.home-initial-loading{min-height:220px;display:grid;place-content:center;justify-items:center;gap:10px;color:#31516f}
-.home-initial-loading strong{font-size:14px}
-.home-initial-loading small{font-size:11px;color:#8495a8}
-.home-loader{width:29px;height:29px;border-radius:50%;border:3px solid #d9e7f6;border-top-color:#2563eb;animation:home-spin .8s linear infinite}
-@keyframes home-spin{to{transform:rotate(360deg)}}
-@media(max-width:620px){
- .home-dashboard{gap:13px}
- .home-welcome{min-height:142px;padding:18px 15px;border-radius:21px}
- .home-welcome-symbol{flex-basis:76px;width:76px;height:76px}
- .home-welcome-symbol>svg{width:52px;height:52px}
- .home-eyebrow{font-size:8px;letter-spacing:1px}
- .home-welcome h1{font-size:21px}
- .home-welcome p{font-size:11px}
- .home-toolbar{grid-template-columns:1fr;gap:8px}
- .home-search,.home-wilaya{height:45px;border-radius:14px}
- .home-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .home-shortcut{min-height:70px;padding:9px}
- .home-shortcut-icon{width:34px;height:34px;flex-basis:34px}
- .home-shortcut strong{font-size:11px}
- .home-shortcut small{font-size:9px}
- .home-region-panel{padding:13px 10px 11px}
- .home-section-heading h2{font-size:15px}
- .home-events{align-items:flex-start}
-}
-@media(max-width:360px){
- .home-welcome-symbol{display:none}
- .home-shortcut{gap:8px}
- .home-shortcut-icon{width:31px;height:31px;flex-basis:31px}
- .home-shortcut small{font-size:8px}
-}
-
-
-/* CAMPUS ONE — rebuilt dashboard, preserving the existing data/actions */
-.dash-home{max-width:980px;margin:0 auto;display:grid;gap:17px;padding-bottom:18px}
-.dash-home *{box-sizing:border-box}
-.dash-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:174px;padding:24px 23px;border-radius:25px;background:linear-gradient(125deg,#071b35 0%,#102f55 55%,#17609a 100%);border:1px solid rgba(133,190,245,.25);box-shadow:0 15px 34px rgba(10,38,70,.18);color:#f7fbff}
-.dash-hero:before,.dash-hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
-.dash-hero:before{width:260px;height:260px;right:19%;top:-190px;border:1px solid rgba(196,225,255,.17);box-shadow:0 0 0 24px rgba(196,225,255,.025),0 0 0 52px rgba(196,225,255,.018)}
-.dash-hero:after{width:180px;height:180px;left:-90px;bottom:-130px;background:rgba(60,145,220,.2);filter:blur(4px)}
-.dash-hero-copy{position:relative;z-index:1;min-width:0}
-.dash-eyebrow,.dash-kicker{display:block;color:#8fc4f7;font-size:9px;font-weight:800;letter-spacing:1.35px}
-.dash-eyebrow i{display:inline-block;width:4px;height:4px;margin:0 5px 2px;border-radius:50%;background:#56b8ff}
-.dash-hero h1{margin:11px 0 6px;color:#fff;font-size:clamp(22px,4vw,29px);font-weight:900;line-height:1.35}
-.dash-hero p{max-width:500px;color:#c5d9ee;font-size:12px;line-height:1.9}
-.dash-account-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}
-.dash-role,.dash-verified,.dash-university{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:5px 10px;border-radius:30px;background:rgba(255,255,255,.09);border:1px solid rgba(209,231,255,.17);color:#eaf4ff;font-size:10px;font-weight:700}
-.dash-verified{background:rgba(37,99,235,.25);border-color:rgba(129,184,255,.34)}
-.dash-verified svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5}
-.dash-hero-art{position:relative;flex:0 0 108px;width:108px;height:108px;display:grid;place-items:center;color:#c4e3ff}
-.dash-hero-art>svg{position:relative;z-index:1;width:74px;height:74px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.2))}
-.dash-orbit{position:absolute;inset:8px;border:1px solid rgba(190,221,255,.2);border-radius:29px;transform:rotate(30deg)}
-.dash-orbit-b{inset:17px;border-radius:23px;transform:rotate(60deg);border-color:rgba(190,221,255,.13)}
-.dash-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:10px}
-.dash-search,.dash-wilaya{height:51px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border:1px solid #dfe8f3;border-radius:16px;box-shadow:0 5px 15px rgba(16,43,70,.045);color:#62809f}
-.dash-search>svg,.dash-wilaya>svg{width:19px;height:19px;flex:0 0 19px}
-.dash-search input,.dash-wilaya select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#183754;font:12px Arial,sans-serif}
-.dash-search input::placeholder{color:#91a2b5}
-.dash-wilaya{position:relative}
-.dash-wilaya select{appearance:none;cursor:pointer;padding:8px 0}
-.dash-chevron{font-size:18px;color:#6b8cac;pointer-events:none}
-.dash-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.dash-shortcut{position:relative;min-width:0;min-height:83px;display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:18px;background:linear-gradient(145deg,#153c67,#0c2848);border:1px solid rgba(95,154,216,.27);box-shadow:0 8px 18px rgba(16,43,70,.09);color:#f3f8ff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
-.dash-shortcut:active{transform:scale(.975)}
-.dash-shortcut-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.055));border:1px solid rgba(214,233,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.12);backdrop-filter:blur(12px);color:#d9edff}
-.dash-shortcut-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dash-shortcut-copy{min-width:0;display:grid;gap:5px}
-.dash-shortcut-copy strong{font-size:11px;color:#fff;white-space:nowrap}
-.dash-shortcut-copy small{font-size:9px;color:#b8cde4;line-height:1.4}
-.dash-arrow{margin-right:auto;color:#8eb8e5;font-size:15px}
-.dash-shortcut-count{position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#ef4444;color:#fff;font-size:9px;font-weight:800;text-align:center;line-height:17px}
-.dash-regions{padding:17px 16px 15px;border-radius:22px;background:linear-gradient(145deg,#092748,#12395f 72%,#15466f);border:1px solid rgba(87,151,213,.34);box-shadow:0 10px 24px rgba(16,43,70,.12)}
-.dash-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
-.dash-section-head h2{margin:6px 0 4px;color:#f6faff;font-size:17px;font-weight:850}
-.dash-section-head p{color:#b4cbe3;font-size:10px;line-height:1.6}
-.dash-section-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(190,220,255,.17);color:#d4eaff}
-.dash-section-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dash-wilaya-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.dash-wilaya-card{min-width:0;min-height:94px;padding:10px 7px;display:grid;justify-items:center;align-content:center;gap:4px;border:1px solid rgba(192,221,250,.15);border-radius:15px;background:rgba(255,255,255,.065);color:#eaf4ff;cursor:pointer;transition:.2s}
-.dash-wilaya-card.selected{background:rgba(37,99,235,.34);border-color:#72b6ff;box-shadow:0 0 0 2px rgba(75,150,240,.12)}
-.dash-wilaya-card:active{transform:scale(.97)}
-.dash-city-art{width:47px;height:36px;display:grid;place-items:center;color:#b9ddff}
-.dash-city-art svg{width:46px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.dash-wilaya-card strong{font-size:10px;color:#fff}
-.dash-wilaya-card small{font-size:8px;color:#a9c5e1}
-.dash-feed{min-width:0;padding:16px 14px 14px;border:1px solid #e0e9f3;border-radius:21px;background:#fff;box-shadow:0 7px 22px rgba(16,43,70,.055);scroll-margin-top:85px}
-.dash-feed-head{margin-bottom:13px}
-.dash-feed-head h2{font-size:18px;color:#173a5c}
-.dash-feed-head h2 span{font-size:15px}
-.dash-feed-head p{color:#8495a8}
-.dash-feed-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.dash-feed-tools button{width:36px;height:36px;display:grid;place-items:center;border:1px solid #dce7f3;border-radius:12px;background:#f8fbff;color:#24547f;cursor:pointer}
-.dash-feed-tools button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dash-feed-tools a,.dash-admin a{color:#2563eb;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}
-#postsFeed{display:grid;gap:12px}
-.dash-events{display:flex;align-items:center;gap:13px;padding:17px;border-radius:19px;background:linear-gradient(130deg,#0b2b4d,#123d66);border:1px solid rgba(92,157,219,.28);box-shadow:0 8px 20px rgba(16,43,70,.09)}
-.dash-event-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(205,229,255,.16);color:#d6eaff}
-.dash-event-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.dash-events h2{margin:5px 0;color:#f4f9ff;font-size:14px}
-.dash-events p{color:#b9cee4;font-size:10px;line-height:1.7}
-.dash-admin{padding:17px;border:1px solid #dce8f6;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(16,43,70,.06)}
-.dash-admin h2{margin:6px 0;color:#173a5c;font-size:16px}
-.dash-admin p{margin-bottom:9px;color:#6c7f95;font-size:12px}
-#storyComposeModal,#storyViewer,.stories-section{display:none!important}
-@media(max-width:700px){.dash-home{gap:13px}.dash-hero{min-height:150px;padding:19px 16px;border-radius:22px}.dash-hero-art{flex-basis:82px;width:82px;height:82px}.dash-hero-art>svg{width:60px;height:60px}.dash-toolbar{grid-template-columns:1fr;gap:8px}.dash-search,.dash-wilaya{height:47px}.dash-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dash-shortcut{min-height:72px;padding:9px}.dash-shortcut-icon{width:35px;height:35px;flex-basis:35px}.dash-shortcut-copy strong{font-size:10px}.dash-shortcut-copy small{font-size:8px}.dash-regions{padding:14px 11px}.dash-wilaya-grid{gap:7px}.dash-wilaya-card{min-height:86px}.dash-feed{padding:14px 10px}.dash-feed-head h2{font-size:16px}}
-@media(max-width:380px){.dash-hero-art{display:none}.dash-hero h1{font-size:21px}.dash-wilaya-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-wilaya-card{min-height:80px}.dash-section-head h2{font-size:15px}.dash-feed-tools{gap:5px}.dash-feed-tools a{font-size:10px}}
-
 </style>
- <link rel="stylesheet" href="./campus-ui.css">
 </head>
 
 <body>
@@ -1075,13 +612,12 @@ header{
   <a href="messages.html">الرسائل</a>
   <a href="notifications.html">الإشعارات</a>
   <a href="admin.html" id="adminMenuLink" hidden>لوحة الإدارة</a>
-  <a href="admin.html" id="adminModeBackLink" hidden>العودة إلى وضع الإدارة</a>
   <button id="logoutBtn" type="button">تسجيل الخروج</button>
  </div>
 </header>
 
 <main class="container" id="mainContent">
- <div class="home-initial-loading"><span class="home-loader"></span><strong>نحضّر مساحتك الجامعية</strong><small>نحمّل أحدث ما يهمّك في CAMPUS ONE</small></div>
+ <div class="loading">جارٍ تحميل حسابك...</div>
 </main>
 
 <!-- نافذة إنشاء منشور من الشريط السفلي -->
@@ -1103,137 +639,35 @@ header{
  </section>
 </div>
 
-<!-- CAMPUS ONE STORY CREATOR — Instagram-style photo-first editor -->
-<div class="story-modal story-create-modal" id="storyComposeModal">
+<!-- نافذة إنشاء قصة -->
+<div class="story-modal" id="storyComposeModal">
  <div class="story-modal-backdrop" data-close-compose></div>
- <section class="story-compose story-create-shell story-instagram-shell" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle">
-  <div class="story-create-head">
-   <button class="story-close story-create-close" type="button" data-close-compose aria-label="إغلاق">×</button>
-   <div class="story-create-brand"><strong id="storyComposerTitle">قصتك</strong><small>CAMPUS ONE</small></div>
-   <button class="story-publish-rail" type="button" id="publishStoryBtn"><span>نشر</span><svg viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8zM7 12h13"/></svg></button>
+ <section class="story-compose">
+  <div class="story-compose-head">
+   <h3>إضافة قصة جديدة</h3>
+   <button class="story-close" type="button" data-close-compose>×</button>
   </div>
-
-  <div class="story-create-workspace story-instagram-workspace">
-   <div class="story-canvas-column">
-    <div class="story-live-preview story-create-canvas" id="storyLivePreview" data-mode="image">
-     <div class="story-preview-image" id="storyPreviewImage" hidden></div>
-     <canvas class="story-draw-canvas" id="storyDrawCanvas" aria-label="مساحة الرسم"></canvas>
-     <div class="story-canvas-shade"></div>
-     <div class="story-canvas-top"><span class="story-canvas-avatar">C</span><div><strong>CAMPUS ONE</strong><small>قصتك · الآن</small></div></div>
-     <div class="story-preview-text" id="storyPreviewText" hidden></div>
-     <div class="story-preview-sticker" id="storyPreviewSticker" hidden></div>
-     <div class="story-decorations-layer" id="storyDecorationsLayer"></div>
-     <div class="story-canvas-bottom"><span>معاينة القصة</span><span class="story-canvas-live-dot"></span></div>
-    </div>
-   </div>
-
-   <aside class="story-tool-rail story-glass-tools" aria-label="أدوات القصة">
-    <button class="story-tool" type="button" data-story-action="text" aria-label="نص">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg></span><span>Text</span>
-    </button>
-    <button class="story-tool" type="button" id="storyEmojiToggleBtn" data-story-action="stickers" aria-expanded="false" aria-label="الملصقات">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 15s1.5 2 4 2 4-2 4-2M16 3v5h5"/></svg></span><span>Stickers</span>
-    </button>
-    <button class="story-tool" type="button" data-story-action="mention" aria-label="Mention">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 12v2a2 2 0 0 0 4 0v-2a8 8 0 1 0-3 6"/></svg></span><span>Mention</span>
-    </button>
-    <button class="story-tool" type="button" data-story-action="draw" aria-pressed="false" aria-label="رسم">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="m4 16 10-10 4 4L8 20H4zM13 7l4 4M4 20h16"/></svg></span><span>Draw</span>
-    </button>
-    <button class="story-tool" type="button" data-story-action="save" aria-label="حفظ">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></span><span>Save</span>
-    </button>
-   </aside>
-
-   <section class="story-bottom-sheet story-text-sheet" id="storyTextPanel" hidden>
-    <div class="story-sheet-heading"><strong>إضافة نص</strong><button type="button" data-close-story-panel>×</button></div>
-    <div class="story-text-counter" id="storyTextCounter">0 / 500</div>
-    <div class="story-text-format-row">
-     <label>الخط <select id="storyTextFont"><option value="Arial">كلاسيكي</option><option value="Georgia">Serif</option><option value="Trebuchet MS">حديث</option><option value="Courier New">آلة كاتبة</option><option value="cursive">يدوي</option></select></label>
-     <label>حجم الخط <input id="storyTextFontSize" type="range" min="16" max="58" value="28"></label>
-    </div>
-    <label class="story-size-control">تكبير / تصغير العنصر<input id="storyElementScale" type="range" min="60" max="180" value="100"></label>
-    <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="اكتب شيئاً..."></textarea>
-    <div id="storyMentionSuggestions" class="story-mention-suggestions" hidden></div>
-   </section>
-
-   <section class="story-bottom-sheet story-mention-sheet" id="storyMentionPanel" hidden>
-    <div class="story-sheet-heading"><strong>الإشارة إلى حساب</strong><button type="button" data-close-story-panel>×</button></div>
-    <div class="story-mention-row"><input id="storyMentionInput" type="text" maxlength="40" autocomplete="off" placeholder="اكتب أول أحرف اليوزر"><button id="storyAddMentionBtn" type="button">إضافة</button></div>
-    <div id="storyMentionToolSuggestions" class="story-mention-suggestions" hidden></div>
-    <small>اختر الحساب من الاقتراحات لإضافته إلى القصة.</small>
-   </section>
-
-   <section class="story-bottom-sheet story-music-sheet" id="storyMusicPanel" hidden>
-    <div class="story-sheet-heading"><strong>إضافة موسيقى</strong><button type="button" data-close-story-panel>×</button></div>
-    <label class="story-music-picker" for="storyMusicInput"><strong>اختر ملفاً صوتياً من الهاتف</strong><small>MP3 · M4A · WAV · OGG · حتى 10 MB</small></label>
-    <div id="storyMusicFileName" class="story-music-name">لم يتم اختيار موسيقى</div>
-    <audio id="storyMusicPreview" controls preload="none" hidden></audio>
-    <button id="storyMusicRemoveBtn" class="story-music-remove" type="button" hidden>إزالة الموسيقى</button>
-    <small class="story-music-note">استعمل مقطعاً تملك حق مشاركته أو موسيقى مرخّصة.</small>
-   </section>
-
-   <section class="story-bottom-sheet story-draw-sheet" id="storyDrawPanel" hidden>
-    <div class="story-sheet-heading"><strong>أدوات الرسم</strong><button type="button" id="storyClearDrawBtn">مسح الرسم</button><button type="button" data-close-story-panel>×</button></div>
-    <div class="story-draw-colors">
-     <button type="button" data-draw-color="#ffffff" class="active" aria-label="أبيض"></button>
-     <button type="button" data-draw-color="#1683ff" aria-label="أزرق"></button>
-     <button type="button" data-draw-color="#ff4fa0" aria-label="وردي"></button>
-     <button type="button" data-draw-color="#ffcf45" aria-label="أصفر"></button>
-     <button type="button" data-draw-color="#35d39a" aria-label="أخضر"></button>
-     <button type="button" data-draw-color="#111827" aria-label="أسود"></button>
-     <label>الحجم <input id="storyDrawSize" type="range" min="2" max="16" value="5"></label>
-    </div>
-    <small>ارسم بإصبعك فوق الصورة.</small>
-   </section>
-
-   <section class="story-bottom-sheet story-emoji-panel story-sticker-sheet" id="storyEmojiPanel" hidden>
-    <div class="story-sheet-grabber"></div>
-    <div class="story-sheet-heading"><strong>الملصقات</strong><button type="button" id="storyCloseEmojiBtn">×</button></div>
-    <div class="story-sticker-grid">
-     <button type="button" class="story-sticker-tile" data-story-decor="location"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>الموقع</span></button>
-     <button type="button" class="story-sticker-tile" data-story-decor="mention"><span class="story-sticker-tile-icon"><b>@</b></span><span>Mention</span></button>
-     <button type="button" class="story-sticker-tile" data-story-decor="music"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span>موسيقى</span></button>
-     <button type="button" class="story-sticker-tile" data-story-decor="hashtag"><span class="story-sticker-tile-icon"><b>#</b></span><span>هاشتاغ</span></button>
-     <button type="button" class="story-sticker-tile" data-story-decor="date"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>التاريخ</span></button>
-     <button type="button" class="story-sticker-tile" data-story-emoji="❤️"><span class="story-sticker-emoji">❤️</span><span>قلب</span></button>
-     <button type="button" class="story-sticker-tile" data-story-emoji="🔥"><span class="story-sticker-emoji">🔥</span><span>نار</span></button>
-     <button type="button" class="story-sticker-tile" data-story-emoji="😂"><span class="story-sticker-emoji">😂</span><span>ضحك</span></button>
-     <button type="button" class="story-sticker-tile" data-story-emoji="✨"><span class="story-sticker-emoji">✨</span><span>لمعان</span></button>
-    </div>
-    <small class="story-location-note">يُعرض اسم المدينة أو المنطقة فقط، ولا تُنشر إحداثيات الهاتف أو عنوانه الدقيق. بيانات الخريطة © OpenStreetMap contributors.</small>
-    <label class="story-size-control">حجم العنصر المحدد<input id="storyDecorationScale" type="range" min="60" max="180" value="100"></label>
-    <div class="story-sheet-divider"></div>
-    <div class="story-sheet-subtitle">ملصقات تفاعلية</div>
-    <div class="story-interactive-grid">
-     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="poll"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7"/></svg></span><span>تصويت</span></button>
-     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="question"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.7 2.7 0 1 1 4.6 1.9c-1.2 1.1-2.1 1.4-2.1 3.1M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span>سؤال</span></button>
-     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="quiz"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg></span><span>اختيار</span></button>
-     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="slider"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 8v8m10-8v8"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>مقياس</span></button>
-    </div>
-    <div class="story-setting-panel story-sticker-settings-modern" id="storyStickerEditorBody" hidden>
-     <select id="storyStickerType" hidden><option value="none">بدون</option><option value="poll">تصويت</option><option value="question">سؤال</option><option value="quiz">اختيار</option><option value="slider">مقياس</option></select>
-     <div class="story-setting-heading"><strong id="storyStickerPanelTitle">ملصق تفاعلي</strong><button type="button" id="storyRemoveStickerBtn">إزالة</button></div>
-     <label class="story-modern-label" for="storyStickerPrompt" id="storyStickerPromptLabel">اكتب السؤال</label>
-     <textarea id="storyStickerPrompt" maxlength="140" placeholder="اكتب السؤال الذي سيظهر في قصتك"></textarea>
-     <div id="storyStickerOptionsPanel" class="story-sticker-options story-sticker-options-modern" hidden>
-      <input id="storyStickerOption1" maxlength="60" placeholder="الخيار الأول">
-      <input id="storyStickerOption2" maxlength="60" placeholder="الخيار الثاني">
-      <input id="storyStickerOption3" maxlength="60" placeholder="الخيار الثالث · اختياري">
-      <input id="storyStickerOption4" maxlength="60" placeholder="الخيار الرابع · اختياري">
-     </div>
-     <label id="storyStickerCorrectWrap" class="story-sticker-correct story-sticker-correct-modern" hidden><span>الإجابة الصحيحة</span><select id="storyStickerCorrectOption"><option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option><option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option></select></label>
-     <div id="storySliderEmojiWrap" class="story-slider-emoji-wrap" hidden><span class="story-modern-label">إيموجي المقياس</span>
-      <div class="story-slider-emoji-options"><button type="button" data-story-slider-emoji="😍" class="active">😍</button><button type="button" data-story-slider-emoji="🔥">🔥</button><button type="button" data-story-slider-emoji="❤️">❤️</button><button type="button" data-story-slider-emoji="😂">😂</button><button type="button" data-story-slider-emoji="😎">😎</button><button type="button" data-story-slider-emoji="💙">💙</button></div>
-     </div>
-     <label class="story-size-control">حجم الملصق<input id="storyStickerScale" type="range" min="65" max="160" value="100"></label>
-     <p class="story-sticker-help">اسحب الملصق لتحريك موضعه واستعمل الحجم لتكبيره أو تصغيره.</p>
-    </div>
-   </section>
-
+  <div class="story-type-tabs">
+   <button class="story-type-btn active" type="button" data-story-type="text">قصة نصية</button>
+   <button class="story-type-btn" type="button" data-story-type="image">قصة بصورة</button>
+  </div>
+  <div id="storyTextPanel">
+   <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="ماذا تريد أن تشارك مع الطلبة؟"></textarea>
+  </div>
+  <div id="storyImagePanel" hidden>
+   <label class="story-file-label" for="storyImageInput">
+    <span>
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
+     </svg>
+     <div>اضغط لاختيار صورة للقصة</div>
+    </span>
+   </label>
    <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
-   <input id="storyMusicInput" class="story-file-input" type="file" accept="audio/*">
+   <div class="story-file-name" id="storyFileName">لم يتم اختيار صورة</div>
   </div>
+  <button class="story-submit" id="publishStoryBtn" type="button">نشر القصة</button>
+  <p class="story-hint">ستبقى القصة متاحة لمدة 24 ساعة، ويمكنك حذفها في أي وقت.</p>
  </section>
 </div>
 
@@ -1251,7 +685,6 @@ header{
    <button class="story-viewer-close" type="button" data-close-viewer>×</button>
   </div>
   <div class="story-viewer-content" id="storyViewerContent"></div>
-  <div class="story-interaction-card" id="storyInteraction" hidden></div>
   <div class="story-nav-area">
    <button class="story-nav-side" type="button" id="storyPrev" aria-label="القصة السابقة"></button>
    <button class="story-nav-side" type="button" id="storyNext" aria-label="القصة التالية"></button>
@@ -1267,24 +700,26 @@ header{
 
 <nav class="bottom-nav" aria-label="التنقل الرئيسي">
  <a class="active" href="dashboard.html" data-page="dashboard" aria-label="الرئيسية">
-  <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span class="nav-label">الرئيسية</span>
+  <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span>
  </a>
  <a href="community.html" data-page="community" aria-label="المجتمع">
-  <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg><span class="nav-label">المجتمع</span>
+  <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg><span>المجتمع</span>
  </a>
  <a href="search.html" data-page="search" aria-label="البحث">
-  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><span class="nav-label">البحث</span>
+  <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg><span>البحث</span>
  </a>
- <button class="nav-create" id="addPostNavBtn" type="button" data-page="create" aria-label="إضافة منشور"><span class="nav-create-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="nav-label">إضافة منشور</span></button>
+ <button class="nav-create" id="addPostNavBtn" type="button" data-page="create" aria-label="إضافة منشور">
+  <span class="plus-circle"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>إضافة منشور</span>
+ </button>
  <a href="messages.html" data-page="messages" aria-label="الرسائل">
-  <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v10a2.5 2.5 0 0 1-2.5 2.5H9l-5 3v-15.5Z"/><path d="m5 5 7 6 7-6"/></svg></span><span class="nav-label">الرسائل</span>
+  <svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 4z"/></svg><span>الرسائل</span>
  </a>
  <a href="notifications.html" data-page="notifications" aria-label="الإشعارات">
   <svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
-  <span class="nav-label">الإشعارات</span><span id="navNotificationCount" class="nav-badge hidden">0</span>
+  <span>الإشعارات</span><span id="navNotificationCount" class="nav-badge hidden">0</span>
  </a>
  <a href="student.html" data-page="student" aria-label="حسابي">
-  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="nav-label">حسابي</span>
+  <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>حسابي</span>
  </a>
 </nav>
 
@@ -1311,23 +746,8 @@ let storiesGroups = [];
 let storyFlatList = [];
 let currentStoryIndex = 0;
 let storyType = 'text';
-let storyPreviewObjectUrl = null;
 let storyImageSignedUrls = new Map();
 let storyViewsInProgress = new Set();
-let storyAdvanceTimer = null;
-let storyDrawEnabled = false;
-let storyDrawColor = '#ffffff';
-let storyDrawWidth = 5;
-let storyHasDrawing = false;
-let storyDecorations = [];
-let storyTextStyle = {x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
-let storyStickerStyle = {x:50,y:76,scale:1};
-let storySliderEmoji = '😍';
-let storyMusicObjectUrl = null;
-let storyMentionSearchTimer = null;
-let storyMentionSearchSequence = 0;
-let selectedStoryDecorationId = null;
-let storyLocationCache = null;
 
 const iconPaths = {
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -1340,7 +760,6 @@ const iconPaths = {
  repost:'<path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
  share:'<path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4z"/>',
  bookmark:'<path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4z"/>',
- edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>' ,
  pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
  megaphone:'<path d="m3 11 18-5v12L3 13z"/><path d="M11 14v6H7l-2-7"/>'
 };
@@ -1432,577 +851,99 @@ function subscribeToNotifications(){
    STORIES: تحميل وعرض القصص
 ========================= */
 
-function openStoryImagePicker(){
- const input=document.getElementById('storyImageInput');
- if(!input)return;
- input.value='';
- input.click();
-}
-
-function openStoryComposer(selectedFile){
- if(!selectedFile)return;
- if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
- if(storyMusicObjectUrl){URL.revokeObjectURL(storyMusicObjectUrl);storyMusicObjectUrl=null;}
- storyPreviewObjectUrl=URL.createObjectURL(selectedFile);
+function openStoryComposer(){
  document.getElementById('storyComposeModal').classList.add('show');
  document.body.classList.add('modal-open');
  document.getElementById('storyTextInput').value='';
- document.getElementById('storyStickerType').value='none';
- document.getElementById('storyStickerPrompt').value='';
- ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
- document.getElementById('storyStickerCorrectOption').value='0';
- document.getElementById('storyTextCounter').textContent='0 / 500';
- document.getElementById('storyTextFont').value='Arial';
- document.getElementById('storyTextFontSize').value='28';
- document.getElementById('storyElementScale').value='100';
- document.getElementById('storyStickerScale').value='100';
- document.getElementById('storyDecorationScale').value='100';
- document.getElementById('storyMusicInput').value='';
- const musicPlayer=document.getElementById('storyMusicPreview');
- musicPlayer.pause();musicPlayer.removeAttribute('src');musicPlayer.load();musicPlayer.hidden=true;
- document.getElementById('storyMusicFileName').textContent='لم يتم اختيار موسيقى';
- document.getElementById('storyMusicRemoveBtn').hidden=true;
- document.getElementById('storyMentionInput').value='';
- document.getElementById('storyMentionSuggestions').hidden=true;
- document.getElementById('storyMentionToolSuggestions').hidden=true;
- storyTextStyle={x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
- storyStickerStyle={x:50,y:76,scale:1};
- storySliderEmoji='😍';
- storyDecorations=[];
- selectedStoryDecorationId=null;
- storyHasDrawing=false;storyDrawEnabled=false;
- closeStoryPanels();
- document.querySelectorAll('[data-story-action]').forEach(button=>button.classList.remove('active'));
- document.querySelectorAll('[data-story-slider-emoji]').forEach(button=>button.classList.toggle('active',button.dataset.storySliderEmoji===storySliderEmoji));
- const drawCanvas=document.getElementById('storyDrawCanvas');
- if(drawCanvas){drawCanvas.classList.remove('drawing');const ctx=drawCanvas.getContext('2d');ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);}
- document.getElementById('storyPreviewImage').hidden=false;
- syncStoryStickerControls();
- updateStoryPreview();
- requestAnimationFrame(resizeStoryDrawCanvas);
+ document.getElementById('storyImageInput').value='';
+ document.getElementById('storyFileName').textContent='لم يتم اختيار صورة';
+ setStoryType('text');
 }
 
 function closeStoryComposer(){
  document.getElementById('storyComposeModal').classList.remove('show');
  document.body.classList.remove('modal-open');
- if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
- if(storyMusicObjectUrl){URL.revokeObjectURL(storyMusicObjectUrl);storyMusicObjectUrl=null;}
- const musicPlayer=document.getElementById('storyMusicPreview');
- musicPlayer.pause();musicPlayer.removeAttribute('src');musicPlayer.load();musicPlayer.hidden=true;
- document.getElementById('storyImageInput').value='';
- document.getElementById('storyMusicInput').value='';
- document.getElementById('storyPreviewImage').hidden=true;
- document.getElementById('storyDrawCanvas').classList.remove('drawing');
- storyDecorations=[];storyHasDrawing=false;storyDrawEnabled=false;
- closeStoryPanels();
-}
-
-function insertStoryText(value){
- const field=document.getElementById('storyTextInput');
- const start=field.selectionStart??field.value.length;
- const end=field.selectionEnd??field.value.length;
- field.value=field.value.slice(0,start)+value+field.value.slice(end);
- field.focus();
- const position=start+value.length;
- field.setSelectionRange(position,position);
- document.getElementById('storyTextCounter').textContent=field.value.length+' / 500';
- updateStoryPreview();
-}
-
-function resizeStoryDrawCanvas(){
- const canvas=document.getElementById('storyDrawCanvas');
- const preview=document.getElementById('storyLivePreview');
- if(!canvas||!preview)return;
- const rect=preview.getBoundingClientRect();
- if(!rect.width||!rect.height)return;
- const ratio=window.devicePixelRatio||1;
- canvas.width=Math.round(rect.width*ratio);
- canvas.height=Math.round(rect.height*ratio);
- const ctx=canvas.getContext('2d');
- ctx.setTransform(ratio,0,0,ratio,0,0);
-}
-
-async function buildStoryUploadFile(file){
- if(!file||!storyHasDrawing)return file;
- const tempUrl=URL.createObjectURL(file);
- try{
-  const image=new Image();
-  image.src=tempUrl;
-  await image.decode();
-  const canvas=document.createElement('canvas');
-  canvas.width=1080;canvas.height=1920;
-  const ctx=canvas.getContext('2d');
-  const scale=Math.max(canvas.width/image.naturalWidth,canvas.height/image.naturalHeight);
-  const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
-  ctx.drawImage(image,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
-  ctx.drawImage(document.getElementById('storyDrawCanvas'),0,0,canvas.width,canvas.height);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
-  if(!blob)throw new Error('تعذر تجهيز الصورة المرسومة.');
-  if(blob.size>5*1024*1024)throw new Error('الصورة بعد الرسم أكبر من 5 MB. جرّب رسماً أبسط أو صورة أصغر.');
-  return new File([blob],'campus-story-drawing.jpg',{type:'image/jpeg'});
- }finally{
-  URL.revokeObjectURL(tempUrl);
- }}
-
-async function saveStoryDraftImage(){
- const file=document.getElementById('storyImageInput').files?.[0];
- if(!file||!storyPreviewObjectUrl){alert('اختر صورة أولاً.');return;}
- try{
-  const image=new Image();image.src=storyPreviewObjectUrl;await image.decode();
-  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
-  const ctx=canvas.getContext('2d');
-  const scale=Math.max(canvas.width/image.naturalWidth,canvas.height/image.naturalHeight);
-  const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
-  ctx.drawImage(image,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
-  if(storyHasDrawing)ctx.drawImage(document.getElementById('storyDrawCanvas'),0,0,canvas.width,canvas.height);
-
-  const text=document.getElementById('storyTextInput').value.trim();
-  if(text){
-   ctx.save();
-   const fontSize=(Number(storyTextStyle.fontSize)||28)*2;
-   ctx.font='bold '+fontSize+'px '+(storyTextStyle.fontFamily||'Arial');
-   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
-   ctx.shadowColor='#00152dcc';ctx.shadowBlur=14;
-   const maxWidth=930*(Number(storyTextStyle.scale)||1);
-   const words=text.split(/\s+/);const lines=[];let line='';
-   words.forEach(word=>{
-    const next=line?line+' '+word:word;
-    if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word;}else line=next;
-   });
-   if(line)lines.push(line);
-   const lineHeight=fontSize*1.28;
-   const x=canvas.width*(Number(storyTextStyle.x)||50)/100;
-   const y=canvas.height*(Number(storyTextStyle.y)||42)/100;
-   const totalHeight=lines.length*lineHeight;
-   lines.forEach((item,index)=>ctx.fillText(item,x,y-totalHeight/2+lineHeight*(index+.5),maxWidth));
-   ctx.restore();
-  }
-
-  storyDecorations.forEach(item=>{
-   const label=String(item.text||'');
-   if(!label)return;
-   ctx.save();
-   const fontSize=30*(Number(item.scale)||1);
-   ctx.font='bold '+fontSize+'px Arial';
-   const paddingX=25*(Number(item.scale)||1),paddingY=15*(Number(item.scale)||1);
-   const w=Math.min(900,ctx.measureText(label).width+paddingX*2),h=fontSize+paddingY*2;
-   const x=canvas.width*(Number(item.x)||50)/100;
-   const y=canvas.height*(Number(item.y)||55)/100;
-   const left=x-w/2,top=y-h/2,radius=h/2;
-   ctx.fillStyle='rgba(8,28,60,.82)';
-   ctx.beginPath();ctx.roundRect(left,top,w,h,radius);ctx.fill();
-   ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke();
-   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.shadowColor='#00152dcc';ctx.shadowBlur=5;ctx.fillText(label,x,y,w-18);
-   ctx.restore();
-  });
-
-  const stickerType=document.getElementById('storyStickerType').value;
-  if(stickerType!=='none'){
-   const prompt=document.getElementById('storyStickerPrompt').value.trim()||(
-    stickerType==='poll'?'ما رأيكم؟':stickerType==='question'?'اسألني أي شيء':
-    stickerType==='quiz'?'اختبر معلوماتك':'قيّم التجربة'
-   );
-   const options=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
-    .map(id=>document.getElementById(id).value.trim()).filter(Boolean);
-   ctx.save();
-   const stickerScale=Number(storyStickerStyle.scale)||1;
-   const cardWidth=850*stickerScale,cardLeft=canvas.width*(Number(storyStickerStyle.x)||50)/100-cardWidth/2;
-   const x=canvas.width*(Number(storyStickerStyle.x)||50)/100;
-   const y=canvas.height*(Number(storyStickerStyle.y)||76)/100;
-   const optionCount=stickerType==='poll'||stickerType==='quiz'?Math.max(2,options.length):1;
-   const cardHeight=(92+optionCount*76)*stickerScale;
-   const top=y-cardHeight/2;
-   ctx.fillStyle='rgba(255,255,255,.97)';
-   ctx.beginPath();ctx.roundRect(cardLeft,top,cardWidth,cardHeight,34*stickerScale);ctx.fill();
-   ctx.fillStyle='#142c4a';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.font='bold '+(34*stickerScale)+'px Arial';
-   ctx.fillText(prompt,x,top+48*stickerScale,cardWidth-42);
-   if(stickerType==='poll'||stickerType==='quiz'){
-    const list=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
-    list.forEach((option,index)=>{
-     const oy=top+(105+index*76)*stickerScale;
-     ctx.fillStyle='#eaf1fb';ctx.beginPath();ctx.roundRect(cardLeft+24*stickerScale,oy-25*stickerScale,cardWidth-48*stickerScale,52*stickerScale,22*stickerScale);ctx.fill();
-     ctx.fillStyle='#142c4a';ctx.font='bold '+(27*stickerScale)+'px Arial';ctx.fillText(option,x,oy,cardWidth-80);
-    });
-   }else if(stickerType==='question'){
-    ctx.fillStyle='#eaf1fb';ctx.beginPath();ctx.roundRect(cardLeft+24*stickerScale,top+105*stickerScale,cardWidth-48*stickerScale,56*stickerScale,22*stickerScale);ctx.fill();
-    ctx.fillStyle='#56708f';ctx.font='24px Arial';ctx.fillText('اكتب إجابتك...',x,top+133*stickerScale,cardWidth-80);
-   }else{
-    ctx.font='45px Arial';ctx.fillText(storySliderEmoji,x,top+120*stickerScale);
-    ctx.fillStyle='#dbeafe';ctx.beginPath();ctx.roundRect(cardLeft+90*stickerScale,top+160*stickerScale,cardWidth-180*stickerScale,13*stickerScale,12);ctx.fill();
-   }
-   ctx.restore();
-  }
-
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('تعذر حفظ الصورة.');
-  const url=URL.createObjectURL(blob);const link=document.createElement('a');
-  link.href=url;link.download='campus-one-story.png';document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1500);
- }catch(error){
-  console.error('Story save error:',error);
-  alert('تعذر حفظ الصورة على الجهاز: '+(error.message||''));
- }
-}
-
-
-function applyStoryElementTransform(element,state){
- if(!element||!state)return;
- element.style.setProperty('left',(Number(state.x)||50)+'%','important');
- element.style.setProperty('top',(Number(state.y)||50)+'%','important');
- element.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(state.scale)||1)+')','important');
-}
-function storyElementState(kind,id){
- if(kind==='text')return storyTextStyle;
- if(kind==='sticker')return storyStickerStyle;
- return storyDecorations.find(item=>item.id===id)||null;
-}
-function bindStoryMovable(element,kind,id){
- if(!element||element.dataset.movableBound==='true')return;
- element.dataset.movableBound='true';
- element.addEventListener('pointerdown',event=>{
-  if(event.target.closest('input,button,textarea,select'))return;
-  const state=storyElementState(kind,id);
-  if(!state)return;
-  const canvas=document.getElementById('storyLivePreview');
-  const rect=canvas.getBoundingClientRect();
-  const move=moveEvent=>{
-   state.x=Math.min(94,Math.max(6,(moveEvent.clientX-rect.left)/rect.width*100));
-   state.y=Math.min(94,Math.max(6,(moveEvent.clientY-rect.top)/rect.height*100));
-   applyStoryElementTransform(element,state);
-  };
-  const finish=()=>{
-   window.removeEventListener('pointermove',move);
-   window.removeEventListener('pointerup',finish);
-   window.removeEventListener('pointercancel',finish);
-  };
-  window.addEventListener('pointermove',move);
-  window.addEventListener('pointerup',finish,{once:true});
-  window.addEventListener('pointercancel',finish,{once:true});
-  if(kind==='decoration')selectedStoryDecorationId=id;
-  event.preventDefault();
- });
-}
-function renderStoryDecorations(){
- const layer=document.getElementById('storyDecorationsLayer');
- if(!layer)return;
- layer.innerHTML='';
- storyDecorations.forEach(item=>{
-  const chip=document.createElement('div');
-  chip.className='story-decor-chip';
-  chip.dataset.decorationId=item.id;
-  chip.textContent=item.text;
-  applyStoryElementTransform(chip,item);
-  bindStoryMovable(chip,'decoration',item.id);
-  chip.addEventListener('click',()=>{selectedStoryDecorationId=item.id;});
-  layer.appendChild(chip);
- });
-}
-function addStoryDecoration(kind,text){
- const item={id:crypto.randomUUID(),kind,text,x:50,y:55,scale:1};
- storyDecorations.push(item);
- selectedStoryDecorationId=item.id;
- renderStoryDecorations();
- const slider=document.getElementById('storyDecorationScale');
- if(slider)slider.value='100';
-}
-function updateStoryTextStyle(){
- const element=document.getElementById('storyPreviewText');
- if(!element)return;
- element.style.setProperty('font-family',storyTextStyle.fontFamily||'Arial','important');
- element.style.setProperty('font-size',(Number(storyTextStyle.fontSize)||28)+'px','important');
- applyStoryElementTransform(element,storyTextStyle);
-}
-function setSelectedDecorationScale(value){
- const item=storyDecorations.find(decoration=>decoration.id===selectedStoryDecorationId);
- if(!item)return;
- item.scale=Math.max(.6,Math.min(1.8,Number(value)/100));
- renderStoryDecorations();
-}
-function closeStoryPanels(){
- ['storyTextPanel','storyMentionPanel','storyMusicPanel','storyDrawPanel','storyEmojiPanel'].forEach(id=>{
-  const panel=document.getElementById(id);if(panel)panel.hidden=true;
- });
- const stickers=document.getElementById('storyEmojiToggleBtn');
- stickers.setAttribute('aria-expanded','false');
- stickers.classList.remove('active');
- document.querySelectorAll('[data-story-action]').forEach(button=>{
-  if(button.dataset.storyAction!=='draw')button.classList.remove('active');
- });
-}
-function insertStoryText(value){
- const field=document.getElementById('storyTextInput');
- const start=field.selectionStart??field.value.length;
- const end=field.selectionEnd??field.value.length;
- field.value=field.value.slice(0,start)+value+field.value.slice(end);
- field.focus();
- const position=start+value.length;
- field.setSelectionRange(position,position);
- document.getElementById('storyTextCounter').textContent=field.value.length+' / 500';
- updateStoryPreview();
-}
-function searchStoryMentions(query,containerId,choose){
- const container=document.getElementById(containerId);
- if(!container)return;
- const term=String(query||'').trim().replace(/^@/,'');
- if(term.length<1){container.hidden=true;container.innerHTML='';return;}
- const requestId=++storyMentionSearchSequence;
- container.hidden=false;
- container.innerHTML='<div class="story-interaction-note">جارٍ البحث عن الحسابات...</div>';
- supabase.rpc('search_story_mentions',{p_query:term}).then(({data,error})=>{
-  if(requestId!==storyMentionSearchSequence)return;
-  if(error){console.error('Mention suggestions:',error);container.innerHTML='<div class="story-interaction-note">تعذر تحميل الاقتراحات.</div>';return;}
-  const matches=(data||[]).filter(item=>item.username);
-  if(!matches.length){container.innerHTML='<div class="story-interaction-note">لا توجد حسابات مطابقة.</div>';return;}
-  container.innerHTML=matches.map(item=>
-   '<button type="button" class="story-mention-result" data-mention-username="'+escapeHTML(item.username)+'">'+
-    '<span><strong>'+escapeHTML(item.full_name||item.username)+'</strong><small>@'+escapeHTML(item.username)+'</small></span></button>'
-  ).join('');
-  container.querySelectorAll('[data-mention-username]').forEach(button=>{
-   button.addEventListener('click',()=>{
-    choose(button.dataset.mentionUsername);
-    container.hidden=true;container.innerHTML='';
-   });
-  });
- }).catch(error=>{
-  if(requestId!==storyMentionSearchSequence)return;
-  console.error('Mention search error:',error);
-  container.innerHTML='<div class="story-interaction-note">تعذر البحث عن الحساب.</div>';
- });
-}
-function updateTextMentionSuggestions(){
- const field=document.getElementById('storyTextInput');
- const before=field.value.slice(0,field.selectionStart||field.value.length);
- const match=before.match(/(?:^|\s)@([A-Za-z0-9_]{1,20})$/);
- if(!match){document.getElementById('storyMentionSuggestions').hidden=true;return;}
- clearTimeout(storyMentionSearchTimer);
- storyMentionSearchTimer=setTimeout(()=>{
-  searchStoryMentions(match[1],'storyMentionSuggestions',username=>{
-   const caret=field.selectionStart||field.value.length;
-   const prefix=field.value.slice(0,caret).replace(/@([A-Za-z0-9_]{1,20})$/,'@'+username+' ');
-   field.value=prefix+field.value.slice(caret);
-   field.setSelectionRange(prefix.length,prefix.length);
-   document.getElementById('storyTextCounter').textContent=field.value.length+' / 500';
-   updateStoryPreview();field.focus();
-  });
- },180);
-}
-async function addStoryApproxLocation(){
- if(!navigator.geolocation){alert('المتصفح لا يدعم تحديد الموقع.');return;}
- const button=document.querySelector('[data-story-decor="location"]');
- if(button){button.disabled=true;button.style.opacity='.55';}
- navigator.geolocation.getCurrentPosition(async position=>{
-  try{
-   const lat=Number(position.coords.latitude),lon=Number(position.coords.longitude);
-   if(storyLocationCache&&Math.abs(storyLocationCache.lat-lat)<.012&&Math.abs(storyLocationCache.lon-lon)<.012){
-    addStoryDecoration('location','📍 '+storyLocationCache.label+' · © OpenStreetMap');
-    return;
-   }
-   const url='https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=ar&zoom=10&lat='+
-    encodeURIComponent(lat)+'&lon='+encodeURIComponent(lon);
-   const response=await fetch(url,{headers:{'Accept':'application/json'},referrerPolicy:'strict-origin-when-cross-origin'});
-   if(!response.ok)throw new Error('تعذر تحديد المنطقة.');
-   const result=await response.json();
-   const address=result.address||{};
-   const area=address.city||address.town||address.village||address.municipality||address.county||address.state_district||address.state;
-   if(!area)throw new Error('تعذر تحديد اسم المنطقة.');
-   const region=address.state&&address.state!==area?' · '+address.state:'';
-   const label=area+region;
-   storyLocationCache={lat,lon,label};
-   addStoryDecoration('location','📍 '+label+' · © OpenStreetMap');
-  }catch(error){
-   console.warn('Approx location lookup:',error);
-   alert('تعذر تحديد اسم المنطقة. تأكد من اتصال الإنترنت وحاول مجددًا.');
-  }finally{
-   if(button){button.disabled=false;button.style.opacity='';}
-  }
- },error=>{
-  if(button){button.disabled=false;button.style.opacity='';}
-  alert((error.code===1?'لم تسمح بالوصول إلى موقع الهاتف.':'تعذر تحديد موقع الهاتف.')+' يمكنك المحاولة مجددًا من إعدادات الموقع.');
- },{enableHighAccuracy:false,timeout:12000,maximumAge:60000});
-}
-
-function setStorySticker(type){
- const select=document.getElementById('storyStickerType');
- if(!select)return;
- select.value=type;
- closeStoryPanels();
- document.getElementById('storyEmojiPanel').hidden=false;
- document.getElementById('storyEmojiToggleBtn').classList.add('active');
- document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','true');
- syncStoryStickerControls();
- document.getElementById('storyStickerEditorBody').hidden=false;
- document.getElementById('storyStickerEditorBody').scrollIntoView({behavior:'smooth',block:'nearest'});
-}
-
-function syncStoryStickerControls(){
- const type=document.getElementById('storyStickerType').value;
- const choices=document.getElementById('storyStickerOptionsPanel');
- const correct=document.getElementById('storyStickerCorrectWrap');
- const editor=document.getElementById('storyStickerEditorBody');
- const sliderEmoji=document.getElementById('storySliderEmojiWrap');
- if(choices)choices.hidden=!(type==='poll'||type==='quiz');
- if(correct)correct.hidden=type!=='quiz';
- if(editor)editor.hidden=type==='none';
- if(sliderEmoji)sliderEmoji.hidden=type!=='slider';
- document.querySelectorAll('[data-story-sticker]').forEach(button=>{
-  const active=button.dataset.storySticker===type;
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
- const prompt=document.getElementById('storyStickerPrompt');
- if(prompt){
-  prompt.placeholder=type==='question'?'اطرح سؤالاً ودع الطلبة يجيبون...':
-   type==='slider'?'مثلاً: إلى أي درجة أعجبتك الفكرة؟':
-   type==='quiz'?'اكتب سؤال الاختيار...':
-   type==='poll'?'اكتب سؤال التصويت...':'اكتب عبارة أو سؤالاً للتفاعل';
-  document.getElementById('storyStickerPromptLabel').textContent=
-   type==='question'?'ما السؤال الذي تريد طرحه؟':
-   type==='slider'?'ما العبارة التي ترافق المقياس؟':
-   type==='quiz'?'اكتب سؤال الاختيار':'اكتب سؤال التصويت';
-  document.getElementById('storyStickerPanelTitle').textContent=
-   type==='question'?'ملصق السؤال':
-   type==='slider'?'مقياس التفاعل':
-   type==='quiz'?'ملصق الاختيار':'ملصق التصويت';
- }
- document.querySelectorAll('[data-story-slider-emoji]').forEach(button=>{
-  button.classList.toggle('active',button.dataset.storySliderEmoji===storySliderEmoji);
- });
- updateStoryPreview();
 }
 
 function setStoryType(type){
- storyType=type;
- document.getElementById('storyTextPanel').hidden=false;
- updateStoryPreview();
-}
-
-function updateStoryPreview(){
- const preview=document.getElementById('storyLivePreview');
- if(!preview)return;
- const previewText=document.getElementById('storyPreviewText');
- const previewImage=document.getElementById('storyPreviewImage');
- const previewSticker=document.getElementById('storyPreviewSticker');
- const text=document.getElementById('storyTextInput').value.trim();
- const type=document.getElementById('storyStickerType').value;
- const prompt=document.getElementById('storyStickerPrompt').value.trim();
- const options=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
-  .map(id=>document.getElementById(id).value.trim()).filter(Boolean);
- preview.dataset.mode=storyType;
- if(storyPreviewObjectUrl){
-  previewImage.hidden=false;
-  previewImage.style.backgroundImage='url("'+storyPreviewObjectUrl+'")';
- }else{previewImage.hidden=true;}
- previewText.hidden=!text;
- previewText.textContent=text;
- updateStoryTextStyle();
- bindStoryMovable(previewText,'text');
- previewSticker.hidden=type==='none';
- if(type==='none')previewSticker.innerHTML='';
- else{
-  const safePrompt=escapeHTML(prompt||(
-   type==='poll'?'ما رأيكم؟':
-   type==='question'?'اسألني أي شيء':
-   type==='quiz'?'اختبر معلوماتك':'قيّم التجربة'
-  ));
-  let body='';
-  if(type==='poll'||type==='quiz'){
-   const items=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
-   const correctChoice=Number(document.getElementById('storyStickerCorrectOption').value||0);
-   body=items.map((item,index)=>'<div class="story-preview-option">'+
-    (type==='quiz'&&index===correctChoice?'<b>✓</b>':'<i></i>')+
-    '<span>'+escapeHTML(item)+'</span></div>').join('');
-  }else if(type==='question')body='<div class="story-preview-answer">اكتب إجابتك...</div>';
-  else if(type==='slider')body='<div class="story-preview-slider"><span class="story-preview-slider-emoji">'+
-    escapeHTML(storySliderEmoji)+'</span><div class="story-preview-slider-track"><i></i></div><span>100%</span></div>';
-  previewSticker.innerHTML='<strong>'+safePrompt+'</strong>'+body;
-  applyStoryElementTransform(previewSticker,storyStickerStyle);
-  bindStoryMovable(previewSticker,'sticker');
- }
- renderStoryDecorations();
+ storyType = type;
+ document.querySelectorAll('[data-story-type]').forEach(button=>{
+  button.classList.toggle('active',button.dataset.storyType===type);
+ });
+ document.getElementById('storyTextPanel').hidden = type!=='text';
+ document.getElementById('storyImagePanel').hidden = type!=='image';
 }
 
 async function publishStory(){
- const button=document.getElementById('publishStoryBtn');
- const text=document.getElementById('storyTextInput').value.trim();
- const file=document.getElementById('storyImageInput').files?.[0]||null;
- const musicFile=document.getElementById('storyMusicInput').files?.[0]||null;
- const stickerType=document.getElementById('storyStickerType').value;
- const stickerPrompt=document.getElementById('storyStickerPrompt').value.trim();
- const optionIds=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'];
- const optionValues=optionIds.map(id=>document.getElementById(id).value.trim());
- const options=optionValues.filter(Boolean);
- const firstEmptyOption=optionValues.findIndex(value=>!value);
- const correctOption=Number(document.getElementById('storyStickerCorrectOption').value);
+ const button = document.getElementById('publishStoryBtn');
+ const text = document.getElementById('storyTextInput').value.trim();
+ const file = document.getElementById('storyImageInput').files[0];
 
- if(!file){alert('اختر صورة أولاً.');return;}
- if(stickerType!=='none'){
-  if(stickerPrompt.length<2){alert('اكتب السؤال أو العبارة الخاصة بالملصق.');return;}
-  if((stickerType==='poll'||stickerType==='quiz')&&(options.length<2||options.length>4)){alert('أدخل خيارين على الأقل.');return;}
-  if((stickerType==='poll'||stickerType==='quiz')&&firstEmptyOption!==-1&&optionValues.slice(firstEmptyOption+1).some(Boolean)){alert('املأ الخيارات بالترتيب دون ترك فراغ بينها.');return;}
-  if(stickerType==='quiz'&&correctOption>=options.length){alert('اختر الإجابة الصحيحة.');return;}
+ if(storyType==='text' && !text){
+  alert('اكتب نص القصة أولاً.');
+  return;
  }
- if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('اختر صورة JPG أو PNG أو WEBP.');return;}
- if(file.size>5*1024*1024){alert('حجم الصورة أكبر من 5 MB.');return;}
- if(musicFile){
-  const allowedAudio=['audio/mpeg','audio/mp3','audio/mp4','audio/m4a','audio/aac','audio/wav','audio/x-wav','audio/ogg','audio/webm','audio/x-m4a'];
-  if(!allowedAudio.includes(musicFile.type)){alert('صيغة الموسيقى غير مدعومة. اختر MP3 أو M4A أو WAV أو OGG.');return;}
-  if(musicFile.size>10*1024*1024){alert('حجم ملف الموسيقى أكبر من 10 MB.');return;}
+ if(storyType==='image' && !file){
+  alert('اختر صورة أولاً.');
+  return;
  }
- button.disabled=true;
- const publishLabel=button.querySelector('span');
- if(publishLabel)publishLabel.textContent='جارٍ النشر...';
- let imagePath=null,musicPath=null,createdStoryId=null;
- try{
-  const uploadFile=await buildStoryUploadFile(file);
-  const imageExtension=uploadFile.type==='image/png'?'png':uploadFile.type==='image/webp'?'webp':'jpg';
-  imagePath=currentUserId+'/'+crypto.randomUUID()+'.'+imageExtension;
-  const {error:uploadError}=await supabase.storage.from('campus-stories').upload(imagePath,uploadFile,{contentType:uploadFile.type,upsert:false});
-  if(uploadError)throw uploadError;
-
-  if(musicFile){
-   const audioExtension=(musicFile.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
-   musicPath=currentUserId+'/'+crypto.randomUUID()+'.'+audioExtension;
-   const {error:musicError}=await supabase.storage.from('campus-story-audio').upload(musicPath,musicFile,{contentType:musicFile.type,upsert:false});
-   if(musicError)throw musicError;
+ if(file){
+  const allowed = ['image/jpeg','image/png','image/webp'];
+  if(!allowed.includes(file.type)){
+   alert('نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.');
+   return;
   }
-  const payload={
+  if(file.size>5*1024*1024){
+   alert('حجم الصورة أكبر من 5 MB.');
+   return;
+  }
+ }
+
+ button.disabled = true;
+ button.textContent = 'جارٍ النشر...';
+
+ let imagePath = null;
+
+ try{
+  if(storyType==='image'){
+   const extension = file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const fileName = `${currentUserId}/${crypto.randomUUID()}.${extension}`;
+
+   const {error:uploadError} = await supabase.storage
+    .from('stories-media').upload(fileName,file,{
+     contentType:file.type,upsert:false
+    });
+
+   if(uploadError)throw uploadError;
+   imagePath = fileName;
+  }
+
+  const payload = {
    user_id:currentUserId,
-   content:text||null,
+   content:storyType==='text'?text:null,
    image_path:imagePath,
-   music_path:musicPath,
-   music_title:musicFile?(musicFile.name.replace(/\.[^.]+$/,'').slice(0,90)||'موسيقى القصة'):null,
-   text_style:storyTextStyle,
-   decorations:storyDecorations,
    expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
   };
-  const {data:storyRow,error:insertError}=await supabase.from('stories').insert(payload).select('id').single();
-  if(insertError)throw insertError;
-  createdStoryId=storyRow.id;
 
-  if(stickerType!=='none'){
-   const stickerPayload={
-    story_id:createdStoryId,user_id:currentUserId,
-    sticker_type:stickerType,prompt:stickerPrompt,
-    options:(stickerType==='poll'||stickerType==='quiz')?options:(stickerType==='slider'?[storySliderEmoji]:[]),
-    correct_option:stickerType==='quiz'?correctOption:null,
-    style:storyStickerStyle
-   };
-   const {error:stickerError}=await supabase.from('story_stickers').insert(stickerPayload);
-   if(stickerError)throw stickerError;
+  const {error:insertError} = await supabase.from('stories').insert(payload);
+
+  if(insertError){
+   if(imagePath){
+    await supabase.storage.from('stories-media').remove([imagePath]);
+   }
+   throw insertError;
   }
+
   closeStoryComposer();
+  await loadStories();
   alert('تم نشر قصتك بنجاح ✓');
+
  }catch(error){
   console.error('Publish story error:',error);
-  if(createdStoryId)await supabase.from('stories').delete().eq('id',createdStoryId).eq('user_id',currentUserId);
-  if(imagePath)await supabase.storage.from('campus-stories').remove([imagePath]);
-  if(musicPath)await supabase.storage.from('campus-story-audio').remove([musicPath]);
-  alert('تعذر نشر القصة: '+(error.message||'تحقق من صلاحيات التخزين ثم حاول مجددًا.'));
+  alert('تعذر نشر القصة. تحقق من صلاحيات القصص والتخزين ثم حاول مجددًا.');
  }finally{
-  button.disabled=false;
-  if(publishLabel)publishLabel.textContent='نشر';
+  button.disabled = false;
+  button.textContent = 'نشر القصة';
  }
 }
 
@@ -2014,7 +955,7 @@ async function loadStories(){
 
  try{
   const {data:stories,error} = await supabase.from('stories')
-   .select('id,user_id,content,image_path,music_path,music_title,text_style,decorations,created_at,expires_at')
+   .select('id,user_id,content,image_path,created_at,expires_at')
    .gt('expires_at',new Date().toISOString())
    .order('created_at',{ascending:true});
 
@@ -2097,8 +1038,13 @@ async function renderStories(){
 
  let html = `
   <button class="story-item" type="button" id="addStoryButton">
-   <span class="story-add story-add-modern">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+   <span class="story-add">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+     <rect x="3" y="3" width="18" height="18" rx="5"/>
+     <circle cx="12" cy="12" r="4"/>
+     <path d="M18 6h.01"/>
+    </svg>
+    <span class="story-add-plus">+</span>
    </span>
    <span class="story-name">قصتك</span>
   </button>`;
@@ -2123,7 +1069,7 @@ async function renderStories(){
 
  container.innerHTML=html;
 
- document.getElementById('addStoryButton')?.addEventListener('click',openStoryImagePicker);
+ document.getElementById('addStoryButton')?.addEventListener('click',openStoryComposer);
  container.querySelectorAll('[data-story-user]').forEach(button=>{
   button.addEventListener('click',()=>{
    openUserStories(button.dataset.storyUser);
@@ -2144,7 +1090,6 @@ function openUserStories(userId){
 }
 
 async function showCurrentStory(){
- document.querySelectorAll('#storyViewerContent audio').forEach(audio=>audio.pause());
  const story = storyFlatList[currentStoryIndex];
  if(!story){
   closeStoryViewer();
@@ -2160,74 +1105,38 @@ async function showCurrentStory(){
  document.getElementById('storyViewerName').textContent = story.owner.name;
  document.getElementById('storyViewerTime').textContent = timeAgo(story.created_at);
 
- const content=document.getElementById('storyViewerContent');
+ const content = document.getElementById('storyViewerContent');
  content.innerHTML='';
+
  if(story.image_path){
-  let signedUrl=storyImageSignedUrls.get(story.id);
+  let signedUrl = storyImageSignedUrls.get(story.id);
+
   if(!signedUrl){
-   const {data,error}=await supabase.storage.from('campus-stories').createSignedUrl(story.image_path,3600);
-   if(error||!data?.signedUrl)content.innerHTML='<div class="story-viewer-text">تعذر عرض صورة القصة.</div>';
-   else{signedUrl=data.signedUrl;storyImageSignedUrls.set(story.id,signedUrl);}
+   const {data,error} = await supabase.storage.from('stories-media')
+    .createSignedUrl(story.image_path,3600);
+
+   if(error || !data?.signedUrl){
+    content.innerHTML='<div class="story-viewer-text">تعذر عرض صورة القصة.</div>';
+   }else{
+    signedUrl=data.signedUrl;
+    storyImageSignedUrls.set(story.id,signedUrl);
+   }
   }
+
   if(signedUrl){
-   const img=document.createElement('img');img.src=signedUrl;img.alt='صورة القصة';content.appendChild(img);
+   const img=document.createElement('img');
+   img.src=signedUrl;
+   img.alt='صورة القصة';
+   content.appendChild(img);
   }
- }
- if(story.content){
-  const caption=document.createElement('div');
-  caption.className=story.image_path?'story-viewer-text-overlay':'story-viewer-text';
-  caption.textContent=story.content;
-  const style=story.text_style||{};
-  caption.style.setProperty('left',(Number(style.x)||50)+'%','important');
-  caption.style.setProperty('top',(Number(style.y)||(story.image_path?42:50))+'%','important');
-  caption.style.setProperty('right','auto','important');caption.style.setProperty('bottom','auto','important');
-  caption.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(style.scale)||1)+')','important');
-  caption.style.setProperty('font-family',style.fontFamily||'Arial','important');
-  caption.style.setProperty('font-size',(Number(style.fontSize)||28)+'px','important');
-  caption.style.setProperty('color',style.color||'#fff','important');
-  content.appendChild(caption);
- }
- (Array.isArray(story.decorations)?story.decorations:[]).forEach(item=>{
-  const chip=document.createElement('div');
-  chip.className='story-viewer-decor';
-  chip.textContent=item.text||'';
-  chip.style.setProperty('left',(Number(item.x)||50)+'%');
-  chip.style.setProperty('top',(Number(item.y)||55)+'%');
-  chip.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(item.scale)||1)+')');
-  content.appendChild(chip);
- });
- let storyAudioPlayer=null;
- if(story.music_path){
-  const {data:musicData,error:musicError}=await supabase.storage.from('campus-story-audio').createSignedUrl(story.music_path,3600);
-  if(!musicError&&musicData?.signedUrl){
-   const audio=document.createElement('audio');
-   storyAudioPlayer=audio;
-   audio.className='story-viewer-audio';audio.controls=true;audio.preload='metadata';
-   audio.src=musicData.signedUrl;audio.setAttribute('aria-label','موسيقى القصة');
-   const musicTitle=document.createElement('div');musicTitle.className='story-viewer-music-title';musicTitle.textContent='♫ '+(story.music_title||'موسيقى القصة');
-   content.appendChild(musicTitle);content.appendChild(audio);
-   audio.addEventListener('loadedmetadata',()=>{
-    if(storyFlatList[currentStoryIndex]?.id!==story.id)return;
-    const duration=Number.isFinite(audio.duration)?Math.max(2000,audio.duration*1000):18000;
-    renderStoryProgress(story,duration);
-   });
-   audio.addEventListener('play',()=>{
-    if(storyFlatList[currentStoryIndex]?.id!==story.id)return;
-    if(Number.isFinite(audio.duration))renderStoryProgress(story,Math.max(2000,audio.duration*1000));
-   });
-   audio.addEventListener('ended',()=>{
-    if(storyFlatList[currentStoryIndex]?.id===story.id)moveStory(1);
-   });
-  }else{
-   console.warn('Story music URL:',musicError);
-  }
+ }else{
+  const text=document.createElement('div');
+  text.className='story-viewer-text';
+  text.textContent=story.content || '';
+  content.appendChild(text);
  }
 
- const hasSticker=await loadStorySticker(story);
- const storyDuration=(hasSticker||storyAudioPlayer)?18000:6500;
- renderStoryProgress(story,storyDuration);
- if(storyAdvanceTimer)clearTimeout(storyAdvanceTimer);
- if(!hasSticker&&!storyAudioPlayer)storyAdvanceTimer=setTimeout(()=>moveStory(1),6500);
+ renderStoryProgress(story);
  document.getElementById('storyViewersList').classList.remove('show');
 
  const isMine = story.user_id===currentUserId;
@@ -2244,134 +1153,18 @@ async function showCurrentStory(){
  }
 }
 
-
-async function loadStorySticker(story){
- const panel=document.getElementById('storyInteraction');
- panel.hidden=true;panel.innerHTML='';
- const {data:sticker,error}=await supabase.from('story_stickers')
-  .select('id,user_id,sticker_type,prompt,options,correct_option,style')
-  .eq('story_id',story.id).maybeSingle();
- if(error){console.error('Story sticker:',error);return false}
- if(!sticker)return false;
- panel.hidden=false;
- const stickerStyle=sticker.style||{};
- panel.style.setProperty('left',(Number(stickerStyle.x)||50)+'%','important');
- panel.style.setProperty('top',(Number(stickerStyle.y)||76)+'%','important');
- panel.style.setProperty('right','auto','important');panel.style.setProperty('bottom','auto','important');
- panel.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(stickerStyle.scale)||1)+')','important');
- const options=Array.isArray(sticker.options)?sticker.options:[];
- const sliderEmoji=options[0]||'😍';
- const isMine=story.user_id===currentUserId;
-
- if(isMine){
-  const {data:responses,error:responsesError}=await supabase.from('story_sticker_responses')
-   .select('responder_id,selected_option,answer_text,slider_value,created_at')
-   .eq('sticker_id',sticker.id).order('created_at',{ascending:false});
-  if(responsesError){
-   panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4><div class="story-interaction-note">تعذر تحميل نتائج التفاعل.</div>';
-   return true;
-  }
-  const rows=responses||[];
-  let details='';
-  if(sticker.sticker_type==='question'){
-   details=rows.length?rows.map(row=>{
-    const person=publicProfiles.get(row.responder_id);
-    return '<div class="story-answer-item"><strong>'+escapeHTML(person?.full_name||'طالب')+'</strong><br>'+escapeHTML(row.answer_text||'')+'</div>';
-   }).join(''):'<div class="story-interaction-note">لم تصل إجابات بعد.</div>';
-  }else if(sticker.sticker_type==='slider'){
-   const vals=rows.map(r=>Number(r.slider_value)).filter(Number.isFinite);
-   const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
-   details='<div class="story-interaction-note">'+sliderEmoji+' · '+rows.length+' مشاركة · المتوسط '+avg+'%</div>'+
-    '<div class="story-results-track"><span style="width:'+avg+'%"></span></div>';
-  }else{
-   const total=rows.length;
-   details=options.map((option,index)=>{
-    const count=rows.filter(row=>Number(row.selected_option)===index).length;
-    const percent=total?Math.round(count*100/total):0;
-    const mark=sticker.sticker_type==='quiz'&&index===sticker.correct_option?' ✓':'';
-    return '<div class="story-results-row"><div class="story-results-label"><span>'+escapeHTML(option)+mark+'</span><strong>'+count+' · '+percent+'%</strong></div><div class="story-results-track"><span style="width:'+percent+'%"></span></div></div>';
-   }).join('')+'<div class="story-interaction-note">'+total+' تصويت</div>';
-  }
-  panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4><div class="story-interaction-note">نتائج تفاعل قصتك</div>'+details;
-  return true;
- }
-
- const {data:mine,error:mineError}=await supabase.from('story_sticker_responses')
-  .select('selected_option,answer_text,slider_value')
-  .eq('sticker_id',sticker.id).eq('responder_id',currentUserId).maybeSingle();
- if(mineError){console.error('My sticker answer:',mineError)}
- if(mine){
-  let summary='تم إرسال إجابتك.';
-  if(sticker.sticker_type==='question')summary='إجابتك: '+escapeHTML(mine.answer_text||'');
-  else if(sticker.sticker_type==='slider')summary=(options[0]||'😍')+' · قيمة تفاعلك: '+Number(mine.slider_value)+'%';
-  else{
-   const chosen=options[Number(mine.selected_option)]||'';
-   summary='اختيارك: '+escapeHTML(chosen);
-   if(sticker.sticker_type==='quiz')summary+=' · '+(Number(mine.selected_option)===sticker.correct_option?'إجابة صحيحة ✓':'إجابة غير صحيحة');
-  }
-  panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4><div class="story-interaction-note">'+summary+'</div><div class="story-interaction-note">يمكنك تحديث إجابتك من نفس الملصق قبل انتهاء القصة.</div>';
-  return true;
- }
-
- let form='';
- if(sticker.sticker_type==='poll'||sticker.sticker_type==='quiz'){
-  form=options.map((option,index)=>'<label class="story-interaction-choice"><input type="radio" name="storyStickerOption" value="'+index+'"><span>'+escapeHTML(option)+'</span></label>').join('');
- }else if(sticker.sticker_type==='question'){
-  form='<textarea id="storyQuestionAnswer" maxlength="300" placeholder="اكتب إجابتك هنا..."></textarea>';
- }else{
-  form='<div class="story-viewer-slider"><span class="story-viewer-slider-emoji">'+escapeHTML(sliderEmoji)+'</span><input id="storySliderAnswer" type="range" min="0" max="100" value="50"><strong id="storySliderValue">50%</strong></div>';
- }
- panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4>'+form+
-  '<button type="button" class="story-interaction-submit" id="storyStickerSubmit">إرسال الإجابة</button>'+
-  '<div class="story-interaction-note">إجابتك تظهر لصاحب القصة فقط.</div>';
-
- const slider=panel.querySelector('#storySliderAnswer');
- if(slider)slider.addEventListener('input',()=>{panel.querySelector('#storySliderValue').textContent=slider.value+'%'});
- panel.addEventListener('focusin',()=>{if(storyAdvanceTimer)clearTimeout(storyAdvanceTimer)},{once:true});
- panel.querySelector('#storyStickerSubmit').addEventListener('click',async()=>{
-  const button=panel.querySelector('#storyStickerSubmit');
-  const response={sticker_id:sticker.id,responder_id:currentUserId,selected_option:null,answer_text:null,slider_value:null,updated_at:new Date().toISOString()};
-  if(sticker.sticker_type==='poll'||sticker.sticker_type==='quiz'){
-   const picked=panel.querySelector('input[name="storyStickerOption"]:checked');
-   if(!picked){alert('اختر إجابة أولاً.');return}
-   response.selected_option=Number(picked.value);
-  }else if(sticker.sticker_type==='question'){
-   const answer=panel.querySelector('#storyQuestionAnswer').value.trim();
-   if(!answer){alert('اكتب إجابتك أولاً.');return}
-   response.answer_text=answer;
-  }else{
-   response.slider_value=Number(panel.querySelector('#storySliderAnswer').value);
-  }
-  button.disabled=true;button.textContent='جارٍ إرسال إجابتك...';
-  try{
-   const {error:saveError}=await supabase.from('story_sticker_responses')
-    .upsert(response,{onConflict:'sticker_id,responder_id'});
-   if(saveError)throw saveError;
-   await loadStorySticker(story);
-  }catch(saveError){
-   console.error('Save story answer:',saveError);
-   alert('تعذر إرسال الإجابة: '+(saveError.message||'خطأ غير معروف'));
-   button.disabled=false;button.textContent='إرسال الإجابة';
-  }
- });
- return true;
-}
-
-function renderStoryProgress(story,duration=6500){
- const group=storiesGroups.find(item=>item.user.id===story.user_id);
+function renderStoryProgress(story){
+ const group = storiesGroups.find(item=>item.user.id===story.user_id);
  if(!group)return;
- const progress=group.stories.map(item=>{
-  const active=item.id===story.id;
-  const before=group.stories.indexOf(item)<group.stories.indexOf(story);
-  return '<div class="story-progress-part"><span style="width:'+(before?'100%':'0')+'"></span></div>';
+
+ const progress = group.stories.map(item=>{
+  const active = item.id===story.id;
+  const before = group.stories.indexOf(item)<group.stories.indexOf(story);
+
+  return `<div class="story-progress-part"><span style="width:${before?'100%':active?'100%':'0'}"></span></div>`;
  }).join('');
- const container=document.getElementById('storyProgress');
- container.innerHTML=progress;
- const active=container.querySelectorAll('.story-progress-part span')[group.stories.indexOf(story)];
- if(active&&duration>0){
-  active.style.transition='width '+duration+'ms linear';
-  requestAnimationFrame(()=>{active.style.width='100%'});
- }
+
+ document.getElementById('storyProgress').innerHTML=progress;
 }
 
 /* تسجيل مشاهدة القصة دون افتراض وجود UNIQUE */
@@ -2461,7 +1254,6 @@ async function loadStoryViewers(story){
 }
 
 function moveStory(direction){
- if(storyAdvanceTimer){clearTimeout(storyAdvanceTimer);storyAdvanceTimer=null}
  const nextIndex=currentStoryIndex+direction;
 
  if(nextIndex<0){
@@ -2479,12 +1271,10 @@ function moveStory(direction){
 }
 
 function closeStoryViewer(){
- if(storyAdvanceTimer){clearTimeout(storyAdvanceTimer);storyAdvanceTimer=null}
- document.querySelectorAll('#storyViewerContent audio').forEach(audio=>audio.pause());
- document.getElementById('storyInteraction').hidden=true;
  document.getElementById('storyViewer').classList.remove('show');
  document.getElementById('storyViewersList').classList.remove('show');
  document.body.classList.remove('modal-open');
+ loadStories();
 }
 
 async function deleteCurrentStory(){
@@ -2503,13 +1293,12 @@ async function deleteCurrentStory(){
   if(deleteError)throw deleteError;
 
   if(story.image_path){
-   const {error:storageError}=await supabase.storage.from('campus-stories').remove([story.image_path]);
+   const {error:storageError}=await supabase.storage
+    .from('stories-media').remove([story.image_path]);
+
    if(storageError)console.warn('Story image cleanup:',storageError);
   }
-  if(story.music_path){
-   const {error:musicCleanupError}=await supabase.storage.from('campus-story-audio').remove([story.music_path]);
-   if(musicCleanupError)console.warn('Story audio cleanup:',musicCleanupError);
-  }
+
   storyImageSignedUrls.delete(story.id);
   storyFlatList.splice(currentStoryIndex,1);
 
@@ -2545,43 +1334,23 @@ async function loadPosts(){
  feed.innerHTML='<div class="loading">جارٍ تحميل المنشورات...</div>';
 
  try{
-  // Load the public profile/wilaya index BEFORE filtering posts.
-  const {data:profiles,error:profilesError}=await supabase.rpc('get_public_profiles_with_wilaya');
-  if(profilesError)throw profilesError;
-  publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
-
-  const wilayaControl=document.getElementById('wilayaSelect');
-  const selectedWilaya=wilayaControl ? wilayaControl.value : (localStorage.getItem('campus_one_wilaya') || '');
-
-  let postsQuery=supabase.from('posts')
+  const {data:posts,error}=await supabase.from('posts')
    .select('id,author_id,content,image_path,created_at,space_id')
-   .order('created_at',{ascending:false})
-   .limit(30);
+   .order('created_at',{ascending:false}).limit(30);
 
-  // Filter on the database so the latest 30 posts from the selected wilaya are returned.
-  if(selectedWilaya){
-   const wilayaAuthorIds=(profiles||[])
-    .filter(profile=>String(profile.wilaya||'').trim()===String(selectedWilaya).trim())
-    .map(profile=>profile.id);
-   if(!wilayaAuthorIds.length){
-    feed.innerHTML='<div class="empty-feed">لا يوجد طلبة مسجلون في ولاية '+escapeHTML(selectedWilaya)+' بعد.</div>';
-    return;
-   }
-   postsQuery=postsQuery.in('author_id',wilayaAuthorIds);
-  }
-
-  const {data:posts,error}=await postsQuery;
   if(error)throw error;
-  const postsToRender=posts||[];
 
-  if(!postsToRender.length){
-   feed.innerHTML=selectedWilaya
-    ?'<div class="empty-feed">لا توجد منشورات من ولاية '+escapeHTML(selectedWilaya)+' حالياً.</div>'
-    :'<div class="empty-feed">لا توجد منشورات حتى الآن.</div>';
+  if(!posts || posts.length===0){
+   feed.innerHTML='<div class="empty-feed">لا توجد منشورات حتى الآن.<br>ستظهر هنا منشورات الطلبة من جميع المساحات.</div>';
    return;
   }
 
-  const postIds=postsToRender.map(p=>p.id);
+  const postIds=posts.map(p=>p.id);
+  const {data:profiles,error:profilesError}=await supabase.rpc('get_public_profiles');
+
+  if(profilesError)console.error('Profiles:',profilesError);
+
+  publicProfiles=new Map((profiles||[]).map(p=>[p.id,p]));
 
   const spaceIds=[...new Set(posts.map(p=>p.space_id).filter(Boolean))];
   let spaceMap=new Map();
@@ -2625,9 +1394,9 @@ async function loadPosts(){
    if(item.author_id===currentUserId)myReposts.add(item.post_id);
   });
 
-  postsCache=new Map(postsToRender.map(post=>[String(post.id),post]));
+  postsCache=new Map(posts.map(post=>[String(post.id),post]));
 
-  const cards=await Promise.all(postsToRender.map(async post=>{
+  const cards=await Promise.all(posts.map(async post=>{
    const profile=publicProfiles.get(post.author_id);
    const authorName=profile?.full_name||'طالب CAMPUS ONE';
    const avatarPath=profile?.profile_avatar_path||'';
@@ -2688,7 +1457,6 @@ async function loadPosts(){
       <button class="post-action ${saved?'active':''}" data-action="save" type="button">
        <span class="action-icon">${svgIcon('bookmark')}</span><span>${saved?'محفوظ':'حفظ'}</span>
       </button>
-      ${post.author_id===currentUserId?`<button class="post-action" data-action="edit-post" type="button"><span class="action-icon">${svgIcon('edit')}</span><span>تعديل</span></button>`:''}
      </div>
      <div class="comments-area" data-comments-area>
       <div class="comments-list" data-comments-list></div>
@@ -2700,9 +1468,7 @@ async function loadPosts(){
     </article>`;
   }));
 
-  feed.innerHTML=cards.length
-   ?cards.join('')
-   :'<div class="empty-feed">لا توجد منشورات من ولاية '+escapeHTML(selectedWilaya)+' حالياً.</div>';
+  feed.innerHTML=cards.join('');
 
  }catch(error){
   console.error('Posts loading error:',error);
@@ -2869,7 +1635,6 @@ async function loadComments(postId,card){
      <div class="comment-name">${escapeHTML(name)}</div>
      <div class="comment-text">${escapeHTML(comment.content)}</div>
      <div class="comment-date">${escapeHTML(date)}</div>
-     ${comment.author_id===currentUserId?`<div class="comment-owner-tools"><button type="button" data-comment-edit="${escapeHTML(comment.id)}">تعديل</button><button type="button" data-comment-delete="${escapeHTML(comment.id)}">حذف</button></div>`:''}
     </div>
    </div>`;
   }));
@@ -2951,27 +1716,6 @@ function setupFeedInteractions(){
  feed.dataset.eventsReady='true';
 
  feed.addEventListener('click',async event=>{
-  const commentEdit=event.target.closest('[data-comment-edit]');
-  const commentDelete=event.target.closest('[data-comment-delete]');
-  if(commentEdit||commentDelete){
-   const control=commentEdit||commentDelete,card=control.closest('.post-card');
-   const commentId=control.dataset.commentEdit||control.dataset.commentDelete;
-   if(!card||!commentId)return;
-   const postId=card.dataset.postId;
-   if(commentEdit){
-    const {data:row,error:readError}=await supabase.from('comments').select('id,content,author_id').eq('id',commentId).maybeSingle();
-    if(readError||!row||row.author_id!==currentUserId)return;
-    const next=prompt('عدّل تعليقك:',row.content);if(next===null)return;
-    const value=next.trim();if(!value){alert('لا يمكن ترك التعليق فارغاً.');return}
-    const {error}=await supabase.from('comments').update({content:value,updated_at:new Date().toISOString()}).eq('id',commentId).eq('author_id',currentUserId);
-    if(error){alert('تعذر تعديل التعليق.');return}
-   }else{
-    if(!confirm('هل تريد حذف تعليقك؟'))return;
-    const {error}=await supabase.from('comments').delete().eq('id',commentId).eq('author_id',currentUserId);
-    if(error){alert('تعذر حذف التعليق.');return}
-   }
-   await loadComments(postId,card);return;
-  }
   const button=event.target.closest('[data-action]');
   if(!button)return;
 
@@ -2996,19 +1740,6 @@ function setupFeedInteractions(){
 
   if(action==='share')await sharePost(postId);
   if(action==='save')await toggleSave(postId,button);
-  if(action==='edit-post'){
-   const post=postsCache.get(String(postId));if(!post||post.author_id!==currentUserId)return;
-   const next=prompt('عدّل نص المنشور:',post.content||'');if(next===null)return;
-   button.disabled=true;
-   const {data,error}=await supabase.from('posts').update({content:next.trim(),updated_at:new Date().toISOString()})
-    .eq('id',postId).eq('author_id',currentUserId).select('id,content,updated_at').maybeSingle();
-   if(error||!data){alert('تعذر تعديل المنشور.');button.disabled=false;return}
-   post.content=data.content;
-   let textNode=card.querySelector('.post-content');
-   if(data.content){if(textNode)textNode.textContent=data.content;else{textNode=document.createElement('div');textNode.className='post-content';textNode.textContent=data.content;card.insertBefore(textNode,card.querySelector('.post-footer'));}}
-   else if(textNode)textNode.remove();
-   button.disabled=false;alert('تم تعديل المنشور.');
-  }
  });
 
  feed.addEventListener('submit',async event=>{
@@ -3091,7 +1822,7 @@ async function loadDashboard(){
   currentUserId=user.id;
 
   const {data:profile,error:profileError}=await supabase.from('profiles')
-   .select('full_name,university,specialty,role,is_verified,account_status')
+   .select('full_name,university,specialty,role,verification_status')
    .eq('id',user.id).single();
 
   if(profileError || !profile){
@@ -3099,77 +1830,96 @@ async function loadDashboard(){
    return;
   }
 
-  if(profile.account_status!=='active' && profile.role!=='admin'){
-   await supabase.auth.signOut();
-   location.replace('auth.html');
-   return;
-  }
-  const adminAccountView=profile.role==='admin' && localStorage.getItem('campus_one_admin_view')==='account';
   const name=profile.full_name||'طالب CAMPUS ONE';
-  const verified=profile.is_verified===true;
-  const role=adminAccountView?'طالب جامعي':(profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي');
+  const verified=profile.verification_status==='approved';
+  const role=profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي';
 
   main.innerHTML=`
-   <div class="dash-home">
-    <section class="dash-hero">
-     <div class="dash-hero-copy">
-      <span class="dash-eyebrow">CAMPUS ONE <i></i> CONNECT · SHARE · GROW</span>
-      <h1>مرحباً، ${escapeHTML(name)}</h1>
-      <p>مساحتك الجامعية للتواصل واكتشاف كل جديد في مجتمع الطلبة.</p>
-      <div class="dash-account-meta">
-       <span class="dash-role">${escapeHTML(role)}</span>
-       ${verified ? '<span class="dash-verified"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> حساب موثّق</span>' : ''}
-       ${profile.university ? `<span class="dash-university">${escapeHTML(profile.university)}</span>` : ''}
-      </div>
-     </div>
-     <div class="dash-hero-art" aria-hidden="true">
-      <span class="dash-orbit dash-orbit-a"></span><span class="dash-orbit dash-orbit-b"></span>
-      <svg viewBox="0 0 80 80" fill="none"><path d="M40 7 68 23v34L40 73 12 57V23L40 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M40 20 57 30v20L40 60 23 50V30L40 20Z" stroke="currentColor" stroke-width="1.5"/><path d="M40 31v18M31 40h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
-     </div>
-    </section>
-    <section class="dash-toolbar" aria-label="البحث والتصفية">
-     <label class="dash-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
-      <input id="dashboardSearchInput" type="search" placeholder="ابحث في منشورات الطلبة..." autocomplete="off">
-     </label>
-     <label class="dash-wilaya">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+   <section class="dashboard-tools">
+    <div class="wilaya-select-wrap">
+     <label class="wilaya-select-box" aria-label="اختر ولايتك">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
       <select id="wilayaSelect">
-       <option value="">كل المنشورات</option>
+       <option value="">اختر ولايتك</option>
        <option>أدرار</option><option>الشلف</option><option>الأغواط</option><option>أم البواقي</option><option>باتنة</option><option>بجاية</option><option>بسكرة</option><option>بشار</option><option>البليدة</option><option>البويرة</option><option>تمنراست</option><option>تبسة</option><option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option><option>الجزائر</option><option>الجلفة</option><option>جيجل</option><option>سطيف</option><option>سعيدة</option><option>سكيكدة</option><option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option><option>قسنطينة</option><option>المدية</option><option>مستغانم</option><option>المسيلة</option><option>معسكر</option><option>ورقلة</option><option>وهران</option><option>البيض</option><option>إليزي</option><option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option><option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option><option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option><option>ميلة</option><option>عين الدفلى</option><option>النعامة</option><option>عين تموشنت</option><option>غرداية</option><option>غليزان</option><option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option><option>بني عباس</option><option>عين صالح</option><option>عين قزام</option><option>تقرت</option><option>جانت</option><option>المغير</option><option>المنيعة</option>
-      </select><span class="dash-chevron">⌄</span>
+      </select>
+      <span class="select-chevron">⌄</span>
      </label>
-    </section>
-    <section class="dash-shortcuts" aria-label="اختصارات CAMPUS ONE">
-     <a class="dash-shortcut" href="community.html"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></span><span class="dash-shortcut-copy"><strong>المجتمع الجامعي</strong><small>تواصل مع الطلبة</small></span><span class="dash-arrow">←</span></a>
-     <a class="dash-shortcut" href="posts.html"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 21l1.8-4.5A8 8 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="dash-shortcut-copy"><strong>المنشورات</strong><small>اكتشف المشاركات</small></span><span class="dash-arrow">←</span></a>
-     <a class="dash-shortcut" href="notifications.html"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span><span class="dash-shortcut-count" id="quickNotificationCount" hidden>0</span><span class="dash-shortcut-copy"><strong>الإشعارات</strong><small>تابع جديد حسابك</small></span><span class="dash-arrow">←</span></a>
-     <a class="dash-shortcut" href="#eventsSection"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="dash-shortcut-copy"><strong>الأحداث</strong><small>نشاطات وإعلانات الجامعة</small></span><span class="dash-arrow">←</span></a>
-    </section>
-    <section class="dash-regions">
-     <div class="dash-section-head"><div><span class="dash-kicker">DISCOVER YOUR CAMPUS</span><h2>اكتشف الولايات</h2><p>اختر ولاية لمشاهدة منشورات طلبتها</p></div><span class="dash-section-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div>
-     <div class="dash-wilaya-grid" id="wilayaCards">
-      <button class="dash-wilaya-card" type="button" data-wilaya="وهران"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 35h40M10 34V15h8v19M8 20h12M12 15l2-7 2 7M27 34V22h12v12M25 25h16"/></svg></span><strong>وهران</strong><small>الغرب الجزائري</small></button>
-      <button class="dash-wilaya-card" type="button" data-wilaya="الجزائر"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 35h40M9 34l5-24h6l5 24M11 22h12M29 34V17h12v17M27 21h16"/></svg></span><strong>الجزائر العاصمة</strong><small>وسط البلاد</small></button>
-      <button class="dash-wilaya-card" type="button" data-wilaya="قسنطينة"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 30h40M6 30l10-13 10 13M25 30l9-13 9 13M12 30v6m8-6v6m13-6v6m7-6v6"/></svg></span><strong>قسنطينة</strong><small>الشرق الجزائري</small></button>
-      <button class="dash-wilaya-card" type="button" data-wilaya="عنابة"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 35h40M8 35V20h8v15M20 35V11h9v24M32 35V18h9v17M20 11l4-6 5 6"/></svg></span><strong>عنابة</strong><small>الساحل الشرقي</small></button>
-     </div>
-    </section>
-    <section class="dash-feed" id="latestPostsSection">
-     <div class="dash-section-head dash-feed-head"><div><span class="dash-kicker">CAMPUS COMMUNITY</span><h2>أحدث المنشورات <span>🔥</span></h2><p>آخر ما شاركه الطلبة في CAMPUS ONE</p></div><div class="dash-feed-tools"><button id="refreshFeed" type="button" aria-label="تحديث المنشورات"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg></button><a href="community.html">عرض الكل ←</a></div></div>
-     <div id="postsFeed"><div class="loading">جارٍ تحميل المنشورات...</div></div>
-    </section>
-    <section class="dash-events" id="eventsSection"><span class="dash-event-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><div><span class="dash-kicker">CAMPUS UPDATES</span><h2>الأحداث والإعلانات الجامعية</h2><p>ستظهر هنا الفعاليات والإعلانات المهمة الخاصة بالمجتمع الجامعي.</p></div></section>
-    ${profile.role==='admin' && !adminAccountView ? '<section class="dash-admin"><span class="dash-kicker">ADMINISTRATION</span><h2>لوحة الإدارة</h2><p>إدارة حسابات الطلبة ومحتوى المنصة.</p><a href="admin.html">الانتقال إلى لوحة الإدارة ←</a></section>' : ''}
-   </div>
+    </div>
+    <label class="dashboard-search">
+     <input id="dashboardSearchInput" type="search" placeholder="ابحث في المنشورات..." autocomplete="off">
+     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+    </label>
+   </section>
+
+   <section class="quick-grid" aria-label="اختصارات CAMPUS ONE">
+    <a class="quick-card community" href="community.html">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7-1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM2 20v-1.2A5.8 5.8 0 0 1 7.8 13h2.4a5.8 5.8 0 0 1 5.8 5.8V20H2Zm15.5-7h-1.1a7 7 0 0 1 3.6 6v1h2v-1.3a5.7 5.7 0 0 0-4.5-5.7Z"/></svg>
+     <span class="quick-label">المجتمع<br>الجامعي</span>
+    </a>
+    <a class="quick-card posts" href="my-posts.html">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.3 3.2 5.8L4.5 21l4.2-2.1c1 .3 2.1.5 3.3.5 5.5 0 10-3.6 10-8.4S17.5 3 12 3Zm-4 9.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg>
+     <span class="quick-label">المنشورات</span>
+    </a>
+    <a class="quick-card notices" href="notifications.html">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.5-2.5v11a6 6 0 0 0 0-11ZM14 3v2a9 9 0 0 1 0 18v-2a7 7 0 0 0 0-14V3Z"/></svg>
+     <span class="quick-count" id="quickNotificationCount" hidden>0</span>
+     <span class="quick-label">الإشعارات</span>
+    </a>
+    <a class="quick-card events" href="#eventsSection">
+     <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 2h2v3h6V2h2v3h3a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3V2Zm13 8H4v10h16V10ZM7 13h3v3H7v-3Zm5 0h3v3h-3v-3Zm5 0h2v3h-2v-3Z"/></svg>
+     <span class="quick-label">الأحداث</span>
+    </a>
+   </section>
+
+   <section class="stories-section">
+    <div class="stories-heading">
+     <h2>القصص اليومية</h2>
+     <span>تختفي بعد 24 ساعة</span>
+    </div>
+    <div class="stories-list" id="storiesList">
+     <div class="story-empty">جارٍ تحميل القصص...</div>
+    </div>
+   </section>
+
+   <section class="wilayas-panel">
+    <div class="wilayas-head">
+     <div><h2>الولايات المتاحة <span class="wilayas-pin">●</span></h2><p>اختر ولايتك لتخصيص مساحتك الجامعية</p></div>
+     <span class="wilayas-pin" aria-hidden="true">⌖</span>
+    </div>
+    <div class="wilaya-strip" id="wilayaCards">
+     <button class="wilaya-card" type="button" data-wilaya="وهران"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M38 65V20h9v45M34 26h17M34 33h17M34 40h17M43 12l4 8H38l5-8ZM65 65V37h12v28M62 43h18M68 37l3-10 3 10" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M0 59c18-8 26 3 42-2s31-5 58 1" stroke="#b9e9ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">وهران</span></button>
+     <button class="wilaya-card" type="button" data-wilaya="الجزائر"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M26 63 34 24h8l8 39M30 40h16M28 50h20M34 24l4-12 4 12M58 64V34h19v30M56 39h23M62 34l5-9 5 9" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M0 60c20-5 35 2 50-1s30-4 50 2" stroke="#d7f4ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">الجزائر العاصمة</span></button>
+     <button class="wilaya-card" type="button" data-wilaya="قسنطينة"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M0 50h100M10 50l15-17 15 17M60 50l15-17 15 17M20 50v12m10-12v12m35-12v12m10-12v12" stroke="currentColor" stroke-width="2.8"/><path d="M20 34 30 28l10 6M65 34l10-6 10 6" stroke="#f4deb2" stroke-width="3"/><path d="M0 58c20-3 32 4 50 0s34-3 50 0" stroke="#d7f4ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">قسنطينة</span></button>
+     <button class="wilaya-card" type="button" data-wilaya="عنابة"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#0d4d76"/><path d="M0 59c14-5 28 4 43 0s30-4 57 0" stroke="#b7edff" stroke-width="2"/><path d="M16 57V39h10v18M31 57V30h10v27M48 57V43h12v14M70 57V35h15v22" stroke="currentColor" stroke-width="2.5"/><path d="M31 30h10l-5-8-5 8M70 35h15l-7-8-8 8" stroke="#f6dfb5" stroke-width="2"/></svg></span><span class="wilaya-card-name">عنابة</span></button>
+    </div>
+   </section>
+
+   <section class="feed-section" id="latestPostsSection">
+    <div class="feed-header">
+     <h2 class="section-title">أحدث المنشورات <span>🔥</span></h2>
+     <a class="section-pill" href="community.html">عرض الكل</a>
+    </div>
+    <div id="postsFeed"><div class="loading">جارٍ تحميل المنشورات...</div></div>
+   </section>
+
+   <section class="events-panel" id="eventsSection">
+    <h3>الأحداث والإعلانات الجامعية</h3>
+    <p>ستظهر هنا الفعاليات والإعلانات المهمة الخاصة بالمجتمع الجامعي.</p>
+   </section>
+
+   ${profile.role==='admin'?`
+    <section class="notice">
+     <h3>لوحة الإدارة</h3>
+     <p>إدارة حسابات الطلبة ومحتوى المنصة.</p>
+     <a class="admin-link" href="admin.html">الانتقال إلى لوحة الإدارة ←</a>
+    </section>`:''}
   `;
 
-  if(profile.role==='admin' && !adminAccountView)document.getElementById('adminMenuLink').hidden=false;
-  if(adminAccountView)document.getElementById('adminModeBackLink').hidden=false;
+  if(profile.role==='admin')document.getElementById('adminMenuLink').hidden=false;
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
    const {error}=await supabase.auth.signOut();
-   if(!error)localStorage.removeItem('campus_one_admin_view');
 
    if(error){
     alert('تعذر تسجيل الخروج. حاول مجددًا.');
@@ -3199,13 +1949,11 @@ async function loadDashboard(){
   wilayaSelect.addEventListener('change',()=>{
    localStorage.setItem('campus_one_wilaya',wilayaSelect.value);
    syncWilayaCards();
-   loadPosts();
   });
   document.querySelectorAll('[data-wilaya]').forEach(card=>card.addEventListener('click',()=>{
    wilayaSelect.value=card.dataset.wilaya;
    localStorage.setItem('campus_one_wilaya',card.dataset.wilaya);
    syncWilayaCards();
-   loadPosts();
   }));
   syncWilayaCards();
 
@@ -3235,6 +1983,7 @@ async function loadDashboard(){
 
   await loadSavedPostIds();
   await loadPosts();
+  await loadStories();
   await updateNotificationCount();
   subscribeToNotifications();
 
@@ -3245,171 +1994,20 @@ async function loadDashboard(){
 }
 
 /* أحداث نافذة إنشاء القصة */
-document.querySelectorAll('[data-close-compose]').forEach(element=>element.addEventListener('click',closeStoryComposer));
-document.querySelectorAll('[data-close-story-panel]').forEach(button=>button.addEventListener('click',closeStoryPanels));
+document.querySelectorAll('[data-close-compose]').forEach(element=>{
+ element.addEventListener('click',closeStoryComposer);
+});
+
+document.querySelectorAll('[data-story-type]').forEach(button=>{
+ button.addEventListener('click',()=>setStoryType(button.dataset.storyType));
+});
 
 document.getElementById('storyImageInput').addEventListener('change',event=>{
- const file=event.target.files?.[0];
- if(file)openStoryComposer(file);
+ const file=event.target.files[0];
+ document.getElementById('storyFileName').textContent=file?file.name:'لم يتم اختيار صورة';
 });
 
-document.querySelectorAll('[data-story-action]').forEach(button=>button.addEventListener('click',()=>{
- const action=button.dataset.storyAction;
- if(action!=='draw'&&storyDrawEnabled){
-  storyDrawEnabled=false;
-  document.getElementById('storyDrawCanvas').classList.remove('drawing');
-  const drawButton=document.querySelector('[data-story-action="draw"]');
-  drawButton.classList.remove('active');drawButton.setAttribute('aria-pressed','false');
- }
- if(action==='text'){
-  closeStoryPanels();document.getElementById('storyTextPanel').hidden=false;
-  button.classList.add('active');document.getElementById('storyTextInput').focus();
- }else if(action==='stickers'){
-  const panel=document.getElementById('storyEmojiPanel');const open=panel.hidden;
-  closeStoryPanels();panel.hidden=!open;button.classList.toggle('active',open);button.setAttribute('aria-expanded',String(open));
- }else if(action==='mention'){
-  closeStoryPanels();document.getElementById('storyMentionPanel').hidden=false;
-  button.classList.add('active');document.getElementById('storyMentionInput').focus();
- }else if(action==='draw'){
-  closeStoryPanels();storyDrawEnabled=!storyDrawEnabled;
-  const canvas=document.getElementById('storyDrawCanvas');
-  canvas.classList.toggle('drawing',storyDrawEnabled);
-  button.classList.toggle('active',storyDrawEnabled);button.setAttribute('aria-pressed',String(storyDrawEnabled));
-  if(storyDrawEnabled)document.getElementById('storyDrawPanel').hidden=false;
- }else if(action==='save'){saveStoryDraftImage();}
-}));
-
-document.getElementById('storyCloseEmojiBtn').addEventListener('click',()=>{
- document.getElementById('storyEmojiPanel').hidden=true;
- document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
- document.getElementById('storyEmojiToggleBtn').classList.remove('active');
-});
-document.querySelectorAll('[data-story-sticker]').forEach(button=>button.addEventListener('click',()=>setStorySticker(button.dataset.storySticker)));
-document.querySelectorAll('[data-story-emoji]').forEach(button=>button.addEventListener('click',()=>{
- addStoryDecoration('emoji',button.dataset.storyEmoji);
-}));
-document.querySelectorAll('[data-story-decor]').forEach(button=>button.addEventListener('click',async()=>{
- const kind=button.dataset.storyDecor;
- if(kind==='location'){await addStoryApproxLocation();return;}
- if(kind==='mention'){
-  closeStoryPanels();document.getElementById('storyMentionPanel').hidden=false;
-  document.getElementById('storyMentionInput').focus();return;
- }
- if(kind==='music'){
-  closeStoryPanels();document.getElementById('storyMusicPanel').hidden=false;
-  document.getElementById('storyMusicInput').click();return;
- }
- const now=new Date();
- const values={
-  hashtag:'#CampusOne',
-  date:now.toLocaleDateString('ar-DZ'),
-  time:now.toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})
- };
- addStoryDecoration(kind,values[kind]||'');
-}));
-
-document.getElementById('storyTextInput').addEventListener('input',event=>{
- document.getElementById('storyTextCounter').textContent=event.target.value.length+' / 500';
- updateStoryPreview();updateTextMentionSuggestions();
-});
-document.getElementById('storyMentionInput').addEventListener('input',event=>{
- const term=event.target.value.trim().replace(/^@/,'');
- clearTimeout(storyMentionSearchTimer);
- if(!term){document.getElementById('storyMentionToolSuggestions').hidden=true;return;}
- storyMentionSearchTimer=setTimeout(()=>{
-  searchStoryMentions(term,'storyMentionToolSuggestions',username=>{
-   insertStoryText('@'+username+' ');
-   event.target.value='@'+username;
-   closeStoryPanels();
-  });
- },180);
-});
-document.getElementById('storyAddMentionBtn').addEventListener('click',()=>{
- const input=document.getElementById('storyMentionInput');
- const username=input.value.trim().replace(/^@/,'');
- if(!/^[A-Za-z0-9_]{3,20}$/.test(username)){alert('اكتب يوزر صالح أو اختر حساباً من الاقتراحات.');input.focus();return;}
- insertStoryText('@'+username+' ');input.value='';closeStoryPanels();
-});
-
-document.getElementById('storyTextFont').addEventListener('change',event=>{
- storyTextStyle.fontFamily=event.target.value;updateStoryTextStyle();
-});
-document.getElementById('storyTextFontSize').addEventListener('input',event=>{
- storyTextStyle.fontSize=Number(event.target.value)||28;updateStoryTextStyle();
-});
-document.getElementById('storyElementScale').addEventListener('input',event=>{
- storyTextStyle.scale=Number(event.target.value)/100;updateStoryTextStyle();
-});
-document.getElementById('storyStickerScale').addEventListener('input',event=>{
- storyStickerStyle.scale=Number(event.target.value)/100;updateStoryPreview();
-});
-document.getElementById('storyDecorationScale').addEventListener('input',event=>{
- setSelectedDecorationScale(event.target.value);
-});
-document.querySelectorAll('[data-story-slider-emoji]').forEach(button=>button.addEventListener('click',()=>{
- storySliderEmoji=button.dataset.storySliderEmoji;
- document.querySelectorAll('[data-story-slider-emoji]').forEach(item=>item.classList.toggle('active',item===button));
- updateStoryPreview();
-}));
-
-document.getElementById('storyMusicInput').addEventListener('change',event=>{
- const file=event.target.files?.[0];if(!file)return;
- const allowed=['audio/mpeg','audio/mp3','audio/mp4','audio/m4a','audio/aac','audio/wav','audio/x-wav','audio/ogg','audio/webm','audio/x-m4a'];
- if(!allowed.includes(file.type)||file.size>10*1024*1024){
-  alert('اختر ملفاً صوتياً مدعوماً لا يتجاوز 10 MB.');event.target.value='';return;
- }
- if(storyMusicObjectUrl)URL.revokeObjectURL(storyMusicObjectUrl);
- storyMusicObjectUrl=URL.createObjectURL(file);
- const player=document.getElementById('storyMusicPreview');
- player.src=storyMusicObjectUrl;player.hidden=false;player.load();
- document.getElementById('storyMusicFileName').textContent=file.name;
- document.getElementById('storyMusicRemoveBtn').hidden=false;
-});
-document.getElementById('storyMusicRemoveBtn').addEventListener('click',()=>{
- document.getElementById('storyMusicInput').value='';
- const player=document.getElementById('storyMusicPreview');
- player.pause();player.removeAttribute('src');player.load();player.hidden=true;
- document.getElementById('storyMusicFileName').textContent='لم يتم اختيار موسيقى';
- document.getElementById('storyMusicRemoveBtn').hidden=true;
- if(storyMusicObjectUrl){URL.revokeObjectURL(storyMusicObjectUrl);storyMusicObjectUrl=null;}
-});
-['storyStickerPrompt','storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
- .forEach(id=>document.getElementById(id).addEventListener('input',updateStoryPreview));
-document.getElementById('storyStickerCorrectOption').addEventListener('change',updateStoryPreview);
-document.getElementById('storyStickerType').addEventListener('change',syncStoryStickerControls);
-document.getElementById('storyRemoveStickerBtn').addEventListener('click',()=>{
- document.getElementById('storyStickerType').value='none';
- document.getElementById('storyStickerPrompt').value='';
- ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
- syncStoryStickerControls();
-});
 document.getElementById('publishStoryBtn').addEventListener('click',publishStory);
-
-document.querySelectorAll('[data-draw-color]').forEach(button=>button.addEventListener('click',()=>{
- storyDrawColor=button.dataset.drawColor;
- document.querySelectorAll('[data-draw-color]').forEach(item=>item.classList.toggle('active',item===button));
-}));
-document.getElementById('storyDrawSize').addEventListener('input',event=>{storyDrawWidth=Number(event.target.value)||5;});
-document.getElementById('storyClearDrawBtn').addEventListener('click',()=>{
- const canvas=document.getElementById('storyDrawCanvas');
- canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);storyHasDrawing=false;
-});
-const storyDrawCanvas=document.getElementById('storyDrawCanvas');
-storyDrawCanvas.addEventListener('pointerdown',event=>{
- if(!storyDrawEnabled)return;
- const rect=storyDrawCanvas.getBoundingClientRect();const ctx=storyDrawCanvas.getContext('2d');
- ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=storyDrawColor;ctx.lineWidth=storyDrawWidth;
- ctx.beginPath();ctx.moveTo(event.clientX-rect.left,event.clientY-rect.top);
- storyDrawCanvas.setPointerCapture(event.pointerId);storyHasDrawing=true;
-});
-storyDrawCanvas.addEventListener('pointermove',event=>{
- if(!storyDrawEnabled||!storyDrawCanvas.hasPointerCapture(event.pointerId))return;
- const rect=storyDrawCanvas.getBoundingClientRect();const ctx=storyDrawCanvas.getContext('2d');
- ctx.lineTo(event.clientX-rect.left,event.clientY-rect.top);ctx.stroke();
-});
-storyDrawCanvas.addEventListener('pointerup',event=>{if(storyDrawCanvas.hasPointerCapture(event.pointerId))storyDrawCanvas.releasePointerCapture(event.pointerId);});
-storyDrawCanvas.addEventListener('pointercancel',event=>{if(storyDrawCanvas.hasPointerCapture(event.pointerId))storyDrawCanvas.releasePointerCapture(event.pointerId);});
-window.addEventListener('resize',resizeStoryDrawCanvas);
 
 /* أحداث عارض القصص */
 document.querySelectorAll('[data-close-viewer]').forEach(element=>{
@@ -3464,6 +2062,5 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 
-<script type="module" src="./admin-mode.js"></script>
 </body>
 </html>
