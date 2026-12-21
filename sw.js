@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'campus-one-v19';
+const CACHE_NAME = 'campus-one-v20';
 
 const APP_FILES = [
   './',
