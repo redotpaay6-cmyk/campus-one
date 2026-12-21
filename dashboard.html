@@ -957,12 +957,14 @@ function openStoryComposer(){
  document.body.classList.add('modal-open');
  document.getElementById('storyTextInput').value='';
  document.getElementById('storyImageInput').value='';
- document.getElementById('storyFileName').textContent='اختيار صورة من جهازك';
+ document.getElementById('storyFileName').textContent='لم يتم اختيار صورة';
  document.getElementById('storyStickerType').value='none';
  document.getElementById('storyStickerPrompt').value='';
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('storyStickerCorrectOption').value='0';
  document.getElementById('storyTextCounter').textContent='0 / 500';
+ document.getElementById('storyEmojiPanel').hidden=true;
+ document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
  syncStoryStickerControls();
  setStoryType('text');
 }
@@ -972,6 +974,7 @@ function closeStoryComposer(){
  document.body.classList.remove('modal-open');
  if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
  document.getElementById('storyPreviewImage').hidden=true;
+ document.getElementById('storyEmojiPanel').hidden=true;
 }
 
 function setStorySticker(type){
@@ -1006,6 +1009,10 @@ function syncStoryStickerControls(){
    type==='slider'?'ما العبارة التي ترافق المقياس؟':
    type==='quiz'?'اكتب سؤال الاختبار':
    'اكتب سؤال التصويت';
+  document.getElementById('storyStickerPanelTitle').textContent=
+   type==='question'?'ملصق السؤال':
+   type==='slider'?'مقياس التفاعل':
+   type==='quiz'?'ملصق الاختبار':'ملصق التصويت';
  }
  updateStoryPreview();
 }
@@ -1017,8 +1024,10 @@ function setStoryType(type){
   button.classList.toggle('active',active);
   button.setAttribute('aria-pressed',String(active));
  });
- document.getElementById('storyTextPanel').hidden=type!=='text';
+ document.getElementById('storyTextPanel').hidden=false;
  document.getElementById('storyImagePanel').hidden=type!=='image';
+ document.getElementById('storyTextHeading').textContent=
+  type==='image'?'أضف كتابة على الصورة':'اكتب نص القصة';
  updateStoryPreview();
 }
 
@@ -1037,11 +1046,12 @@ function updateStoryPreview(){
  if(storyType==='image'&&storyPreviewObjectUrl){
   previewImage.hidden=false;
   previewImage.style.backgroundImage='url("'+storyPreviewObjectUrl+'")';
-  previewText.hidden=true;
+  previewText.hidden=!text;
+  previewText.textContent=text;
  }else{
   previewImage.hidden=true;
   previewText.hidden=false;
-  previewText.textContent=text||'اكتب شيئاً تريد مشاركته...';
+  previewText.textContent=text||(storyType==='image'?'اختر صورة لإكمال قصتك':'شارك لحظتك مع الطلبة...');
  }
  previewSticker.hidden=type==='none';
  if(type==='none'){previewSticker.innerHTML='';return;}
@@ -1108,7 +1118,7 @@ async function publishStory(){
   }
   const payload={
    user_id:currentUserId,
-   content:storyType==='text'?(text||stickerPrompt):null,
+   content:storyType==='text'?(text||stickerPrompt):(text||null),
    image_path:imagePath,
    expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
   };
@@ -1232,13 +1242,8 @@ async function renderStories(){
 
  let html = `
   <button class="story-item" type="button" id="addStoryButton">
-   <span class="story-add">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-     <rect x="3" y="3" width="18" height="18" rx="5"/>
-     <circle cx="12" cy="12" r="4"/>
-     <path d="M18 6h.01"/>
-    </svg>
-    <span class="story-add-plus">+</span>
+   <span class="story-add story-add-modern">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
    </span>
    <span class="story-name">قصتك</span>
   </button>`;
@@ -1322,6 +1327,12 @@ async function showCurrentStory(){
    img.src=signedUrl;
    img.alt='صورة القصة';
    content.appendChild(img);
+  }
+  if(story.content){
+   const caption=document.createElement('div');
+   caption.className='story-viewer-text-overlay';
+   caption.textContent=story.content;
+   content.appendChild(caption);
   }
  }else{
   const text=document.createElement('div');
@@ -2382,6 +2393,39 @@ document.querySelectorAll('[data-story-type]').forEach(button=>{
 
 document.querySelectorAll('[data-story-sticker]').forEach(button=>{
  button.addEventListener('click',()=>setStorySticker(button.dataset.storySticker));
+});
+
+document.getElementById('storyEmojiToggleBtn').addEventListener('click',()=>{
+ const panel=document.getElementById('storyEmojiPanel');
+ panel.hidden=!panel.hidden;
+ document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded',String(!panel.hidden));
+});
+
+document.getElementById('storyCloseEmojiBtn').addEventListener('click',()=>{
+ document.getElementById('storyEmojiPanel').hidden=true;
+ document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
+});
+
+document.querySelectorAll('[data-story-emoji]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const field=document.getElementById('storyTextInput');
+  const emoji=button.dataset.storyEmoji;
+  const start=field.selectionStart??field.value.length;
+  const end=field.selectionEnd??field.value.length;
+  field.value=field.value.slice(0,start)+emoji+field.value.slice(end);
+  field.focus();
+  const pos=start+emoji.length;
+  field.setSelectionRange(pos,pos);
+  document.getElementById('storyTextCounter').textContent=field.value.length+' / 500';
+  updateStoryPreview();
+ });
+});
+
+document.getElementById('storyRemoveStickerBtn').addEventListener('click',()=>{
+ document.getElementById('storyStickerType').value='none';
+ document.getElementById('storyStickerPrompt').value='';
+ ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
+ syncStoryStickerControls();
 });
 
 document.getElementById('storyImageInput').addEventListener('change',event=>{
