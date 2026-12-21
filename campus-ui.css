@@ -475,3 +475,8 @@ html{scroll-behavior:smooth}
  .story-sticker-choice{min-height:56px!important;font-size:7px!important}
  .story-sticker-options-modern{grid-template-columns:1fr!important}
 }
+
+/* Layer story media and preview controls above the preview canvas background */
+.story-preview-image{z-index:0!important}
+.story-preview-glow{z-index:1!important}
+.story-preview-top,.story-preview-text,.story-preview-sticker,.story-preview-bottom{z-index:2!important}
