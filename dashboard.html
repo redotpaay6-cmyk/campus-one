@@ -1106,7 +1106,9 @@ async function publishStory(){
   if(!allowed.includes(file.type)){alert('نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.');return}
   if(file.size>5*1024*1024){alert('حجم الصورة أكبر من 5 MB.');return}
  }
- button.disabled=true;button.textContent='جارٍ النشر...';
+ button.disabled=true;
+ const publishLabel=button.querySelector('span');
+ if(publishLabel)publishLabel.textContent='جارٍ النشر...';
  let imagePath=null,createdStoryId=null;
  try{
   if(storyType==='image'){
@@ -1148,7 +1150,8 @@ async function publishStory(){
   if(imagePath)await supabase.storage.from('campus-stories').remove([imagePath]);
   alert('تعذر نشر القصة: '+(error.message||'تحقق من صلاحيات القصص والتخزين ثم حاول مجددًا.'));
  }finally{
-  button.disabled=false;button.textContent='نشر القصة';
+  button.disabled=false;
+  if(publishLabel)publishLabel.textContent='نشر';
  }
 }
 async function loadStories(){
