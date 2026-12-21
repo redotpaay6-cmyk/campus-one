@@ -2098,7 +2098,7 @@ async function showCurrentStory(){
   caption.style.setProperty('left',(Number(style.x)||50)+'%','important');
   caption.style.setProperty('top',(Number(style.y)||(story.image_path?42:50))+'%','important');
   caption.style.setProperty('right','auto','important');caption.style.setProperty('bottom','auto','important');
-  caption.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(style.scale)||1)+')','important');
+  caption.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(style.rotation)||0)+'deg) scale('+(Number(style.scale)||1)+')','important');
   caption.style.setProperty('font-family',style.fontFamily||'Arial','important');
   caption.style.setProperty('font-size',(Number(style.fontSize)||28)+'px','important');
   caption.style.setProperty('color',style.color||'#fff','important');
@@ -2110,7 +2110,7 @@ async function showCurrentStory(){
   chip.textContent=item.text||'';
   chip.style.setProperty('left',(Number(item.x)||50)+'%');
   chip.style.setProperty('top',(Number(item.y)||55)+'%');
-  chip.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(item.scale)||1)+')');
+  chip.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(item.rotation)||0)+'deg) scale('+(Number(item.scale)||1)+')');
   content.appendChild(chip);
  });
  let storyAudioPlayer=null;
@@ -2175,7 +2175,7 @@ async function loadStorySticker(story){
  panel.style.setProperty('left',(Number(stickerStyle.x)||50)+'%','important');
  panel.style.setProperty('top',(Number(stickerStyle.y)||76)+'%','important');
  panel.style.setProperty('right','auto','important');panel.style.setProperty('bottom','auto','important');
- panel.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(stickerStyle.scale)||1)+')','important');
+ panel.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(stickerStyle.rotation)||0)+'deg) scale('+(Number(stickerStyle.scale)||1)+')','important');
  const options=Array.isArray(sticker.options)?sticker.options:[];
  const sliderEmoji=options[0]||'😍';
  const isMine=story.user_id===currentUserId;
