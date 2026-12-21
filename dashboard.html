@@ -868,57 +868,6 @@ header{
 
 .story-location-note{display:block!important;margin:8px 3px 2px!important;color:#8eafd5!important;font-size:9px!important;line-height:1.6!important;text-align:center!important}
 
-
-/* Premium glass controls + direct multi-touch story element editing */
-.story-glass-tools{
- background:linear-gradient(145deg,rgba(215,235,255,.17),rgba(17,54,101,.36))!important;
- border:1px solid rgba(224,241,255,.36)!important;
- box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 16px 38px rgba(0,0,0,.4),0 0 22px rgba(65,151,255,.13)!important;
-}
-.story-glass-tools .story-tool{
- position:relative!important;overflow:hidden!important;
- border:1px solid rgba(238,247,255,.36)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(151,198,255,.075))!important;
- box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px rgba(4,23,52,.16),0 7px 18px rgba(0,0,0,.24)!important;
-}
-.story-glass-tools .story-tool::before{
- content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
- background:linear-gradient(125deg,rgba(255,255,255,.2),transparent 42%,rgba(104,174,255,.08))!important;
-}
-.story-glass-tools .story-tool-icon{
- width:32px!important;height:32px!important;border-radius:11px!important;
- border:1px solid rgba(255,255,255,.42)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.075))!important;
- box-shadow:inset 0 1px rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.18)!important;
-}
-.story-glass-tools .story-tool-icon svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))!important}
-.story-preview-text,.story-preview-sticker,.story-decor-chip{
- touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;
- cursor:grab!important;will-change:transform,left,top!important;
-}
-.story-preview-text:active,.story-preview-sticker:active,.story-decor-chip:active{cursor:grabbing!important}
-.story-preview-text{min-width:36px!important;min-height:34px!important;padding:5px 9px!important;border:1px dashed rgba(255,255,255,.35)!important;border-radius:10px!important}
-.story-preview-sticker{touch-action:none!important;transform-origin:center center!important}
-.story-decor-chip{transform-origin:center center!important}
-.story-text-format-row select,.story-text-format-row input,.story-size-control input{
- accent-color:#4ca0ff!important;
-}
-.story-music-picker{
- border:1px solid rgba(195,225,255,.36)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055))!important;
- box-shadow:inset 0 1px rgba(255,255,255,.2),0 7px 18px rgba(0,0,0,.16)!important;
-}
-.story-sticker-tile,.story-interactive-tile,.story-slider-emoji-options button{
- border-color:rgba(222,239,255,.34)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055))!important;
- box-shadow:inset 0 1px rgba(255,255,255,.28),0 7px 16px rgba(0,0,0,.2)!important;
- backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
-}
-.story-sticker-tile-icon{
- border:1px solid rgba(255,255,255,.24)!important;border-radius:10px!important;
- background:rgba(255,255,255,.09)!important;
-}
-
 </style>
  <link rel="stylesheet" href="./campus-ui.css">
 </head>
@@ -1181,22 +1130,6 @@ const main = document.getElementById('mainContent');
 const notificationCount = document.getElementById('notificationCount');
 const navNotificationCount = document.getElementById('navNotificationCount');
 
-function withDashboardTimeout(promise, milliseconds, message){
- let timeoutId;
- const timeout=new Promise((_,reject)=>{
-  timeoutId=window.setTimeout(()=>reject(new Error(message)),milliseconds);
- });
- return Promise.race([promise,timeout]).finally(()=>window.clearTimeout(timeoutId));
-}
-
-function showDashboardRetry(message){
- main.innerHTML=`<div class="loading" role="alert">
-  <p>${message}</p>
-  <button id="dashboardRetryBtn" type="button" style="margin-top:14px;padding:11px 18px;border:1px solid #438de8;border-radius:12px;background:#123b70;color:#fff;font-weight:700">إعادة المحاولة</button>
- </div>`;
- document.getElementById('dashboardRetryBtn')?.addEventListener('click',()=>window.location.reload());
-}
-
 let currentUserId = null;
 let notificationChannel = null;
 let publicProfiles = new Map();
@@ -1217,8 +1150,8 @@ let storyDrawColor = '#ffffff';
 let storyDrawWidth = 5;
 let storyHasDrawing = false;
 let storyDecorations = [];
-let storyTextStyle = {x:50,y:42,scale:1,rotation:0,fontFamily:'Arial',fontSize:28};
-let storyStickerStyle = {x:50,y:76,scale:1,rotation:0};
+let storyTextStyle = {x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
+let storyStickerStyle = {x:50,y:76,scale:1};
 let storySliderEmoji = '😍';
 let storyMusicObjectUrl = null;
 let storyMentionSearchTimer = null;
@@ -1362,8 +1295,8 @@ function openStoryComposer(selectedFile){
  document.getElementById('storyMentionInput').value='';
  document.getElementById('storyMentionSuggestions').hidden=true;
  document.getElementById('storyMentionToolSuggestions').hidden=true;
- storyTextStyle={x:50,y:42,scale:1,rotation:0,fontFamily:'Arial',fontSize:28};
- storyStickerStyle={x:50,y:76,scale:1,rotation:0};
+ storyTextStyle={x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
+ storyStickerStyle={x:50,y:76,scale:1};
  storySliderEmoji='😍';
  storyDecorations=[];
  selectedStoryDecorationId=null;
@@ -1470,9 +1403,8 @@ async function saveStoryDraftImage(){
    const lineHeight=fontSize*1.28;
    const x=canvas.width*(Number(storyTextStyle.x)||50)/100;
    const y=canvas.height*(Number(storyTextStyle.y)||42)/100;
-   ctx.translate(x,y);ctx.rotate((Number(storyTextStyle.rotation)||0)*Math.PI/180);
    const totalHeight=lines.length*lineHeight;
-   lines.forEach((item,index)=>ctx.fillText(item,0,-totalHeight/2+lineHeight*(index+.5),maxWidth));
+   lines.forEach((item,index)=>ctx.fillText(item,x,y-totalHeight/2+lineHeight*(index+.5),maxWidth));
    ctx.restore();
   }
 
@@ -1486,13 +1418,12 @@ async function saveStoryDraftImage(){
    const w=Math.min(900,ctx.measureText(label).width+paddingX*2),h=fontSize+paddingY*2;
    const x=canvas.width*(Number(item.x)||50)/100;
    const y=canvas.height*(Number(item.y)||55)/100;
-   ctx.translate(x,y);ctx.rotate((Number(item.rotation)||0)*Math.PI/180);
-   const left=-w/2,top=-h/2,radius=h/2;
+   const left=x-w/2,top=y-h/2,radius=h/2;
    ctx.fillStyle='rgba(8,28,60,.82)';
    ctx.beginPath();ctx.roundRect(left,top,w,h,radius);ctx.fill();
    ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke();
    ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
-   ctx.shadowColor='#00152dcc';ctx.shadowBlur=5;ctx.fillText(label,0,0,w-18);
+   ctx.shadowColor='#00152dcc';ctx.shadowBlur=5;ctx.fillText(label,x,y,w-18);
    ctx.restore();
   });
 
@@ -1506,31 +1437,29 @@ async function saveStoryDraftImage(){
     .map(id=>document.getElementById(id).value.trim()).filter(Boolean);
    ctx.save();
    const stickerScale=Number(storyStickerStyle.scale)||1;
-   const cardWidth=850*stickerScale;
+   const cardWidth=850*stickerScale,cardLeft=canvas.width*(Number(storyStickerStyle.x)||50)/100-cardWidth/2;
    const x=canvas.width*(Number(storyStickerStyle.x)||50)/100;
    const y=canvas.height*(Number(storyStickerStyle.y)||76)/100;
-   ctx.translate(x,y);ctx.rotate((Number(storyStickerStyle.rotation)||0)*Math.PI/180);
-   const cardLeft=-cardWidth/2;
    const optionCount=stickerType==='poll'||stickerType==='quiz'?Math.max(2,options.length):1;
    const cardHeight=(92+optionCount*76)*stickerScale;
-   const top=-cardHeight/2;
+   const top=y-cardHeight/2;
    ctx.fillStyle='rgba(255,255,255,.97)';
    ctx.beginPath();ctx.roundRect(cardLeft,top,cardWidth,cardHeight,34*stickerScale);ctx.fill();
    ctx.fillStyle='#142c4a';ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.font='bold '+(34*stickerScale)+'px Arial';
-   ctx.fillText(prompt,0,top+48*stickerScale,cardWidth-42);
+   ctx.fillText(prompt,x,top+48*stickerScale,cardWidth-42);
    if(stickerType==='poll'||stickerType==='quiz'){
     const list=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
     list.forEach((option,index)=>{
      const oy=top+(105+index*76)*stickerScale;
      ctx.fillStyle='#eaf1fb';ctx.beginPath();ctx.roundRect(cardLeft+24*stickerScale,oy-25*stickerScale,cardWidth-48*stickerScale,52*stickerScale,22*stickerScale);ctx.fill();
-     ctx.fillStyle='#142c4a';ctx.font='bold '+(27*stickerScale)+'px Arial';ctx.fillText(option,0,oy,cardWidth-80);
+     ctx.fillStyle='#142c4a';ctx.font='bold '+(27*stickerScale)+'px Arial';ctx.fillText(option,x,oy,cardWidth-80);
     });
    }else if(stickerType==='question'){
     ctx.fillStyle='#eaf1fb';ctx.beginPath();ctx.roundRect(cardLeft+24*stickerScale,top+105*stickerScale,cardWidth-48*stickerScale,56*stickerScale,22*stickerScale);ctx.fill();
-    ctx.fillStyle='#56708f';ctx.font='24px Arial';ctx.fillText('اكتب إجابتك...',0,top+133*stickerScale,cardWidth-80);
+    ctx.fillStyle='#56708f';ctx.font='24px Arial';ctx.fillText('اكتب إجابتك...',x,top+133*stickerScale,cardWidth-80);
    }else{
-    ctx.font='45px Arial';ctx.fillText(storySliderEmoji,0,top+120*stickerScale);
+    ctx.font='45px Arial';ctx.fillText(storySliderEmoji,x,top+120*stickerScale);
     ctx.fillStyle='#dbeafe';ctx.beginPath();ctx.roundRect(cardLeft+90*stickerScale,top+160*stickerScale,cardWidth-180*stickerScale,13*stickerScale,12);ctx.fill();
    }
    ctx.restore();
@@ -1552,7 +1481,7 @@ function applyStoryElementTransform(element,state){
  if(!element||!state)return;
  element.style.setProperty('left',(Number(state.x)||50)+'%','important');
  element.style.setProperty('top',(Number(state.y)||50)+'%','important');
- element.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(state.rotation)||0)+'deg) scale('+(Number(state.scale)||1)+')','important');
+ element.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(state.scale)||1)+')','important');
 }
 function storyElementState(kind,id){
  if(kind==='text')return storyTextStyle;
@@ -1562,63 +1491,28 @@ function storyElementState(kind,id){
 function bindStoryMovable(element,kind,id){
  if(!element||element.dataset.movableBound==='true')return;
  element.dataset.movableBound='true';
- element.style.touchAction='none';
- const pointers=new Map();
- let dragOrigin=null,gestureOrigin=null;
- const point=(event)=>({x:event.clientX,y:event.clientY});
- const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
- const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
- const midpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
- const beginGesture=()=>{
-  const values=[...pointers.values()];
-  if(values.length>=2){
-   const a=values[0],b=values[1],mid=midpoint(a,b);
-   gestureOrigin={distance:Math.max(1,distance(a,b)),angle:angle(a,b),scale:Number(state.scale)||1,rotation:Number(state.rotation)||0};
-   dragOrigin={x:mid.x,y:mid.y,stateX:Number(state.x)||50,stateY:Number(state.y)||50};
-  }else if(values.length===1){
-   const p=values[0];
-   dragOrigin={x:p.x,y:p.y,stateX:Number(state.x)||50,stateY:Number(state.y)||50};
-   gestureOrigin=null;
-  }
- };
- const state=storyElementState(kind,id);
- if(!state)return;
  element.addEventListener('pointerdown',event=>{
   if(event.target.closest('input,button,textarea,select'))return;
-  if(kind==='decoration')selectedStoryDecorationId=id;
-  pointers.set(event.pointerId,point(event));
-  beginGesture();
-  try{element.setPointerCapture(event.pointerId);}catch(_){}
-  event.preventDefault();
- });
- element.addEventListener('pointermove',event=>{
-  if(!pointers.has(event.pointerId))return;
-  pointers.set(event.pointerId,point(event));
-  const values=[...pointers.values()];
+  const state=storyElementState(kind,id);
+  if(!state)return;
   const canvas=document.getElementById('storyLivePreview');
   const rect=canvas.getBoundingClientRect();
-  if(values.length>=2&&gestureOrigin){
-   const a=values[0],b=values[1],mid=midpoint(a,b);
-   const ratio=distance(a,b)/gestureOrigin.distance;
-   state.scale=Math.max(.45,Math.min(2.6,gestureOrigin.scale*ratio));
-   state.rotation=gestureOrigin.rotation+(angle(a,b)-gestureOrigin.angle);
-   state.x=Math.min(94,Math.max(6,(mid.x-rect.left)/rect.width*100));
-   state.y=Math.min(94,Math.max(6,(mid.y-rect.top)/rect.height*100));
-  }else if(values.length===1&&dragOrigin){
-   const p=values[0];
-   state.x=Math.min(94,Math.max(6,dragOrigin.stateX+(p.x-dragOrigin.x)/rect.width*100));
-   state.y=Math.min(94,Math.max(6,dragOrigin.stateY+(p.y-dragOrigin.y)/rect.height*100));
-  }
-  applyStoryElementTransform(element,state);
+  const move=moveEvent=>{
+   state.x=Math.min(94,Math.max(6,(moveEvent.clientX-rect.left)/rect.width*100));
+   state.y=Math.min(94,Math.max(6,(moveEvent.clientY-rect.top)/rect.height*100));
+   applyStoryElementTransform(element,state);
+  };
+  const finish=()=>{
+   window.removeEventListener('pointermove',move);
+   window.removeEventListener('pointerup',finish);
+   window.removeEventListener('pointercancel',finish);
+  };
+  window.addEventListener('pointermove',move);
+  window.addEventListener('pointerup',finish,{once:true});
+  window.addEventListener('pointercancel',finish,{once:true});
+  if(kind==='decoration')selectedStoryDecorationId=id;
+  event.preventDefault();
  });
- const finish=event=>{
-  if(!pointers.has(event.pointerId))return;
-  pointers.delete(event.pointerId);
-  beginGesture();
- };
- element.addEventListener('pointerup',finish);
- element.addEventListener('pointercancel',finish);
- element.addEventListener('lostpointercapture',finish);
 }
 function renderStoryDecorations(){
  const layer=document.getElementById('storyDecorationsLayer');
@@ -1636,7 +1530,7 @@ function renderStoryDecorations(){
  });
 }
 function addStoryDecoration(kind,text){
- const item={id:crypto.randomUUID(),kind,text,x:50,y:55,scale:1,rotation:0};
+ const item={id:crypto.randomUUID(),kind,text,x:50,y:55,scale:1};
  storyDecorations.push(item);
  selectedStoryDecorationId=item.id;
  renderStoryDecorations();
@@ -2118,7 +2012,7 @@ async function showCurrentStory(){
   caption.style.setProperty('left',(Number(style.x)||50)+'%','important');
   caption.style.setProperty('top',(Number(style.y)||(story.image_path?42:50))+'%','important');
   caption.style.setProperty('right','auto','important');caption.style.setProperty('bottom','auto','important');
-  caption.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(style.rotation)||0)+'deg) scale('+(Number(style.scale)||1)+')','important');
+  caption.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(style.scale)||1)+')','important');
   caption.style.setProperty('font-family',style.fontFamily||'Arial','important');
   caption.style.setProperty('font-size',(Number(style.fontSize)||28)+'px','important');
   caption.style.setProperty('color',style.color||'#fff','important');
@@ -2130,7 +2024,7 @@ async function showCurrentStory(){
   chip.textContent=item.text||'';
   chip.style.setProperty('left',(Number(item.x)||50)+'%');
   chip.style.setProperty('top',(Number(item.y)||55)+'%');
-  chip.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(item.rotation)||0)+'deg) scale('+(Number(item.scale)||1)+')');
+  chip.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(item.scale)||1)+')');
   content.appendChild(chip);
  });
  let storyAudioPlayer=null;
@@ -2195,7 +2089,7 @@ async function loadStorySticker(story){
  panel.style.setProperty('left',(Number(stickerStyle.x)||50)+'%','important');
  panel.style.setProperty('top',(Number(stickerStyle.y)||76)+'%','important');
  panel.style.setProperty('right','auto','important');panel.style.setProperty('bottom','auto','important');
- panel.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(stickerStyle.rotation)||0)+'deg) scale('+(Number(stickerStyle.scale)||1)+')','important');
+ panel.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(stickerStyle.scale)||1)+')','important');
  const options=Array.isArray(sticker.options)?sticker.options:[];
  const sliderEmoji=options[0]||'😍';
  const isMine=story.user_id===currentUserId;
@@ -3019,34 +2913,21 @@ async function publishDashboardPost(){
 
 async function loadDashboard(){
  try{
-  const {data:{session},error:sessionError}=await withDashboardTimeout(
-   supabase.auth.getSession(),
-   12000,
-   'انتهت مهلة التحقق من جلسة الدخول.'
-  );
+  const {data:{user},error:userError}=await supabase.auth.getUser();
 
-  if(sessionError)throw sessionError;
-
-  const user=session?.user;
-  if(!user){
+  if(userError || !user){
    location.replace('auth.html');
    return;
   }
 
   currentUserId=user.id;
 
-  const {data:profile,error:profileError}=await withDashboardTimeout(
-   supabase.from('profiles')
-    .select('full_name,university,specialty,role,is_verified,account_status')
-    .eq('id',user.id).maybeSingle(),
-   15000,
-   'انتهت مهلة تحميل بيانات الحساب.'
-  );
+  const {data:profile,error:profileError}=await supabase.from('profiles')
+   .select('full_name,university,specialty,role,is_verified,account_status')
+   .eq('id',user.id).single();
 
   if(profileError || !profile){
-   console.error('CAMPUS ONE profile loading:',profileError||'Profile row not found');
-   showDashboardRetry('تعذر تحميل بيانات حسابك من الخادم. تحقق من الاتصال ثم أعد المحاولة.');
-   window.dispatchEvent(new Event('campus-dashboard-ready'));
+   main.innerHTML='<div class="loading">تعذر تحميل بيانات الحساب. حاول تحديث الصفحة.</div>';
    return;
   }
 
@@ -3142,9 +3023,7 @@ async function loadDashboard(){
     </section>`:''}
   `;
 
-  window.dispatchEvent(new Event('campus-dashboard-ready'));
-
-   if(profile.role==='admin' && !adminAccountView)document.getElementById('adminMenuLink').hidden=false;
+  if(profile.role==='admin' && !adminAccountView)document.getElementById('adminMenuLink').hidden=false;
   if(adminAccountView)document.getElementById('adminModeBackLink').hidden=false;
 
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
@@ -3220,9 +3099,8 @@ async function loadDashboard(){
   subscribeToNotifications();
 
  }catch(error){
-  console.error('CAMPUS ONE dashboard startup:',error);
-  showDashboardRetry('تعذر تحميل الصفحة الرئيسية. تحقق من اتصال الإنترنت ثم أعد المحاولة.');
-  window.dispatchEvent(new Event('campus-dashboard-ready'));
+  console.error(error);
+  main.innerHTML='<div class="loading">حدث خطأ أثناء تحميل الصفحة.</div>';
  }
 }
 
@@ -3430,17 +3308,6 @@ document.querySelectorAll('.bottom-nav a').forEach(item=>{
 });
 
 loadDashboard();
-</script>
-
-<script>
-(() => {
- const timer=window.setTimeout(()=>{
-  const main=document.getElementById('mainContent');
-  if(!main || !main.textContent.includes('جارٍ تحميل حسابك'))return;
-  main.innerHTML='<div class="loading" role="alert"><p>تعذر تشغيل الصفحة الرئيسية. تحقق من الاتصال ثم أعد المحاولة.</p><button type="button" style="margin-top:14px;padding:11px 18px;border:1px solid #438de8;border-radius:12px;background:#123b70;color:#fff;font-weight:700" onclick="window.location.reload()">إعادة المحاولة</button></div>';
- },25000);
- window.addEventListener('campus-dashboard-ready',()=>window.clearTimeout(timer),{once:true});
-})();
 </script>
 
 <script>
