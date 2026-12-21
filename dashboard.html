@@ -1058,7 +1058,7 @@ header{
    </section>
 
    <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
-   <input id="storyMusicInput" class="story-file-input" type="file" accept="audio/mpeg,audio/mp4,audio/aac,audio/wav,audio/ogg,audio/webm,audio/x-m4a">
+   <input id="storyMusicInput" class="story-file-input" type="file" accept="audio/*">
   </div>
  </section>
 </div>
@@ -1695,7 +1695,7 @@ async function publishStory(){
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('اختر صورة JPG أو PNG أو WEBP.');return;}
  if(file.size>5*1024*1024){alert('حجم الصورة أكبر من 5 MB.');return;}
  if(musicFile){
-  const allowedAudio=['audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/ogg','audio/webm','audio/x-m4a'];
+  const allowedAudio=['audio/mpeg','audio/mp3','audio/mp4','audio/m4a','audio/aac','audio/wav','audio/x-wav','audio/ogg','audio/webm','audio/x-m4a'];
   if(!allowedAudio.includes(musicFile.type)){alert('صيغة الموسيقى غير مدعومة. اختر MP3 أو M4A أو WAV أو OGG.');return;}
   if(musicFile.size>10*1024*1024){alert('حجم ملف الموسيقى أكبر من 10 MB.');return;}
  }
@@ -3116,7 +3116,7 @@ document.querySelectorAll('[data-story-slider-emoji]').forEach(button=>button.ad
 
 document.getElementById('storyMusicInput').addEventListener('change',event=>{
  const file=event.target.files?.[0];if(!file)return;
- const allowed=['audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/ogg','audio/webm','audio/x-m4a'];
+ const allowed=['audio/mpeg','audio/mp3','audio/mp4','audio/m4a','audio/aac','audio/wav','audio/x-wav','audio/ogg','audio/webm','audio/x-m4a'];
  if(!allowed.includes(file.type)||file.size>10*1024*1024){
   alert('اختر ملفاً صوتياً مدعوماً لا يتجاوز 10 MB.');event.target.value='';return;
  }
