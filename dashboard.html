@@ -1576,7 +1576,13 @@ function setStorySticker(type){
  const select=document.getElementById('storyStickerType');
  if(!select)return;
  select.value=type;
+ closeStoryPanels();
+ document.getElementById('storyEmojiPanel').hidden=false;
+ document.getElementById('storyEmojiToggleBtn').classList.add('active');
+ document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','true');
  syncStoryStickerControls();
+ document.getElementById('storyStickerEditorBody').hidden=false;
+ document.getElementById('storyStickerEditorBody').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
 function syncStoryStickerControls(){
@@ -1584,9 +1590,11 @@ function syncStoryStickerControls(){
  const choices=document.getElementById('storyStickerOptionsPanel');
  const correct=document.getElementById('storyStickerCorrectWrap');
  const editor=document.getElementById('storyStickerEditorBody');
+ const sliderEmoji=document.getElementById('storySliderEmojiWrap');
  if(choices)choices.hidden=!(type==='poll'||type==='quiz');
  if(correct)correct.hidden=type!=='quiz';
  if(editor)editor.hidden=type==='none';
+ if(sliderEmoji)sliderEmoji.hidden=type!=='slider';
  document.querySelectorAll('[data-story-sticker]').forEach(button=>{
   const active=button.dataset.storySticker===type;
   button.classList.toggle('active',active);
@@ -1594,35 +1602,28 @@ function syncStoryStickerControls(){
  });
  const prompt=document.getElementById('storyStickerPrompt');
  if(prompt){
-  prompt.placeholder=
-   type==='question'?'اطرح سؤالاً ودع الطلبة يجيبون...':
+  prompt.placeholder=type==='question'?'اطرح سؤالاً ودع الطلبة يجيبون...':
    type==='slider'?'مثلاً: إلى أي درجة أعجبتك الفكرة؟':
-   type==='quiz'?'اكتب سؤال الاختبار...':
+   type==='quiz'?'اكتب سؤال الاختيار...':
    type==='poll'?'اكتب سؤال التصويت...':'اكتب عبارة أو سؤالاً للتفاعل';
   document.getElementById('storyStickerPromptLabel').textContent=
    type==='question'?'ما السؤال الذي تريد طرحه؟':
    type==='slider'?'ما العبارة التي ترافق المقياس؟':
-   type==='quiz'?'اكتب سؤال الاختبار':
-   'اكتب سؤال التصويت';
+   type==='quiz'?'اكتب سؤال الاختيار':'اكتب سؤال التصويت';
   document.getElementById('storyStickerPanelTitle').textContent=
    type==='question'?'ملصق السؤال':
    type==='slider'?'مقياس التفاعل':
-   type==='quiz'?'ملصق الاختبار':'ملصق التصويت';
+   type==='quiz'?'ملصق الاختيار':'ملصق التصويت';
  }
+ document.querySelectorAll('[data-story-slider-emoji]').forEach(button=>{
+  button.classList.toggle('active',button.dataset.storySliderEmoji===storySliderEmoji);
+ });
  updateStoryPreview();
 }
 
 function setStoryType(type){
  storyType=type;
- document.querySelectorAll('[data-story-type]').forEach(button=>{
-  const active=button.dataset.storyType===type;
-  button.classList.toggle('active',active);
-  button.setAttribute('aria-pressed',String(active));
- });
  document.getElementById('storyTextPanel').hidden=false;
- document.getElementById('storyImagePanel').hidden=type!=='image';
- document.getElementById('storyTextHeading').textContent=
-  type==='image'?'أضف كتابة على الصورة':'اكتب نص القصة';
  updateStoryPreview();
 }
 
@@ -1638,36 +1639,39 @@ function updateStoryPreview(){
  const options=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
   .map(id=>document.getElementById(id).value.trim()).filter(Boolean);
  preview.dataset.mode=storyType;
- if(storyType==='image'&&storyPreviewObjectUrl){
+ if(storyPreviewObjectUrl){
   previewImage.hidden=false;
   previewImage.style.backgroundImage='url("'+storyPreviewObjectUrl+'")';
-  previewText.hidden=!text;
-  previewText.textContent=text;
- }else{
-  previewImage.hidden=true;
-  previewText.hidden=false;
-  previewText.textContent=text||(storyType==='image'?'اختر صورة لإكمال قصتك':'شارك لحظتك مع الطلبة...');
- }
+ }else{previewImage.hidden=true;}
+ previewText.hidden=!text;
+ previewText.textContent=text;
+ updateStoryTextStyle();
+ bindStoryMovable(previewText,'text');
  previewSticker.hidden=type==='none';
- if(type==='none'){previewSticker.innerHTML='';return;}
- const safePrompt=escapeHTML(prompt||(
-  type==='poll'?'ما رأيكم؟':
-  type==='question'?'اسألني أي شيء':
-  type==='quiz'?'اختبر معلوماتك':
-  'قيّم التجربة'
- ));
- let body='';
- if(type==='poll'||type==='quiz'){
-  const items=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
-  const correctChoice=Number(document.getElementById('storyStickerCorrectOption').value||0);
-  body=items.map((item,index)=>'<div class="story-preview-option">'+(type==='quiz'&&index===correctChoice?'<b>✓</b>':'<i></i>')+'<span>'+escapeHTML(item)+'</span></div>').join('');
- }else if(type==='question'){
-  body='<div class="story-preview-answer">اكتب إجابتك...</div>';
- }else if(type==='slider'){
-  body='<div class="story-preview-slider"><span>😎</span><div><i></i></div><span>💙</span></div>';
+ if(type==='none')previewSticker.innerHTML='';
+ else{
+  const safePrompt=escapeHTML(prompt||(
+   type==='poll'?'ما رأيكم؟':
+   type==='question'?'اسألني أي شيء':
+   type==='quiz'?'اختبر معلوماتك':'قيّم التجربة'
+  ));
+  let body='';
+  if(type==='poll'||type==='quiz'){
+   const items=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
+   const correctChoice=Number(document.getElementById('storyStickerCorrectOption').value||0);
+   body=items.map((item,index)=>'<div class="story-preview-option">'+
+    (type==='quiz'&&index===correctChoice?'<b>✓</b>':'<i></i>')+
+    '<span>'+escapeHTML(item)+'</span></div>').join('');
+  }else if(type==='question')body='<div class="story-preview-answer">اكتب إجابتك...</div>';
+  else if(type==='slider')body='<div class="story-preview-slider"><span class="story-preview-slider-emoji">'+
+    escapeHTML(storySliderEmoji)+'</span><div class="story-preview-slider-track"><i></i></div><span>100%</span></div>';
+  previewSticker.innerHTML='<strong>'+safePrompt+'</strong>'+body;
+  applyStoryElementTransform(previewSticker,storyStickerStyle);
+  bindStoryMovable(previewSticker,'sticker');
  }
- previewSticker.innerHTML='<strong>'+safePrompt+'</strong>'+body;
+ renderStoryDecorations();
 }
+
 async function publishStory(){
  const button=document.getElementById('publishStoryBtn');
  const text=document.getElementById('storyTextInput').value.trim();
