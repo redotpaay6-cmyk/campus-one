@@ -963,6 +963,81 @@ header{
  .home-shortcut small{font-size:8px}
 }
 
+
+/* CAMPUS ONE — rebuilt dashboard, preserving the existing data/actions */
+.dash-home{max-width:980px;margin:0 auto;display:grid;gap:17px;padding-bottom:18px}
+.dash-home *{box-sizing:border-box}
+.dash-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:174px;padding:24px 23px;border-radius:25px;background:linear-gradient(125deg,#071b35 0%,#102f55 55%,#17609a 100%);border:1px solid rgba(133,190,245,.25);box-shadow:0 15px 34px rgba(10,38,70,.18);color:#f7fbff}
+.dash-hero:before,.dash-hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+.dash-hero:before{width:260px;height:260px;right:19%;top:-190px;border:1px solid rgba(196,225,255,.17);box-shadow:0 0 0 24px rgba(196,225,255,.025),0 0 0 52px rgba(196,225,255,.018)}
+.dash-hero:after{width:180px;height:180px;left:-90px;bottom:-130px;background:rgba(60,145,220,.2);filter:blur(4px)}
+.dash-hero-copy{position:relative;z-index:1;min-width:0}
+.dash-eyebrow,.dash-kicker{display:block;color:#8fc4f7;font-size:9px;font-weight:800;letter-spacing:1.35px}
+.dash-eyebrow i{display:inline-block;width:4px;height:4px;margin:0 5px 2px;border-radius:50%;background:#56b8ff}
+.dash-hero h1{margin:11px 0 6px;color:#fff;font-size:clamp(22px,4vw,29px);font-weight:900;line-height:1.35}
+.dash-hero p{max-width:500px;color:#c5d9ee;font-size:12px;line-height:1.9}
+.dash-account-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:13px}
+.dash-role,.dash-verified,.dash-university{display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:5px 10px;border-radius:30px;background:rgba(255,255,255,.09);border:1px solid rgba(209,231,255,.17);color:#eaf4ff;font-size:10px;font-weight:700}
+.dash-verified{background:rgba(37,99,235,.25);border-color:rgba(129,184,255,.34)}
+.dash-verified svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.5}
+.dash-hero-art{position:relative;flex:0 0 108px;width:108px;height:108px;display:grid;place-items:center;color:#c4e3ff}
+.dash-hero-art>svg{position:relative;z-index:1;width:74px;height:74px;filter:drop-shadow(0 5px 12px rgba(0,0,0,.2))}
+.dash-orbit{position:absolute;inset:8px;border:1px solid rgba(190,221,255,.2);border-radius:29px;transform:rotate(30deg)}
+.dash-orbit-b{inset:17px;border-radius:23px;transform:rotate(60deg);border-color:rgba(190,221,255,.13)}
+.dash-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:10px}
+.dash-search,.dash-wilaya{height:51px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#fff;border:1px solid #dfe8f3;border-radius:16px;box-shadow:0 5px 15px rgba(16,43,70,.045);color:#62809f}
+.dash-search>svg,.dash-wilaya>svg{width:19px;height:19px;flex:0 0 19px}
+.dash-search input,.dash-wilaya select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#183754;font:12px Arial,sans-serif}
+.dash-search input::placeholder{color:#91a2b5}
+.dash-wilaya{position:relative}
+.dash-wilaya select{appearance:none;cursor:pointer;padding:8px 0}
+.dash-chevron{font-size:18px;color:#6b8cac;pointer-events:none}
+.dash-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dash-shortcut{position:relative;min-width:0;min-height:83px;display:flex;align-items:center;gap:10px;padding:12px 10px;border-radius:18px;background:linear-gradient(145deg,#153c67,#0c2848);border:1px solid rgba(95,154,216,.27);box-shadow:0 8px 18px rgba(16,43,70,.09);color:#f3f8ff;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
+.dash-shortcut:active{transform:scale(.975)}
+.dash-shortcut-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.055));border:1px solid rgba(214,233,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.12);backdrop-filter:blur(12px);color:#d9edff}
+.dash-shortcut-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dash-shortcut-copy{min-width:0;display:grid;gap:5px}
+.dash-shortcut-copy strong{font-size:11px;color:#fff;white-space:nowrap}
+.dash-shortcut-copy small{font-size:9px;color:#b8cde4;line-height:1.4}
+.dash-arrow{margin-right:auto;color:#8eb8e5;font-size:15px}
+.dash-shortcut-count{position:absolute;top:7px;right:7px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#ef4444;color:#fff;font-size:9px;font-weight:800;text-align:center;line-height:17px}
+.dash-regions{padding:17px 16px 15px;border-radius:22px;background:linear-gradient(145deg,#092748,#12395f 72%,#15466f);border:1px solid rgba(87,151,213,.34);box-shadow:0 10px 24px rgba(16,43,70,.12)}
+.dash-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.dash-section-head h2{margin:6px 0 4px;color:#f6faff;font-size:17px;font-weight:850}
+.dash-section-head p{color:#b4cbe3;font-size:10px;line-height:1.6}
+.dash-section-icon{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(190,220,255,.17);color:#d4eaff}
+.dash-section-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dash-wilaya-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.dash-wilaya-card{min-width:0;min-height:94px;padding:10px 7px;display:grid;justify-items:center;align-content:center;gap:4px;border:1px solid rgba(192,221,250,.15);border-radius:15px;background:rgba(255,255,255,.065);color:#eaf4ff;cursor:pointer;transition:.2s}
+.dash-wilaya-card.selected{background:rgba(37,99,235,.34);border-color:#72b6ff;box-shadow:0 0 0 2px rgba(75,150,240,.12)}
+.dash-wilaya-card:active{transform:scale(.97)}
+.dash-city-art{width:47px;height:36px;display:grid;place-items:center;color:#b9ddff}
+.dash-city-art svg{width:46px;height:38px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dash-wilaya-card strong{font-size:10px;color:#fff}
+.dash-wilaya-card small{font-size:8px;color:#a9c5e1}
+.dash-feed{min-width:0;padding:16px 14px 14px;border:1px solid #e0e9f3;border-radius:21px;background:#fff;box-shadow:0 7px 22px rgba(16,43,70,.055);scroll-margin-top:85px}
+.dash-feed-head{margin-bottom:13px}
+.dash-feed-head h2{font-size:18px;color:#173a5c}
+.dash-feed-head h2 span{font-size:15px}
+.dash-feed-head p{color:#8495a8}
+.dash-feed-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.dash-feed-tools button{width:36px;height:36px;display:grid;place-items:center;border:1px solid #dce7f3;border-radius:12px;background:#f8fbff;color:#24547f;cursor:pointer}
+.dash-feed-tools button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dash-feed-tools a,.dash-admin a{color:#2563eb;font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap}
+#postsFeed{display:grid;gap:12px}
+.dash-events{display:flex;align-items:center;gap:13px;padding:17px;border-radius:19px;background:linear-gradient(130deg,#0b2b4d,#123d66);border:1px solid rgba(92,157,219,.28);box-shadow:0 8px 20px rgba(16,43,70,.09)}
+.dash-event-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid rgba(205,229,255,.16);color:#d6eaff}
+.dash-event-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dash-events h2{margin:5px 0;color:#f4f9ff;font-size:14px}
+.dash-events p{color:#b9cee4;font-size:10px;line-height:1.7}
+.dash-admin{padding:17px;border:1px solid #dce8f6;border-radius:18px;background:#fff;box-shadow:0 6px 18px rgba(16,43,70,.06)}
+.dash-admin h2{margin:6px 0;color:#173a5c;font-size:16px}
+.dash-admin p{margin-bottom:9px;color:#6c7f95;font-size:12px}
+#storyComposeModal,#storyViewer,.stories-section{display:none!important}
+@media(max-width:700px){.dash-home{gap:13px}.dash-hero{min-height:150px;padding:19px 16px;border-radius:22px}.dash-hero-art{flex-basis:82px;width:82px;height:82px}.dash-hero-art>svg{width:60px;height:60px}.dash-toolbar{grid-template-columns:1fr;gap:8px}.dash-search,.dash-wilaya{height:47px}.dash-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dash-shortcut{min-height:72px;padding:9px}.dash-shortcut-icon{width:35px;height:35px;flex-basis:35px}.dash-shortcut-copy strong{font-size:10px}.dash-shortcut-copy small{font-size:8px}.dash-regions{padding:14px 11px}.dash-wilaya-grid{gap:7px}.dash-wilaya-card{min-height:86px}.dash-feed{padding:14px 10px}.dash-feed-head h2{font-size:16px}}
+@media(max-width:380px){.dash-hero-art{display:none}.dash-hero h1{font-size:21px}.dash-wilaya-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-wilaya-card{min-height:80px}.dash-section-head h2{font-size:15px}.dash-feed-tools{gap:5px}.dash-feed-tools a{font-size:10px}}
+
 </style>
  <link rel="stylesheet" href="./campus-ui.css">
 </head>
@@ -1918,7 +1993,6 @@ async function publishStory(){
    if(stickerError)throw stickerError;
   }
   closeStoryComposer();
-  await loadStories();
   alert('تم نشر قصتك بنجاح ✓');
  }catch(error){
   console.error('Publish story error:',error);
@@ -2411,7 +2485,6 @@ function closeStoryViewer(){
  document.getElementById('storyViewer').classList.remove('show');
  document.getElementById('storyViewersList').classList.remove('show');
  document.body.classList.remove('modal-open');
- loadStories();
 }
 
 async function deleteCurrentStory(){
@@ -3037,107 +3110,54 @@ async function loadDashboard(){
   const role=adminAccountView?'طالب جامعي':(profile.role==='admin'?'إدارة CAMPUS ONE':'طالب جامعي');
 
   main.innerHTML=`
-   <div class="home-dashboard">
-    <section class="home-welcome">
-     <div class="home-welcome-copy">
-      <span class="home-eyebrow">CAMPUS ONE · CONNECT · SHARE · GROW</span>
+   <div class="dash-home">
+    <section class="dash-hero">
+     <div class="dash-hero-copy">
+      <span class="dash-eyebrow">CAMPUS ONE <i></i> CONNECT · SHARE · GROW</span>
       <h1>مرحباً، ${escapeHTML(name)}</h1>
-      <p>مساحتك الجامعية؛ تواصل، شارك، واكتشف كل جديد في مجتمعك.</p>
-      <div class="home-account-meta">
-       <span class="home-role">${escapeHTML(role)}</span>
-       ${verified ? '<span class="home-verified"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> حساب موثّق</span>' : ''}
+      <p>مساحتك الجامعية للتواصل واكتشاف كل جديد في مجتمع الطلبة.</p>
+      <div class="dash-account-meta">
+       <span class="dash-role">${escapeHTML(role)}</span>
+       ${verified ? '<span class="dash-verified"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> حساب موثّق</span>' : ''}
+       ${profile.university ? '<span class="dash-university">${escapeHTML(profile.university)}</span>' : ''}
       </div>
      </div>
-     <div class="home-welcome-symbol" aria-hidden="true">
-      <span class="home-orbit home-orbit-one"></span>
-      <span class="home-orbit home-orbit-two"></span>
-      <svg viewBox="0 0 72 72" fill="none">
-       <path d="M36 8 62 23v26L36 64 10 49V23L36 8Z" stroke="currentColor" stroke-width="1.7"/>
-       <path d="M36 20 51 28.5v15L36 52l-15-8.5v-15L36 20Z" stroke="currentColor" stroke-width="1.7"/>
-       <path d="M36 29v14M29 36h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-      </svg>
+     <div class="dash-hero-art" aria-hidden="true">
+      <span class="dash-orbit dash-orbit-a"></span><span class="dash-orbit dash-orbit-b"></span>
+      <svg viewBox="0 0 80 80" fill="none"><path d="M40 7 68 23v34L40 73 12 57V23L40 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M40 20 57 30v20L40 60 23 50V30L40 20Z" stroke="currentColor" stroke-width="1.5"/><path d="M40 31v18M31 40h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
      </div>
     </section>
-
-    <section class="home-toolbar" aria-label="البحث والتصفية">
-     <label class="home-search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
-      <input id="dashboardSearchInput" type="search" placeholder="ابحث في المنشورات..." autocomplete="off">
+    <section class="dash-toolbar" aria-label="البحث والتصفية">
+     <label class="dash-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></svg>
+      <input id="dashboardSearchInput" type="search" placeholder="ابحث في منشورات الطلبة..." autocomplete="off">
      </label>
-     <label class="home-wilaya">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-      <select id="wilayaSelect">
-       <option value="">كل المنشورات</option>
-       <option>أدرار</option><option>الشلف</option><option>الأغواط</option><option>أم البواقي</option><option>باتنة</option><option>بجاية</option><option>بسكرة</option><option>بشار</option><option>البليدة</option><option>البويرة</option><option>تمنراست</option><option>تبسة</option><option>تلمسان</option><option>تيارت</option><option>تيزي وزو</option><option>الجزائر</option><option>الجلفة</option><option>جيجل</option><option>سطيف</option><option>سعيدة</option><option>سكيكدة</option><option>سيدي بلعباس</option><option>عنابة</option><option>قالمة</option><option>قسنطينة</option><option>المدية</option><option>مستغانم</option><option>المسيلة</option><option>معسكر</option><option>ورقلة</option><option>وهران</option><option>البيض</option><option>إليزي</option><option>برج بوعريريج</option><option>بومرداس</option><option>الطارف</option><option>تندوف</option><option>تيسمسيلت</option><option>الوادي</option><option>خنشلة</option><option>سوق أهراس</option><option>تيبازة</option><option>ميلة</option><option>عين الدفلى</option><option>النعامة</option><option>عين تموشنت</option><option>غرداية</option><option>غليزان</option><option>تيميمون</option><option>برج باجي مختار</option><option>أولاد جلال</option><option>بني عباس</option><option>عين صالح</option><option>عين قزام</option><option>تقرت</option><option>جانت</option><option>المغير</option><option>المنيعة</option>
-      </select>
-      <span class="home-select-arrow">⌄</span>
+     <label class="dash-wilaya">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <select id="wilayaSelect">${options}</select><span class="dash-chevron">⌄</span>
      </label>
     </section>
-
-    <section class="home-shortcuts" aria-label="اختصارات CAMPUS ONE">
-     <a class="home-shortcut home-shortcut-community" href="community.html">
-      <span class="home-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></span>
-      <span><strong>المجتمع</strong><small>تواصل مع الطلبة</small></span>
-      <span class="home-shortcut-arrow">←</span>
-     </a>
-     <a class="home-shortcut home-shortcut-posts" href="posts.html">
-      <span class="home-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 21l1.8-4.5A8 8 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span>
-      <span><strong>المنشورات</strong><small>آخر المشاركات</small></span>
-      <span class="home-shortcut-arrow">←</span>
-     </a>
-     <a class="home-shortcut home-shortcut-notifications" href="notifications.html">
-      <span class="home-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span>
-      <span class="home-shortcut-count" id="quickNotificationCount" hidden>0</span>
-      <span><strong>الإشعارات</strong><small>تابع جديدك</small></span>
-      <span class="home-shortcut-arrow">←</span>
-     </a>
-     <a class="home-shortcut home-shortcut-events" href="#eventsSection">
-      <span class="home-shortcut-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span>
-      <span><strong>الأحداث</strong><small>نشاطات الجامعة</small></span>
-      <span class="home-shortcut-arrow">←</span>
-     </a>
+    <section class="dash-shortcuts" aria-label="اختصارات CAMPUS ONE">
+     <a class="dash-shortcut" href="community.html"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg></span><span class="dash-shortcut-copy"><strong>المجتمع الجامعي</strong><small>تواصل مع الطلبة</small></span><span class="dash-arrow">←</span></a>
+     <a class="dash-shortcut" href="posts.html"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.5 9.5 0 0 1-4-.9L3 21l1.8-4.5A8 8 0 1 1 21 11.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></span><span class="dash-shortcut-copy"><strong>المنشورات</strong><small>اكتشف المشاركات</small></span><span class="dash-arrow">←</span></a>
+     <a class="dash-shortcut" href="notifications.html"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg></span><span class="dash-shortcut-count" id="quickNotificationCount" hidden>0</span><span class="dash-shortcut-copy"><strong>الإشعارات</strong><small>تابع جديد حسابك</small></span><span class="dash-arrow">←</span></a>
+     <a class="dash-shortcut" href="#eventsSection"><span class="dash-shortcut-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><span class="dash-shortcut-copy"><strong>الأحداث</strong><small>نشاطات وإعلانات الجامعة</small></span><span class="dash-arrow">←</span></a>
     </section>
-
-    <section class="stories-section home-stories">
-     <div class="stories-heading">
-      <div><h2>القصص اليومية</h2><span class="home-stories-subtitle">لحظات ومشاركات تختفي بعد 24 ساعة</span></div>
-      <span class="home-stories-mark">24H</span>
-     </div>
-     <div class="stories-list" id="storiesList">
-      <div class="story-empty">جارٍ تحميل القصص...</div>
+    <section class="dash-regions">
+     <div class="dash-section-head"><div><span class="dash-kicker">DISCOVER YOUR CAMPUS</span><h2>اكتشف الولايات</h2><p>اختر ولاية لمشاهدة منشورات طلبتها</p></div><span class="dash-section-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div>
+     <div class="dash-wilaya-grid" id="wilayaCards">
+      <button class="dash-wilaya-card" type="button" data-wilaya="وهران"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 35h40M10 34V15h8v19M8 20h12M12 15l2-7 2 7M27 34V22h12v12M25 25h16"/></svg></span><strong>وهران</strong><small>الغرب الجزائري</small></button>
+      <button class="dash-wilaya-card" type="button" data-wilaya="الجزائر"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 35h40M9 34l5-24h6l5 24M11 22h12M29 34V17h12v17M27 21h16"/></svg></span><strong>الجزائر العاصمة</strong><small>وسط البلاد</small></button>
+      <button class="dash-wilaya-card" type="button" data-wilaya="قسنطينة"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 30h40M6 30l10-13 10 13M25 30l9-13 9 13M12 30v6m8-6v6m13-6v6m7-6v6"/></svg></span><strong>قسنطينة</strong><small>الشرق الجزائري</small></button>
+      <button class="dash-wilaya-card" type="button" data-wilaya="عنابة"><span class="dash-city-art"><svg viewBox="0 0 48 40"><path d="M4 35h40M8 35V20h8v15M20 35V11h9v24M32 35V18h9v17M20 11l4-6 5 6"/></svg></span><strong>عنابة</strong><small>الساحل الشرقي</small></button>
      </div>
     </section>
-
-    <section class="home-region-panel">
-     <div class="home-section-heading">
-      <div><span class="home-section-kicker">DISCOVER YOUR CAMPUS</span><h2>اكتشف الولايات</h2><p>اختر ولاية لعرض منشورات طلبتها</p></div>
-      <span class="home-section-symbol" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-     </div>
-     <div class="wilaya-strip" id="wilayaCards">
-     <button class="wilaya-card" type="button" data-wilaya="وهران"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M38 65V20h9v45M34 26h17M34 33h17M34 40h17M43 12l4 8H38l5-8ZM65 65V37h12v28M62 43h18M68 37l3-10 3 10" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round"/><path d="M0 59c18-8 26 3 42-2s31-5 58 1" stroke="#b9e9ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">وهران</span></button>
-     <button class="wilaya-card" type="button" data-wilaya="الجزائر"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M26 63 34 24h8l8 39M30 40h16M28 50h20M34 24l4-12 4 12M58 64V34h19v30M56 39h23M62 34l5-9 5 9" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/><path d="M0 60c20-5 35 2 50-1s30-4 50 2" stroke="#d7f4ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">الجزائر العاصمة</span></button>
-     <button class="wilaya-card" type="button" data-wilaya="قسنطينة"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#123d61"/><path d="M0 50h100M10 50l15-17 15 17M60 50l15-17 15 17M20 50v12m10-12v12m35-12v12m10-12v12" stroke="currentColor" stroke-width="2.8"/><path d="M20 34 30 28l10 6M65 34l10-6 10 6" stroke="#f4deb2" stroke-width="3"/><path d="M0 58c20-3 32 4 50 0s34-3 50 0" stroke="#d7f4ff" stroke-width="2"/></svg></span><span class="wilaya-card-name">قسنطينة</span></button>
-     <button class="wilaya-card" type="button" data-wilaya="عنابة"><span class="wilaya-card-check">✓</span><span class="wilaya-art"><svg viewBox="0 0 100 75" fill="none"><path d="M0 66h100v9H0z" fill="#0d4d76"/><path d="M0 59c14-5 28 4 43 0s30-4 57 0" stroke="#b7edff" stroke-width="2"/><path d="M16 57V39h10v18M31 57V30h10v27M48 57V43h12v14M70 57V35h15v22" stroke="currentColor" stroke-width="2.5"/><path d="M31 30h10l-5-8-5 8M70 35h15l-7-8-8 8" stroke="#f6dfb5" stroke-width="2"/></svg></span><span class="wilaya-card-name">عنابة</span></button>
-    </div>
-    </section>
-
-    <section class="feed-section home-feed" id="latestPostsSection">
-     <div class="feed-header home-feed-header">
-      <div><span class="home-section-kicker">CAMPUS COMMUNITY</span><h2 class="section-title">أحدث المنشورات <span>🔥</span></h2></div>
-      <div class="home-feed-actions">
-       <button id="refreshFeed" class="home-refresh-button" type="button" aria-label="تحديث المنشورات"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg></button>
-       <a class="section-pill" href="community.html">عرض الكل</a>
-      </div>
-     </div>
+    <section class="dash-feed" id="latestPostsSection">
+     <div class="dash-section-head dash-feed-head"><div><span class="dash-kicker">CAMPUS COMMUNITY</span><h2>أحدث المنشورات <span>🔥</span></h2><p>آخر ما شاركه الطلبة في CAMPUS ONE</p></div><div class="dash-feed-tools"><button id="refreshFeed" type="button" aria-label="تحديث المنشورات"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 12-2L20 12M4 12l2.5 5a7 7 0 0 0 12-2"/></svg></button><a href="community.html">عرض الكل ←</a></div></div>
      <div id="postsFeed"><div class="loading">جارٍ تحميل المنشورات...</div></div>
     </section>
-
-    <section class="events-panel home-events" id="eventsSection">
-     <div class="home-event-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></div>
-     <div><span class="home-section-kicker">CAMPUS UPDATES</span><h3>الأحداث والإعلانات الجامعية</h3><p>ستظهر هنا الفعاليات والإعلانات المهمة الخاصة بالمجتمع الجامعي.</p></div>
-    </section>
-
-    ${profile.role==='admin' && !adminAccountView ? '<section class="home-admin-panel"><span class="home-section-kicker">ADMINISTRATION</span><h2>لوحة الإدارة</h2><p>إدارة حسابات الطلبة ومحتوى المنصة.</p><a class="admin-link" href="admin.html">الانتقال إلى لوحة الإدارة ←</a></section>' : ''}
+    <section class="dash-events" id="eventsSection"><span class="dash-event-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h3M8 17h7"/></svg></span><div><span class="dash-kicker">CAMPUS UPDATES</span><h2>الأحداث والإعلانات الجامعية</h2><p>ستظهر هنا الفعاليات والإعلانات المهمة الخاصة بالمجتمع الجامعي.</p></div></section>
+    ${profile.role==='admin' && !adminAccountView ? '<section class="dash-admin"><span class="dash-kicker">ADMINISTRATION</span><h2>لوحة الإدارة</h2><p>إدارة حسابات الطلبة ومحتوى المنصة.</p><a href="admin.html">الانتقال إلى لوحة الإدارة ←</a></section>' : ''}
    </div>
   `;
 
@@ -3212,7 +3232,6 @@ async function loadDashboard(){
 
   await loadSavedPostIds();
   await loadPosts();
-  await loadStories();
   await updateNotificationCount();
   subscribeToNotifications();
 
