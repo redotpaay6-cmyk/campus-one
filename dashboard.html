@@ -605,6 +605,220 @@ header{
 .story-answer-item{padding:8px 9px;margin-top:6px;border-radius:10px;background:#ffffff12;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
 @media(max-width:420px){.story-interaction-card{left:8px;right:8px;bottom:68px;padding:10px}.story-sticker-options{grid-template-columns:1fr}}
 
+
+/* CAMPUS ONE — Photo-first Instagram-style story editor */
+.story-create-modal{padding:0!important;align-items:stretch!important;overflow:hidden!important}
+.story-create-modal .story-modal-backdrop{background:rgba(1,8,22,.94)!important;backdrop-filter:blur(18px)!important}
+.story-create-shell.story-instagram-shell{
+ width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:radial-gradient(ellipse at 50% 0%,#0d3568 0%,#061a38 48%,#020c1c 100%)!important;
+ color:#f4f8ff!important;
+}
+.story-instagram-shell .story-create-head{
+ flex:0 0 66px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:14px!important;padding:9px 16px!important;position:relative!important;z-index:20!important;
+ background:rgba(3,17,39,.82)!important;border-bottom:1px solid rgba(135,188,255,.18)!important;
+}
+.story-instagram-shell .story-create-brand{display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important}
+.story-instagram-shell .story-create-brand strong{font-size:15px!important;color:#fff!important}
+.story-instagram-shell .story-create-brand small{font-size:9px!important;color:#8db8ed!important;letter-spacing:1px!important}
+.story-instagram-shell .story-create-close{
+ width:40px!important;height:40px!important;flex:0 0 40px!important;
+ display:grid!important;place-items:center!important;border:1px solid #ffffff24!important;
+ border-radius:50%!important;background:rgba(255,255,255,.07)!important;color:#fff!important;
+ font-size:25px!important;
+}
+.story-instagram-shell .story-publish-rail{
+ width:auto!important;min-width:83px!important;min-height:40px!important;flex:0 0 auto!important;
+ margin:0!important;padding:0 15px!important;display:flex!important;flex-direction:row!important;
+ gap:8px!important;border:1px solid rgba(120,185,255,.45)!important;border-radius:24px!important;
+ background:linear-gradient(145deg,#258bff,#0751d2)!important;color:#fff!important;
+ font-size:12px!important;font-weight:900!important;box-shadow:0 5px 18px #0759d744!important;
+}
+.story-instagram-shell .story-publish-rail svg{width:17px!important;height:17px!important}
+.story-instagram-workspace{
+ position:relative!important;display:block!important;flex:1 1 auto!important;min-height:0!important;
+ padding:12px 78px 16px 12px!important;overflow:hidden!important;
+}
+.story-instagram-workspace .story-canvas-column{
+ width:100%!important;height:100%!important;min-width:0!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+}
+.story-instagram-workspace .story-create-canvas{
+ position:relative!important;isolation:isolate!important;
+ width:auto!important;height:min(100%,790px)!important;max-width:100%!important;max-height:100%!important;
+ min-height:0!important;aspect-ratio:9/16!important;overflow:hidden!important;
+ border:1px solid rgba(139,194,255,.5)!important;border-radius:20px!important;
+ background:linear-gradient(145deg,#164f96,#0a234b 60%,#050f25)!important;
+ box-shadow:0 18px 48px #0008,0 0 28px #176cce22!important;
+}
+.story-instagram-workspace .story-create-canvas .story-preview-image{
+ position:absolute!important;inset:0!important;z-index:0!important;
+ background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important;
+}
+.story-instagram-workspace .story-draw-canvas{
+ position:absolute!important;inset:0!important;z-index:3!important;width:100%!important;height:100%!important;
+ pointer-events:none!important;touch-action:none!important;
+}
+.story-instagram-workspace .story-draw-canvas.drawing{pointer-events:auto!important;cursor:crosshair!important}
+.story-instagram-workspace .story-canvas-shade{
+ position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:linear-gradient(180deg,rgba(2,11,27,.45),transparent 24%,transparent 70%,rgba(2,11,27,.32))!important;
+}
+.story-instagram-workspace .story-canvas-top{
+ position:absolute!important;top:13px!important;left:13px!important;right:13px!important;z-index:5!important;
+ display:flex!important;align-items:center!important;gap:8px!important;direction:ltr!important;color:#fff!important;
+}
+.story-instagram-workspace .story-canvas-top div{display:flex!important;flex-direction:column!important;gap:3px!important;text-align:left!important}
+.story-instagram-workspace .story-canvas-top strong{font-size:11px!important;letter-spacing:.4px!important}
+.story-instagram-workspace .story-canvas-top small{font-size:9px!important;color:#d1e6ff!important}
+.story-instagram-workspace .story-preview-text{
+ position:absolute!important;top:22%!important;left:8%!important;right:8%!important;z-index:4!important;
+ max-height:50%!important;overflow:hidden!important;display:grid!important;place-items:center!important;
+ padding:10px!important;color:#fff!important;text-align:center!important;
+ font-size:clamp(18px,4vw,27px)!important;line-height:1.8!important;font-weight:900!important;
+ text-shadow:0 2px 16px #00152dcc!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;
+}
+.story-instagram-workspace .story-preview-text[hidden]{display:none!important}
+.story-instagram-workspace .story-preview-sticker{
+ position:absolute!important;left:8%!important;right:8%!important;bottom:16%!important;z-index:6!important;
+ max-height:42%!important;overflow:auto!important;padding:12px!important;
+ border:1px solid #ffffff85!important;border-radius:17px!important;
+ background:rgba(255,255,255,.96)!important;color:#142c4a!important;
+ box-shadow:0 10px 28px #0005!important;backdrop-filter:blur(15px)!important;
+}
+.story-instagram-workspace .story-canvas-bottom{
+ position:absolute!important;left:13px!important;right:13px!important;bottom:11px!important;z-index:5!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ color:#ffffffa8!important;font-size:9px!important;
+}
+.story-glass-tools{
+ position:absolute!important;right:12px!important;top:50%!important;transform:translateY(-50%)!important;
+ z-index:15!important;width:56px!important;min-width:56px!important;padding:7px 5px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:9px!important;
+ border:1px solid rgba(151,197,255,.25)!important;border-radius:22px!important;
+ background:rgba(9,31,65,.5)!important;box-shadow:0 12px 30px #0005!important;
+ backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+}
+.story-glass-tools .story-tool{
+ width:46px!important;min-height:55px!important;flex:0 0 55px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;
+ padding:4px 2px!important;border:1px solid rgba(191,219,254,.19)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.045))!important;
+ color:#fff!important;font:700 9px Arial,sans-serif!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.18),0 6px 14px #0003!important;
+ backdrop-filter:blur(15px)!important;-webkit-backdrop-filter:blur(15px)!important;
+}
+.story-glass-tools .story-tool:active,.story-glass-tools .story-tool.active{
+ border-color:rgba(82,169,255,.8)!important;background:linear-gradient(145deg,rgba(32,131,255,.54),rgba(12,62,137,.52))!important;
+}
+.story-glass-tools .story-tool-icon{
+ width:29px!important;height:29px!important;display:grid!important;place-items:center!important;
+ border:1px solid rgba(255,255,255,.21)!important;border-radius:10px!important;
+ background:rgba(255,255,255,.11)!important;color:#f6fbff!important;
+}
+.story-glass-tools .story-tool-icon svg{width:19px!important;height:19px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.story-glass-tools .story-tool-icon b{font-size:19px!important}
+.story-bottom-sheet{
+ position:absolute!important;left:12px!important;right:12px!important;bottom:13px!important;z-index:30!important;
+ width:auto!important;max-height:min(48dvh,440px)!important;overflow-y:auto!important;
+ padding:14px!important;border:1px solid rgba(143,194,255,.3)!important;border-radius:22px!important;
+ background:linear-gradient(145deg,rgba(9,35,75,.96),rgba(3,17,39,.97))!important;
+ color:#f4f8ff!important;box-shadow:0 18px 55px #0009!important;
+ backdrop-filter:blur(24px)!important;-webkit-backdrop-filter:blur(24px)!important;
+}
+.story-bottom-sheet[hidden]{display:none!important}
+.story-sheet-grabber{width:48px!important;height:4px!important;border-radius:9px!important;background:#8fb8e9!important;margin:0 auto 12px!important}
+.story-sheet-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin-bottom:12px!important}
+.story-sheet-heading strong{font-size:13px!important;color:#fff!important;font-weight:900!important}
+.story-sheet-heading button{min-width:30px!important;height:30px!important;padding:0 8px!important;border:1px solid #ffffff25!important;border-radius:10px!important;background:#ffffff0d!important;color:#d9eaff!important;font-size:18px!important}
+.story-text-counter{font-size:9px!important;color:#89acd4!important;text-align:left!important;margin-bottom:5px!important}
+.story-text-sheet .story-text-input{
+ min-height:82px!important;max-height:130px!important;resize:vertical!important;
+ border:1px solid rgba(145,190,245,.25)!important;border-radius:13px!important;
+ background:rgba(1,13,31,.72)!important;color:#fff!important;font:13px/1.8 Arial,sans-serif!important;
+}
+.story-text-sheet .story-text-input::placeholder{color:#819fc2!important}
+.story-mention-row{display:flex!important;gap:8px!important}
+.story-mention-row input{
+ flex:1!important;min-width:0!important;height:42px!important;padding:0 12px!important;
+ border:1px solid rgba(145,190,245,.28)!important;border-radius:12px!important;
+ background:rgba(1,13,31,.72)!important;color:#fff!important;font:12px Arial,sans-serif!important;
+}
+.story-mention-row button{border:0!important;border-radius:12px!important;padding:0 15px!important;background:#1677ff!important;color:#fff!important;font-weight:900!important}
+.story-mention-sheet>small,.story-draw-sheet>small{display:block!important;color:#86a6ca!important;font-size:9px!important;margin-top:8px!important}
+.story-draw-colors{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+.story-draw-colors>button{width:27px!important;height:27px!important;border:2px solid #ffffff80!important;border-radius:50%!important;background:var(--draw-color)!important;box-shadow:0 0 0 2px #ffffff10!important}
+.story-draw-colors>button[data-draw-color="#ffffff"]{--draw-color:#fff}
+.story-draw-colors>button[data-draw-color="#1683ff"]{--draw-color:#1683ff}
+.story-draw-colors>button[data-draw-color="#ff4fa0"]{--draw-color:#ff4fa0}
+.story-draw-colors>button[data-draw-color="#ffcf45"]{--draw-color:#ffcf45}
+.story-draw-colors>button[data-draw-color="#35d39a"]{--draw-color:#35d39a}
+.story-draw-colors>button[data-draw-color="#111827"]{--draw-color:#111827}
+.story-draw-colors>button.active{outline:2px solid #69baff!important;outline-offset:3px!important}
+.story-draw-colors label{display:flex!important;align-items:center!important;gap:8px!important;color:#abc8e9!important;font-size:10px!important}
+.story-draw-colors input{width:100px!important;accent-color:#268bff!important}
+.story-sticker-sheet{padding:12px 13px 16px!important}
+.story-sticker-grid,.story-interactive-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+.story-interactive-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.story-sticker-tile{
+ min-width:0!important;min-height:67px!important;padding:7px 3px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+ border:1px solid rgba(190,220,255,.22)!important;border-radius:14px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045))!important;
+ color:#eaf4ff!important;font:700 9px Arial,sans-serif!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.13),0 5px 12px #0002!important;
+}
+.story-sticker-tile:active{transform:scale(.96)!important;border-color:#4d9dff!important}
+.story-sticker-tile-icon{width:29px!important;height:29px!important;display:grid!important;place-items:center!important;color:#dceeff!important}
+.story-sticker-tile-icon svg{width:24px!important;height:24px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+.story-sticker-tile-icon b{font-size:22px!important}
+.story-sticker-emoji{font-size:24px!important;line-height:1!important}
+.story-sheet-divider{height:1px!important;margin:12px 2px 9px!important;background:rgba(181,211,249,.17)!important}
+.story-sheet-subtitle{font-size:10px!important;font-weight:900!important;color:#a9c9ed!important;margin:0 2px 8px!important}
+.story-interactive-tile{min-height:67px!important;border-color:rgba(67,151,255,.42)!important;background:linear-gradient(145deg,rgba(26,104,197,.36),rgba(7,37,78,.55))!important}
+.story-sticker-settings-modern{margin-top:12px!important;padding:12px!important;border:1px solid rgba(130,182,242,.22)!important;border-radius:14px!important;background:rgba(1,13,31,.65)!important}
+.story-sticker-settings-modern[hidden]{display:none!important}
+.story-sticker-settings-modern textarea,.story-sticker-settings-modern input{
+ background:rgba(4,19,42,.9)!important;color:#f4f8ff!important;border-color:rgba(139,185,241,.25)!important;
+}
+.story-sticker-options-modern{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important}
+.story-sticker-options-modern input{min-height:37px!important;min-width:0!important;border-radius:9px!important;font-size:10px!important}
+.story-sticker-correct-modern{display:flex!important;align-items:center!important;gap:8px!important;color:#c7dcf6!important;font-size:10px!important}
+.story-sticker-correct-modern select{min-height:34px!important;background:#0b2445!important;color:#fff!important}
+.story-emoji-panel .story-emoji-grid{display:none!important}
+.story-decorations-layer{position:absolute!important;inset:0!important;z-index:7!important;pointer-events:none!important}
+.story-decor-chip{
+ position:relative!important;display:inline-flex!important;align-items:center!important;gap:6px!important;
+ margin:5px!important;padding:8px 12px!important;border:1px solid #ffffff55!important;border-radius:20px!important;
+ background:rgba(8,28,60,.78)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;
+ backdrop-filter:blur(12px)!important;box-shadow:0 5px 18px #0005!important;
+}
+@media(max-width:520px){
+ .story-instagram-shell .story-create-head{flex-basis:60px!important;padding:7px 12px!important}
+ .story-instagram-workspace{padding:9px 69px 10px 7px!important}
+ .story-instagram-workspace .story-create-canvas{height:min(100%,690px)!important;border-radius:17px!important}
+ .story-glass-tools{right:7px!important;width:53px!important;min-width:53px!important;padding:6px 4px!important;gap:7px!important}
+ .story-glass-tools .story-tool{width:45px!important;min-height:51px!important;flex-basis:51px!important}
+ .story-glass-tools .story-tool-icon{width:27px!important;height:27px!important}
+ .story-glass-tools .story-tool-icon svg{width:18px!important;height:18px!important}
+ .story-bottom-sheet{left:7px!important;right:7px!important;bottom:8px!important;max-height:47dvh!important;padding:11px!important;border-radius:19px!important}
+ .story-sticker-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important}
+ .story-interactive-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .story-sticker-tile{min-height:60px!important;font-size:8px!important}
+ .story-sticker-tile-icon{width:25px!important;height:25px!important}
+ .story-sticker-tile-icon svg{width:21px!important;height:21px!important}
+}
+@media(max-height:620px){
+ .story-instagram-workspace{padding-top:5px!important;padding-bottom:5px!important}
+ .story-glass-tools{gap:4px!important}
+ .story-glass-tools .story-tool{min-height:45px!important;flex-basis:45px!important}
+ .story-glass-tools .story-tool-icon{width:24px!important;height:24px!important}
+ .story-bottom-sheet{max-height:42dvh!important}
+}
+
 </style>
  <link rel="stylesheet" href="./campus-ui.css">
 </head>
@@ -670,74 +884,98 @@ header{
  </section>
 </div>
 
-<!-- CAMPUS ONE STORY CREATOR — Instagram-inspired workspace -->
+<!-- CAMPUS ONE STORY CREATOR — Instagram-style photo-first editor -->
 <div class="story-modal story-create-modal" id="storyComposeModal">
  <div class="story-modal-backdrop" data-close-compose></div>
- <section class="story-compose story-create-shell" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle">
-  <header class="story-create-head">
-   <div class="story-create-brand"><span class="story-create-mark">C</span><div><strong id="storyComposerTitle">إنشاء قصة</strong><small>شارك لحظتك مع مجتمع CAMPUS ONE</small></div></div>
+ <section class="story-compose story-create-shell story-instagram-shell" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle">
+  <div class="story-create-head">
    <button class="story-close story-create-close" type="button" data-close-compose aria-label="إغلاق">×</button>
-  </header>
+   <div class="story-create-brand"><strong id="storyComposerTitle">قصتك</strong><small>CAMPUS ONE</small></div>
+   <button class="story-publish-rail" type="button" id="publishStoryBtn"><span>نشر</span><svg viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8zM7 12h13"/></svg></button>
+  </div>
 
-  <div class="story-create-workspace">
-   <aside class="story-tool-rail" aria-label="أدوات القصة">
-    <button class="story-tool active" type="button" data-story-type="image" aria-pressed="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><span>صورة</span>
-    </button>
-    <button class="story-tool story-tool-disabled" type="button" disabled aria-disabled="true">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg></span><span>فيديو</span><small>قريباً</small>
-    </button>
-    <button class="story-tool" type="button" data-story-type="text" aria-pressed="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg></span><span>نص</span>
-    </button>
-    <span class="story-tool-divider"></span>
-    <button class="story-tool" type="button" data-story-sticker="poll" aria-pressed="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7"/></svg></span><span>تصويت</span>
-    </button>
-    <button class="story-tool" type="button" data-story-sticker="question" aria-pressed="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.7 2.7 0 1 1 4.6 1.9c-1.2 1.1-2.1 1.4-2.1 3.1M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span>سؤال</span>
-    </button>
-    <button class="story-tool" type="button" data-story-sticker="quiz" aria-pressed="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg></span><span>اختبار</span>
-    </button>
-    <button class="story-tool" type="button" data-story-sticker="slider" aria-pressed="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 8v8m10-8v8"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>مقياس</span>
-    </button>
-    <button class="story-tool" type="button" id="storyEmojiToggleBtn" aria-expanded="false">
-     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span><span>ملصقات</span>
-    </button>
-    <button class="story-publish-rail" type="button" id="publishStoryBtn"><svg viewBox="0 0 24 24"><path d="m4 4 16 8-16 8 3-8zM7 12h13"/></svg><span>نشر</span></button>
-   </aside>
-
+  <div class="story-create-workspace story-instagram-workspace">
    <div class="story-canvas-column">
     <div class="story-live-preview story-create-canvas" id="storyLivePreview" data-mode="image">
      <div class="story-preview-image" id="storyPreviewImage" hidden></div>
+     <canvas class="story-draw-canvas" id="storyDrawCanvas" aria-label="مساحة الرسم"></canvas>
      <div class="story-canvas-shade"></div>
-     <div class="story-canvas-top"><span class="story-canvas-avatar">C</span><div><strong>CAMPUS ONE</strong><small>قصتك · الآن</small></div><button type="button" data-close-compose aria-label="إغلاق المعاينة">×</button></div>
-     <div class="story-preview-text" id="storyPreviewText">شارك لحظتك مع الطلبة...</div>
+     <div class="story-canvas-top"><span class="story-canvas-avatar">C</span><div><strong>CAMPUS ONE</strong><small>قصتك · الآن</small></div></div>
+     <div class="story-preview-text" id="storyPreviewText" hidden></div>
      <div class="story-preview-sticker" id="storyPreviewSticker" hidden></div>
+     <div class="story-decorations-layer" id="storyDecorationsLayer"></div>
      <div class="story-canvas-bottom"><span>معاينة القصة</span><span class="story-canvas-live-dot"></span></div>
     </div>
-    <p class="story-canvas-note">تظهر معاينة قصتك هنا قبل النشر</p>
    </div>
 
-   <div class="story-settings-column">
-    <div class="story-setting-panel" id="storyTextPanel">
-     <div class="story-setting-heading"><strong id="storyTextHeading">اكتب على القصة</strong><span id="storyTextCounter">0 / 500</span></div>
-     <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="ماذا تريد أن تشارك مع الطلبة؟"></textarea>
-    </div>
+   <aside class="story-tool-rail story-glass-tools" aria-label="أدوات القصة">
+    <button class="story-tool" type="button" data-story-action="text" aria-label="نص">
+     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg></span><span>Text</span>
+    </button>
+    <button class="story-tool" type="button" id="storyEmojiToggleBtn" data-story-action="stickers" aria-expanded="false" aria-label="الملصقات">
+     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 15s1.5 2 4 2 4-2 4-2M16 3v5h5"/></svg></span><span>Stickers</span>
+    </button>
+    <button class="story-tool" type="button" data-story-action="mention" aria-label="Mention">
+     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 12v2a2 2 0 0 0 4 0v-2a8 8 0 1 0-3 6"/></svg></span><span>Mention</span>
+    </button>
+    <button class="story-tool" type="button" data-story-action="draw" aria-pressed="false" aria-label="رسم">
+     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="m4 16 10-10 4 4L8 20H4zM13 7l4 4M4 20h16"/></svg></span><span>Draw</span>
+    </button>
+    <button class="story-tool" type="button" data-story-action="save" aria-label="حفظ">
+     <span class="story-tool-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></span><span>Save</span>
+    </button>
+   </aside>
 
-    <div class="story-setting-panel" id="storyImagePanel" hidden>
-     <div class="story-setting-heading"><strong>صورة القصة</strong><span>حتى 5 MB</span></div>
-     <label class="story-image-drop" for="storyImageInput">
-      <span class="story-image-drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
-      <strong>اختيار صورة</strong><small>JPG · PNG · WEBP</small><em id="storyFileName">لم يتم اختيار صورة</em>
-     </label>
-     <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
-    </div>
+   <section class="story-bottom-sheet story-text-sheet" id="storyTextPanel" hidden>
+    <div class="story-sheet-heading"><strong>إضافة نص</strong><button type="button" data-close-story-panel>×</button></div>
+    <div class="story-text-counter" id="storyTextCounter">0 / 500</div>
+    <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="اكتب شيئاً..."></textarea>
+   </section>
 
+   <section class="story-bottom-sheet story-mention-sheet" id="storyMentionPanel" hidden>
+    <div class="story-sheet-heading"><strong>الإشارة إلى حساب</strong><button type="button" data-close-story-panel>×</button></div>
+    <div class="story-mention-row"><input id="storyMentionInput" type="text" maxlength="40" placeholder="اسم الحساب أو الاسم الظاهر"><button id="storyAddMentionBtn" type="button">إضافة</button></div>
+    <small>ستُضاف الإشارة كنص على قصتك.</small>
+   </section>
+
+   <section class="story-bottom-sheet story-draw-sheet" id="storyDrawPanel" hidden>
+    <div class="story-sheet-heading"><strong>أدوات الرسم</strong><button type="button" id="storyClearDrawBtn">مسح الرسم</button><button type="button" data-close-story-panel>×</button></div>
+    <div class="story-draw-colors">
+     <button type="button" data-draw-color="#ffffff" class="active" aria-label="أبيض"></button>
+     <button type="button" data-draw-color="#1683ff" aria-label="أزرق"></button>
+     <button type="button" data-draw-color="#ff4fa0" aria-label="وردي"></button>
+     <button type="button" data-draw-color="#ffcf45" aria-label="أصفر"></button>
+     <button type="button" data-draw-color="#35d39a" aria-label="أخضر"></button>
+     <button type="button" data-draw-color="#111827" aria-label="أسود"></button>
+     <label>الحجم <input id="storyDrawSize" type="range" min="2" max="16" value="5"></label>
+    </div>
+    <small>ارسم بإصبعك فوق الصورة.</small>
+   </section>
+
+   <section class="story-bottom-sheet story-emoji-panel story-sticker-sheet" id="storyEmojiPanel" hidden>
+    <div class="story-sheet-grabber"></div>
+    <div class="story-sheet-heading"><strong>الملصقات</strong><button type="button" id="storyCloseEmojiBtn">×</button></div>
+    <div class="story-sticker-grid">
+     <button type="button" class="story-sticker-tile" data-story-decor="location"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>الموقع</span></button>
+     <button type="button" class="story-sticker-tile" data-story-decor="mention"><span class="story-sticker-tile-icon"><b>@</b></span><span>Mention</span></button>
+     <button type="button" class="story-sticker-tile" data-story-decor="music"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span>موسيقى</span></button>
+     <button type="button" class="story-sticker-tile" data-story-decor="hashtag"><span class="story-sticker-tile-icon"><b>#</b></span><span>هاشتاغ</span></button>
+     <button type="button" class="story-sticker-tile" data-story-decor="date"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span>التاريخ</span></button>
+     <button type="button" class="story-sticker-tile" data-story-emoji="❤️"><span class="story-sticker-emoji">❤️</span><span>قلب</span></button>
+     <button type="button" class="story-sticker-tile" data-story-emoji="🔥"><span class="story-sticker-emoji">🔥</span><span>نار</span></button>
+     <button type="button" class="story-sticker-tile" data-story-emoji="😂"><span class="story-sticker-emoji">😂</span><span>ضحك</span></button>
+     <button type="button" class="story-sticker-tile" data-story-emoji="✨"><span class="story-sticker-emoji">✨</span><span>لمعان</span></button>
+    </div>
+    <div class="story-sheet-divider"></div>
+    <div class="story-sheet-subtitle">ملصقات تفاعلية</div>
+    <div class="story-interactive-grid">
+     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="poll"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7"/></svg></span><span>تصويت</span></button>
+     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="question"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.7 2.7 0 1 1 4.6 1.9c-1.2 1.1-2.1 1.4-2.1 3.1M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span>سؤال</span></button>
+     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="quiz"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg></span><span>اختيار</span></button>
+     <button type="button" class="story-sticker-tile story-interactive-tile" data-story-sticker="slider"><span class="story-sticker-tile-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 8v8m10-8v8"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>مقياس</span></button>
+    </div>
     <div class="story-setting-panel story-sticker-settings-modern" id="storyStickerEditorBody" hidden>
-     <select id="storyStickerType" hidden><option value="none">بدون</option><option value="poll">تصويت</option><option value="question">سؤال</option><option value="quiz">اختبار</option><option value="slider">مقياس</option></select>
+     <select id="storyStickerType" hidden><option value="none">بدون</option><option value="poll">تصويت</option><option value="question">سؤال</option><option value="quiz">اختيار</option><option value="slider">مقياس</option></select>
      <div class="story-setting-heading"><strong id="storyStickerPanelTitle">ملصق تفاعلي</strong><button type="button" id="storyRemoveStickerBtn">إزالة</button></div>
      <label class="story-modern-label" for="storyStickerPrompt" id="storyStickerPromptLabel">اكتب السؤال</label>
      <textarea id="storyStickerPrompt" maxlength="140" placeholder="اكتب السؤال الذي سيظهر في قصتك"></textarea>
@@ -747,25 +985,12 @@ header{
       <input id="storyStickerOption3" maxlength="60" placeholder="الخيار الثالث · اختياري">
       <input id="storyStickerOption4" maxlength="60" placeholder="الخيار الرابع · اختياري">
      </div>
-     <label id="storyStickerCorrectWrap" class="story-sticker-correct story-sticker-correct-modern" hidden>
-      <span>الإجابة الصحيحة</span>
-      <select id="storyStickerCorrectOption"><option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option><option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option></select>
-     </label>
-     <p class="story-sticker-help">يظهر الملصق فوق القصة، وتُحفظ نتائج التفاعل في حسابك.</p>
+     <label id="storyStickerCorrectWrap" class="story-sticker-correct story-sticker-correct-modern" hidden><span>الإجابة الصحيحة</span><select id="storyStickerCorrectOption"><option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option><option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option></select></label>
+     <p class="story-sticker-help">سيظهر الملصق فوق القصة، وتُحفظ نتائجه في حسابك.</p>
     </div>
+   </section>
 
-    <div class="story-setting-panel story-emoji-panel" id="storyEmojiPanel" hidden>
-     <div class="story-setting-heading"><strong>ملصقات وإيموجي</strong><button type="button" id="storyCloseEmojiBtn">إغلاق</button></div>
-     <div class="story-emoji-grid">
-      <button type="button" data-story-emoji="❤️">❤️</button><button type="button" data-story-emoji="🔥">🔥</button><button type="button" data-story-emoji="😂">😂</button><button type="button" data-story-emoji="😍">😍</button>
-      <button type="button" data-story-emoji="✨">✨</button><button type="button" data-story-emoji="🎓">🎓</button><button type="button" data-story-emoji="📚">📚</button><button type="button" data-story-emoji="💙">💙</button>
-      <button type="button" data-story-emoji="👏">👏</button><button type="button" data-story-emoji="🥳">🥳</button><button type="button" data-story-emoji="☕">☕</button><button type="button" data-story-emoji="⭐">⭐</button>
-     </div>
-     <p>اختر ملصقاً لإضافته إلى كتابة القصة.</p>
-    </div>
-
-    <div class="story-create-footer"><span>تختفي القصة بعد 24 ساعة</span><small>يمكنك حذفها لاحقاً</small></div>
-   </div>
+   <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
   </div>
  </section>
 </div>
@@ -848,6 +1073,11 @@ let storyPreviewObjectUrl = null;
 let storyImageSignedUrls = new Map();
 let storyViewsInProgress = new Set();
 let storyAdvanceTimer = null;
+let storyDrawEnabled = false;
+let storyDrawColor = '#ffffff';
+let storyDrawWidth = 5;
+let storyHasDrawing = false;
+let storyDecorations = [];
 
 const iconPaths = {
  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
@@ -952,13 +1182,21 @@ function subscribeToNotifications(){
    STORIES: تحميل وعرض القصص
 ========================= */
 
-function openStoryComposer(){
+function openStoryImagePicker(){
+ const input=document.getElementById('storyImageInput');
+ if(!input)return;
+ input.value='';
+ input.click();
+}
+
+function openStoryComposer(selectedFile){
+ if(!selectedFile)return;
  if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
+ storyPreviewObjectUrl=URL.createObjectURL(selectedFile);
  document.getElementById('storyComposeModal').classList.add('show');
  document.body.classList.add('modal-open');
  document.getElementById('storyTextInput').value='';
- document.getElementById('storyImageInput').value='';
- document.getElementById('storyFileName').textContent='لم يتم اختيار صورة';
+ document.getElementById('storyFileName')?.textContent;
  document.getElementById('storyStickerType').value='none';
  document.getElementById('storyStickerPrompt').value='';
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
@@ -966,8 +1204,23 @@ function openStoryComposer(){
  document.getElementById('storyTextCounter').textContent='0 / 500';
  document.getElementById('storyEmojiPanel').hidden=true;
  document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
+ document.getElementById('storyTextPanel').hidden=true;
+ document.getElementById('storyMentionPanel').hidden=true;
+ document.getElementById('storyDrawPanel').hidden=true;
+ document.getElementById('storyMentionInput').value='';
+ document.querySelectorAll('[data-story-action]').forEach(button=>button.classList.remove('active'));
+ storyType='image';
+ storyHasDrawing=false;
+ storyDecorations=[];
  syncStoryStickerControls();
- setStoryType('text');
+ updateStoryPreview();
+ const drawCanvas=document.getElementById('storyDrawCanvas');
+ if(drawCanvas){
+  drawCanvas.classList.remove('drawing');
+  const ctx=drawCanvas.getContext('2d');
+  if(ctx)ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
+ }
+ requestAnimationFrame(resizeStoryDrawCanvas);
 }
 
 function closeStoryComposer(){
@@ -976,6 +1229,107 @@ function closeStoryComposer(){
  if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
  document.getElementById('storyPreviewImage').hidden=true;
  document.getElementById('storyEmojiPanel').hidden=true;
+ document.getElementById('storyTextPanel').hidden=true;
+ document.getElementById('storyMentionPanel').hidden=true;
+ document.getElementById('storyDrawPanel').hidden=true;
+ document.getElementById('storyImageInput').value='';
+ document.getElementById('storyTextInput').value='';
+ document.getElementById('storyTextCounter').textContent='0 / 500';
+ storyDecorations=[];
+ storyHasDrawing=false;
+ storyDrawEnabled=false;
+ const canvas=document.getElementById('storyDrawCanvas');
+ if(canvas)canvas.classList.remove('drawing');
+}
+
+function closeStoryPanels(){
+ ['storyTextPanel','storyMentionPanel','storyDrawPanel','storyEmojiPanel'].forEach(id=>{
+  const panel=document.getElementById(id);if(panel)panel.hidden=true;
+ });
+ document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
+ document.getElementById('storyEmojiToggleBtn').classList.remove('active');
+ document.querySelectorAll('[data-story-action]').forEach(button=>{
+  if(button.dataset.storyAction!=='draw')button.classList.remove('active');
+ });
+}
+
+function insertStoryText(value){
+ const field=document.getElementById('storyTextInput');
+ const start=field.selectionStart??field.value.length;
+ const end=field.selectionEnd??field.value.length;
+ field.value=field.value.slice(0,start)+value+field.value.slice(end);
+ field.focus();
+ const position=start+value.length;
+ field.setSelectionRange(position,position);
+ document.getElementById('storyTextCounter').textContent=field.value.length+' / 500';
+ updateStoryPreview();
+}
+
+function resizeStoryDrawCanvas(){
+ const canvas=document.getElementById('storyDrawCanvas');
+ const preview=document.getElementById('storyLivePreview');
+ if(!canvas||!preview)return;
+ const rect=preview.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=Math.round(rect.width*ratio);
+ canvas.height=Math.round(rect.height*ratio);
+ const ctx=canvas.getContext('2d');
+ ctx.setTransform(ratio,0,0,ratio,0,0);
+}
+
+async function buildStoryUploadFile(file){
+ if(!file||!storyHasDrawing)return file;
+ const tempUrl=URL.createObjectURL(file);
+ try{
+  const image=new Image();
+  image.src=tempUrl;
+  await image.decode();
+  const canvas=document.createElement('canvas');
+  canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+  const ctx=canvas.getContext('2d');
+  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  ctx.drawImage(document.getElementById('storyDrawCanvas'),0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,file.type||'image/jpeg',.94));
+  if(!blob)throw new Error('تعذر تجهيز الصورة المرسومة.');
+  const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+  return new File([blob],'campus-story-drawing.'+extension,{type:file.type||'image/jpeg'});
+ }finally{
+  URL.revokeObjectURL(tempUrl);
+ }
+}
+
+async function saveStoryDraftImage(){
+ const file=document.getElementById('storyImageInput').files?.[0];
+ if(!file||!storyPreviewObjectUrl){alert('اختر صورة أولاً.');return;}
+ try{
+  const image=new Image();image.src=storyPreviewObjectUrl;await image.decode();
+  const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1920;
+  const ctx=canvas.getContext('2d');
+  const scale=Math.max(canvas.width/image.naturalWidth,canvas.height/image.naturalHeight);
+  const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
+  ctx.drawImage(image,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
+  if(storyHasDrawing)ctx.drawImage(document.getElementById('storyDrawCanvas'),0,0,canvas.width,canvas.height);
+  const text=document.getElementById('storyTextInput').value.trim();
+  if(text){
+   ctx.save();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
+   ctx.font='bold 64px Arial';ctx.shadowColor='#00152dcc';ctx.shadowBlur=14;
+   const words=text.split(/\s+/);const lines=[];let line='';
+   words.forEach(word=>{
+    const next=line?line+' '+word:word;
+    if(ctx.measureText(next).width>900&&line){lines.push(line);line=word;}else line=next;
+   });
+   if(line)lines.push(line);
+   const lineHeight=88;const startY=canvas.height*.48-(lines.length-1)*lineHeight/2;
+   lines.forEach((item,index)=>ctx.fillText(item,canvas.width/2,startY+index*lineHeight,930));
+   ctx.restore();
+  }
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob)throw new Error('تعذر حفظ الصورة.');
+  const url=URL.createObjectURL(blob);const link=document.createElement('a');
+  link.href=url;link.download='campus-one-story.png';document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ }catch(error){console.error('Story save error:',error);alert('تعذر حفظ الصورة على الجهاز.');}
 }
 
 function setStorySticker(type){
@@ -1077,7 +1431,7 @@ function updateStoryPreview(){
 async function publishStory(){
  const button=document.getElementById('publishStoryBtn');
  const text=document.getElementById('storyTextInput').value.trim();
- const file=document.getElementById('storyImageInput').files[0];
+ let file=document.getElementById('storyImageInput').files[0];
  const stickerType=document.getElementById('storyStickerType').value;
  const stickerPrompt=document.getElementById('storyStickerPrompt').value.trim();
  const optionIds=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'];
@@ -1113,9 +1467,10 @@ async function publishStory(){
  let imagePath=null,createdStoryId=null;
  try{
   if(storyType==='image'){
-   const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
+   const uploadFile=await buildStoryUploadFile(file);
+   const extension=uploadFile.type==='image/png'?'png':uploadFile.type==='image/webp'?'webp':'jpg';
    const fileName=currentUserId+'/'+crypto.randomUUID()+'.'+extension;
-   const {error:uploadError}=await supabase.storage.from('campus-stories').upload(fileName,file,{contentType:file.type,upsert:false});
+   const {error:uploadError}=await supabase.storage.from('campus-stories').upload(fileName,uploadFile,{contentType:uploadFile.type,upsert:false});
    if(uploadError)throw uploadError;
    imagePath=fileName;
   }
@@ -1272,7 +1627,7 @@ async function renderStories(){
 
  container.innerHTML=html;
 
- document.getElementById('addStoryButton')?.addEventListener('click',openStoryComposer);
+ document.getElementById('addStoryButton')?.addEventListener('click',openStoryImagePicker);
  container.querySelectorAll('[data-story-user]').forEach(button=>{
   button.addEventListener('click',()=>{
    openUserStories(button.dataset.storyUser);
@@ -2391,52 +2746,118 @@ document.querySelectorAll('[data-close-compose]').forEach(element=>{
  element.addEventListener('click',closeStoryComposer);
 });
 
-document.querySelectorAll('[data-story-type]').forEach(button=>{
- button.addEventListener('click',()=>setStoryType(button.dataset.storyType));
+document.querySelectorAll('[data-close-story-panel]').forEach(button=>{
+ button.addEventListener('click',closeStoryPanels);
 });
 
-document.querySelectorAll('[data-story-sticker]').forEach(button=>{
- button.addEventListener('click',()=>setStorySticker(button.dataset.storySticker));
+document.getElementById('storyImageInput').addEventListener('change',event=>{
+ const file=event.target.files?.[0];
+ if(!file)return;
+ openStoryComposer(file);
 });
 
-document.getElementById('storyEmojiToggleBtn').addEventListener('click',()=>{
- const panel=document.getElementById('storyEmojiPanel');
- panel.hidden=!panel.hidden;
- document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded',String(!panel.hidden));
+document.querySelectorAll('[data-story-action]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const action=button.dataset.storyAction;
+  if(action==='text'){
+   closeStoryPanels();
+   document.getElementById('storyTextPanel').hidden=false;
+   button.classList.add('active');
+   document.getElementById('storyTextInput').focus();
+  }else if(action==='stickers'){
+   const panel=document.getElementById('storyEmojiPanel');
+   const open=panel.hidden;
+   closeStoryPanels();
+   panel.hidden=!open;
+   button.classList.toggle('active',open);
+   button.setAttribute('aria-expanded',String(open));
+  }else if(action==='mention'){
+   closeStoryPanels();
+   document.getElementById('storyMentionPanel').hidden=false;
+   button.classList.add('active');
+   document.getElementById('storyMentionInput').focus();
+  }else if(action==='draw'){
+   storyDrawEnabled=!storyDrawEnabled;
+   const canvas=document.getElementById('storyDrawCanvas');
+   canvas.classList.toggle('drawing',storyDrawEnabled);
+   button.classList.toggle('active',storyDrawEnabled);
+   button.setAttribute('aria-pressed',String(storyDrawEnabled));
+   closeStoryPanels();
+   if(storyDrawEnabled)document.getElementById('storyDrawPanel').hidden=false;
+  }else if(action==='save'){
+   saveStoryDraftImage();
+  }
+ });
 });
 
 document.getElementById('storyCloseEmojiBtn').addEventListener('click',()=>{
  document.getElementById('storyEmojiPanel').hidden=true;
  document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
+ document.getElementById('storyEmojiToggleBtn').classList.remove('active');
+});
+
+document.querySelectorAll('[data-story-sticker]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  document.getElementById('storyEmojiPanel').hidden=false;
+  document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','true');
+  document.getElementById('storyEmojiToggleBtn').classList.add('active');
+  setStorySticker(button.dataset.storySticker);
+  document.getElementById('storyStickerEditorBody').scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
 });
 
 document.querySelectorAll('[data-story-emoji]').forEach(button=>{
  button.addEventListener('click',()=>{
-  const field=document.getElementById('storyTextInput');
-  const emoji=button.dataset.storyEmoji;
-  const start=field.selectionStart??field.value.length;
-  const end=field.selectionEnd??field.value.length;
-  field.value=field.value.slice(0,start)+emoji+field.value.slice(end);
-  field.focus();
-  const pos=start+emoji.length;
-  field.setSelectionRange(pos,pos);
-  document.getElementById('storyTextCounter').textContent=field.value.length+' / 500';
-  updateStoryPreview();
+  insertStoryText(button.dataset.storyEmoji);
+  document.getElementById('storyEmojiPanel').hidden=true;
+  document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
+  document.getElementById('storyEmojiToggleBtn').classList.remove('active');
  });
 });
 
+document.querySelectorAll('[data-story-decor]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const kind=button.dataset.storyDecor;
+  if(kind==='mention'){
+   closeStoryPanels();
+   document.getElementById('storyMentionPanel').hidden=false;
+   document.getElementById('storyMentionInput').focus();
+   return;
+  }
+  const now=new Date();
+  const items={
+   location:'📍 الموقع',
+   music:'♫ الموسيقى',
+   hashtag:'#CampusOne',
+   date:now.toLocaleDateString('ar-DZ'),
+   time:now.toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})
+  };
+  insertStoryText(items[kind]||'');
+ });
+});
+
+document.getElementById('storyAddMentionBtn').addEventListener('click',()=>{
+ const input=document.getElementById('storyMentionInput');
+ let mention=input.value.trim().replace(/^@+/,'');
+ if(!mention){input.focus();return;}
+ insertStoryText('@'+mention+' ');
+ input.value='';
+ closeStoryPanels();
+});
+
+document.getElementById('storyStickerType').addEventListener('change',syncStoryStickerControls);
 document.getElementById('storyRemoveStickerBtn').addEventListener('click',()=>{
  document.getElementById('storyStickerType').value='none';
  document.getElementById('storyStickerPrompt').value='';
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
  syncStoryStickerControls();
 });
-
 document.getElementById('storyImageInput').addEventListener('change',event=>{
- const file=event.target.files[0];
- document.getElementById('storyFileName').textContent=file?file.name:'اختيار صورة من جهازك';
+ const file=event.target.files?.[0];
+ if(!file)return;
  if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
- if(file)storyPreviewObjectUrl=URL.createObjectURL(file);
+ storyPreviewObjectUrl=URL.createObjectURL(file);
+ document.getElementById('storyFileName')?.textContent=file.name;
  updateStoryPreview();
 });
 
@@ -2444,13 +2865,49 @@ document.getElementById('storyTextInput').addEventListener('input',event=>{
  document.getElementById('storyTextCounter').textContent=event.target.value.length+' / 500';
  updateStoryPreview();
 });
-
 ['storyStickerPrompt','storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
  .forEach(id=>document.getElementById(id).addEventListener('input',updateStoryPreview));
 document.getElementById('storyStickerCorrectOption').addEventListener('change',updateStoryPreview);
-
 document.getElementById('publishStoryBtn').addEventListener('click',publishStory);
-document.getElementById('storyStickerType').addEventListener('change',syncStoryStickerControls);
+
+document.querySelectorAll('[data-draw-color]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  storyDrawColor=button.dataset.drawColor;
+  document.querySelectorAll('[data-draw-color]').forEach(item=>item.classList.toggle('active',item===button));
+ });
+});
+document.getElementById('storyDrawSize').addEventListener('input',event=>{
+ storyDrawWidth=Number(event.target.value)||5;
+});
+document.getElementById('storyClearDrawBtn').addEventListener('click',()=>{
+ const canvas=document.getElementById('storyDrawCanvas');
+ const ctx=canvas.getContext('2d');
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ storyHasDrawing=false;
+});
+const storyDrawCanvas=document.getElementById('storyDrawCanvas');
+storyDrawCanvas.addEventListener('pointerdown',event=>{
+ if(!storyDrawEnabled)return;
+ const rect=storyDrawCanvas.getBoundingClientRect();
+ const dpr=window.devicePixelRatio||1;
+ const ctx=storyDrawCanvas.getContext('2d');
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=storyDrawColor;ctx.lineWidth=storyDrawWidth;
+ ctx.beginPath();ctx.moveTo((event.clientX-rect.left),(event.clientY-rect.top));
+ storyDrawCanvas.setPointerCapture(event.pointerId);
+ storyHasDrawing=true;
+});
+storyDrawCanvas.addEventListener('pointermove',event=>{
+ if(!storyDrawEnabled||!storyDrawCanvas.hasPointerCapture(event.pointerId))return;
+ const rect=storyDrawCanvas.getBoundingClientRect();
+ const ctx=storyDrawCanvas.getContext('2d');
+ ctx.lineTo(event.clientX-rect.left,event.clientY-rect.top);ctx.stroke();
+});
+storyDrawCanvas.addEventListener('pointerup',event=>{
+ if(storyDrawCanvas.hasPointerCapture(event.pointerId))storyDrawCanvas.releasePointerCapture(event.pointerId);
+});
+storyDrawCanvas.addEventListener('pointercancel',event=>{
+ if(storyDrawCanvas.hasPointerCapture(event.pointerId))storyDrawCanvas.releasePointerCapture(event.pointerId);
+});
 
 /* أحداث عارض القصص */
 document.querySelectorAll('[data-close-viewer]').forEach(element=>{
