@@ -2299,6 +2299,7 @@ function moveStory(direction){
 
 function closeStoryViewer(){
  if(storyAdvanceTimer){clearTimeout(storyAdvanceTimer);storyAdvanceTimer=null}
+ document.querySelectorAll('#storyViewerContent audio').forEach(audio=>audio.pause());
  document.getElementById('storyInteraction').hidden=true;
  document.getElementById('storyViewer').classList.remove('show');
  document.getElementById('storyViewersList').classList.remove('show');
