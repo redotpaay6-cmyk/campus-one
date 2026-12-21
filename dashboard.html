@@ -1262,6 +1262,7 @@ function openStoryImagePicker(){
 function openStoryComposer(selectedFile){
  if(!selectedFile)return;
  if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
+ if(storyMusicObjectUrl){URL.revokeObjectURL(storyMusicObjectUrl);storyMusicObjectUrl=null;}
  storyPreviewObjectUrl=URL.createObjectURL(selectedFile);
  document.getElementById('storyComposeModal').classList.add('show');
  document.body.classList.add('modal-open');
@@ -1271,44 +1272,54 @@ function openStoryComposer(selectedFile){
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('storyStickerCorrectOption').value='0';
  document.getElementById('storyTextCounter').textContent='0 / 500';
- document.getElementById('storyEmojiPanel').hidden=true;
- document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
- document.getElementById('storyTextPanel').hidden=true;
- document.getElementById('storyMentionPanel').hidden=true;
- document.getElementById('storyDrawPanel').hidden=true;
+ document.getElementById('storyTextFont').value='Arial';
+ document.getElementById('storyTextFontSize').value='28';
+ document.getElementById('storyElementScale').value='100';
+ document.getElementById('storyStickerScale').value='100';
+ document.getElementById('storyDecorationScale').value='100';
+ document.getElementById('storyMusicInput').value='';
+ const musicPlayer=document.getElementById('storyMusicPreview');
+ musicPlayer.pause();musicPlayer.removeAttribute('src');musicPlayer.load();musicPlayer.hidden=true;
+ document.getElementById('storyMusicFileName').textContent='لم يتم اختيار موسيقى';
+ document.getElementById('storyMusicRemoveBtn').hidden=true;
  document.getElementById('storyMentionInput').value='';
- document.querySelectorAll('[data-story-action]').forEach(button=>button.classList.remove('active'));
- storyType='image';
- storyHasDrawing=false;
+ document.getElementById('storyMentionSuggestions').hidden=true;
+ document.getElementById('storyMentionToolSuggestions').hidden=true;
+ storyTextStyle={x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
+ storyStickerStyle={x:50,y:76,scale:1};
+ storySliderEmoji='😍';
  storyDecorations=[];
+ selectedStoryDecorationId=null;
+ storyHasDrawing=false;storyDrawEnabled=false;
+ closeStoryPanels();
+ document.querySelectorAll('[data-story-action]').forEach(button=>button.classList.remove('active'));
+ document.querySelectorAll('[data-story-slider-emoji]').forEach(button=>button.classList.toggle('active',button.dataset.storySliderEmoji===storySliderEmoji));
+ const drawCanvas=document.getElementById('storyDrawCanvas');
+ if(drawCanvas){drawCanvas.classList.remove('drawing');const ctx=drawCanvas.getContext('2d');ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);}
+ document.getElementById('storyPreviewImage').hidden=false;
  syncStoryStickerControls();
  updateStoryPreview();
- const drawCanvas=document.getElementById('storyDrawCanvas');
- if(drawCanvas){
-  drawCanvas.classList.remove('drawing');
-  const ctx=drawCanvas.getContext('2d');
-  if(ctx)ctx.clearRect(0,0,drawCanvas.width,drawCanvas.height);
- }
  requestAnimationFrame(resizeStoryDrawCanvas);
+}
+
+function openStoryImagePicker(){
+ const input=document.getElementById('storyImageInput');
+ if(input){input.value='';input.click();}
 }
 
 function closeStoryComposer(){
  document.getElementById('storyComposeModal').classList.remove('show');
  document.body.classList.remove('modal-open');
  if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
- document.getElementById('storyPreviewImage').hidden=true;
- document.getElementById('storyEmojiPanel').hidden=true;
- document.getElementById('storyTextPanel').hidden=true;
- document.getElementById('storyMentionPanel').hidden=true;
- document.getElementById('storyDrawPanel').hidden=true;
+ if(storyMusicObjectUrl){URL.revokeObjectURL(storyMusicObjectUrl);storyMusicObjectUrl=null;}
+ const musicPlayer=document.getElementById('storyMusicPreview');
+ musicPlayer.pause();musicPlayer.removeAttribute('src');musicPlayer.load();musicPlayer.hidden=true;
  document.getElementById('storyImageInput').value='';
- document.getElementById('storyTextInput').value='';
- document.getElementById('storyTextCounter').textContent='0 / 500';
- storyDecorations=[];
- storyHasDrawing=false;
- storyDrawEnabled=false;
- const canvas=document.getElementById('storyDrawCanvas');
- if(canvas)canvas.classList.remove('drawing');
+ document.getElementById('storyMusicInput').value='';
+ document.getElementById('storyPreviewImage').hidden=true;
+ document.getElementById('storyDrawCanvas').classList.remove('drawing');
+ storyDecorations=[];storyHasDrawing=false;storyDrawEnabled=false;
+ closeStoryPanels();
 }
 
 function closeStoryPanels(){
