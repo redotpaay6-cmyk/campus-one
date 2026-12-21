@@ -1307,11 +1307,6 @@ function openStoryComposer(selectedFile){
  requestAnimationFrame(resizeStoryDrawCanvas);
 }
 
-function openStoryImagePicker(){
- const input=document.getElementById('storyImageInput');
- if(input){input.value='';input.click();}
-}
-
 function closeStoryComposer(){
  document.getElementById('storyComposeModal').classList.remove('show');
  document.body.classList.remove('modal-open');
@@ -1325,17 +1320,6 @@ function closeStoryComposer(){
  document.getElementById('storyDrawCanvas').classList.remove('drawing');
  storyDecorations=[];storyHasDrawing=false;storyDrawEnabled=false;
  closeStoryPanels();
-}
-
-function closeStoryPanels(){
- ['storyTextPanel','storyMentionPanel','storyDrawPanel','storyEmojiPanel'].forEach(id=>{
-  const panel=document.getElementById(id);if(panel)panel.hidden=true;
- });
- document.getElementById('storyEmojiToggleBtn').setAttribute('aria-expanded','false');
- document.getElementById('storyEmojiToggleBtn').classList.remove('active');
- document.querySelectorAll('[data-story-action]').forEach(button=>{
-  if(button.dataset.storyAction!=='draw')button.classList.remove('active');
- });
 }
 
 function insertStoryText(value){
