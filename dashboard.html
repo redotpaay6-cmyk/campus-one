@@ -1764,7 +1764,7 @@ async function loadStories(){
 
  try{
   const {data:stories,error} = await supabase.from('stories')
-   .select('id,user_id,content,image_path,created_at,expires_at')
+   .select('id,user_id,content,image_path,music_path,music_title,text_style,decorations,created_at,expires_at')
    .gt('expires_at',new Date().toISOString())
    .order('created_at',{ascending:true});
 
@@ -1909,41 +1909,50 @@ async function showCurrentStory(){
  document.getElementById('storyViewerName').textContent = story.owner.name;
  document.getElementById('storyViewerTime').textContent = timeAgo(story.created_at);
 
- const content = document.getElementById('storyViewerContent');
+ const content=document.getElementById('storyViewerContent');
  content.innerHTML='';
-
  if(story.image_path){
-  let signedUrl = storyImageSignedUrls.get(story.id);
-
+  let signedUrl=storyImageSignedUrls.get(story.id);
   if(!signedUrl){
-   const {data,error} = await supabase.storage.from('campus-stories')
-    .createSignedUrl(story.image_path,3600);
-
-   if(error || !data?.signedUrl){
-    content.innerHTML='<div class="story-viewer-text">تعذر عرض صورة القصة.</div>';
-   }else{
-    signedUrl=data.signedUrl;
-    storyImageSignedUrls.set(story.id,signedUrl);
-   }
+   const {data,error}=await supabase.storage.from('campus-stories').createSignedUrl(story.image_path,3600);
+   if(error||!data?.signedUrl)content.innerHTML='<div class="story-viewer-text">تعذر عرض صورة القصة.</div>';
+   else{signedUrl=data.signedUrl;storyImageSignedUrls.set(story.id,signedUrl);}
   }
-
   if(signedUrl){
-   const img=document.createElement('img');
-   img.src=signedUrl;
-   img.alt='صورة القصة';
-   content.appendChild(img);
+   const img=document.createElement('img');img.src=signedUrl;img.alt='صورة القصة';content.appendChild(img);
   }
-  if(story.content){
-   const caption=document.createElement('div');
-   caption.className='story-viewer-text-overlay';
-   caption.textContent=story.content;
-   content.appendChild(caption);
+ }
+ if(story.content){
+  const caption=document.createElement('div');
+  caption.className=story.image_path?'story-viewer-text-overlay':'story-viewer-text';
+  caption.textContent=story.content;
+  const style=story.text_style||{};
+  caption.style.left=(Number(style.x)||50)+'%';
+  caption.style.top=(Number(style.y)||(story.image_path?42:50))+'%';
+  caption.style.right='auto';caption.style.bottom='auto';
+  caption.style.transform='translate(-50%,-50%) scale('+(Number(style.scale)||1)+')';
+  caption.style.fontFamily=style.fontFamily||'Arial';
+  caption.style.fontSize=(Number(style.fontSize)||28)+'px';
+  caption.style.color=style.color||'#fff';
+  content.appendChild(caption);
+ }
+ (Array.isArray(story.decorations)?story.decorations:[]).forEach(item=>{
+  const chip=document.createElement('div');
+  chip.className='story-viewer-decor';
+  chip.textContent=item.text||'';
+  chip.style.left=(Number(item.x)||50)+'%';
+  chip.style.top=(Number(item.y)||55)+'%';
+  chip.style.transform='translate(-50%,-50%) scale('+(Number(item.scale)||1)+')';
+  content.appendChild(chip);
+ });
+ if(story.music_path){
+  const {data:musicData,error:musicError}=await supabase.storage.from('campus-story-audio').createSignedUrl(story.music_path,3600);
+  if(!musicError&&musicData?.signedUrl){
+   const audio=document.createElement('audio');
+   audio.className='story-viewer-audio';audio.controls=true;audio.preload='none';
+   audio.src=musicData.signedUrl;audio.setAttribute('aria-label','موسيقى القصة');
+   content.appendChild(audio);
   }
- }else{
-  const text=document.createElement('div');
-  text.className='story-viewer-text';
-  text.textContent=story.content || '';
-  content.appendChild(text);
  }
 
  const hasSticker=await loadStorySticker(story);
@@ -1971,12 +1980,18 @@ async function loadStorySticker(story){
  const panel=document.getElementById('storyInteraction');
  panel.hidden=true;panel.innerHTML='';
  const {data:sticker,error}=await supabase.from('story_stickers')
-  .select('id,user_id,sticker_type,prompt,options,correct_option')
+  .select('id,user_id,sticker_type,prompt,options,correct_option,style')
   .eq('story_id',story.id).maybeSingle();
  if(error){console.error('Story sticker:',error);return false}
  if(!sticker)return false;
  panel.hidden=false;
+ const stickerStyle=sticker.style||{};
+ panel.style.left=(Number(stickerStyle.x)||50)+'%';
+ panel.style.top=(Number(stickerStyle.y)||76)+'%';
+ panel.style.right='auto';panel.style.bottom='auto';
+ panel.style.transform='translate(-50%,-50%) scale('+(Number(stickerStyle.scale)||1)+')';
  const options=Array.isArray(sticker.options)?sticker.options:[];
+ const sliderEmoji=options[0]||'😍';
  const isMine=story.user_id===currentUserId;
 
  if(isMine){
@@ -1997,7 +2012,7 @@ async function loadStorySticker(story){
   }else if(sticker.sticker_type==='slider'){
    const vals=rows.map(r=>Number(r.slider_value)).filter(Number.isFinite);
    const avg=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):0;
-   details='<div class="story-interaction-note">'+rows.length+' مشاركة · المتوسط '+avg+'%</div>'+
+   details='<div class="story-interaction-note">'+sliderEmoji+' · '+rows.length+' مشاركة · المتوسط '+avg+'%</div>'+
     '<div class="story-results-track"><span style="width:'+avg+'%"></span></div>';
   }else{
    const total=rows.length;
@@ -2019,7 +2034,7 @@ async function loadStorySticker(story){
  if(mine){
   let summary='تم إرسال إجابتك.';
   if(sticker.sticker_type==='question')summary='إجابتك: '+escapeHTML(mine.answer_text||'');
-  else if(sticker.sticker_type==='slider')summary='قيمة تفاعلك: '+Number(mine.slider_value)+'%';
+  else if(sticker.sticker_type==='slider')summary=(options[0]||'😍')+' · قيمة تفاعلك: '+Number(mine.slider_value)+'%';
   else{
    const chosen=options[Number(mine.selected_option)]||'';
    summary='اختيارك: '+escapeHTML(chosen);
@@ -2035,7 +2050,7 @@ async function loadStorySticker(story){
  }else if(sticker.sticker_type==='question'){
   form='<textarea id="storyQuestionAnswer" maxlength="300" placeholder="اكتب إجابتك هنا..."></textarea>';
  }else{
-  form='<input id="storySliderAnswer" type="range" min="0" max="100" value="50"><div class="story-interaction-note" id="storySliderValue">50%</div>';
+  form='<div class="story-viewer-slider"><span class="story-viewer-slider-emoji">'+escapeHTML(sliderEmoji)+'</span><input id="storySliderAnswer" type="range" min="0" max="100" value="50"><strong id="storySliderValue">50%</strong></div>';
  }
  panel.innerHTML='<h4>'+escapeHTML(sticker.prompt)+'</h4>'+form+
   '<button type="button" class="story-interaction-submit" id="storyStickerSubmit">إرسال الإجابة</button>'+
