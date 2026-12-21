@@ -1675,7 +1675,8 @@ function updateStoryPreview(){
 async function publishStory(){
  const button=document.getElementById('publishStoryBtn');
  const text=document.getElementById('storyTextInput').value.trim();
- let file=document.getElementById('storyImageInput').files[0];
+ const file=document.getElementById('storyImageInput').files?.[0]||null;
+ const musicFile=document.getElementById('storyMusicInput').files?.[0]||null;
  const stickerType=document.getElementById('storyStickerType').value;
  const stickerPrompt=document.getElementById('storyStickerPrompt').value.trim();
  const optionIds=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'];
@@ -1684,44 +1685,45 @@ async function publishStory(){
  const firstEmptyOption=optionValues.findIndex(value=>!value);
  const correctOption=Number(document.getElementById('storyStickerCorrectOption').value);
 
- if(storyType==='text'&&!text&&stickerType==='none'){
-  alert('اكتب نص القصة أو أضف ملصقاً تفاعلياً.');return;
- }
- if(storyType==='image'&&!file){alert('اختر صورة أولاً.');return}
+ if(!file){alert('اختر صورة أولاً.');return;}
  if(stickerType!=='none'){
-  if(stickerPrompt.length<2){alert('اكتب السؤال أو العبارة الخاصة بالملصق.');return}
-  if((stickerType==='poll'||stickerType==='quiz')&&(options.length<2||options.length>4)){
-   alert('أدخل خيارين على الأقل للاستفتاء أو الاختبار.');return;
-  }
-  if((stickerType==='poll'||stickerType==='quiz')&&firstEmptyOption!==-1&&optionValues.slice(firstEmptyOption+1).some(Boolean)){
-   alert('املأ خيارات التصويت بالترتيب دون ترك فراغ بينها.');return;
-  }
-  if(stickerType==='quiz'&&correctOption>=options.length){
-   alert('اختر الإجابة الصحيحة من الخيارات المدخلة.');return;
-  }
+  if(stickerPrompt.length<2){alert('اكتب السؤال أو العبارة الخاصة بالملصق.');return;}
+  if((stickerType==='poll'||stickerType==='quiz')&&(options.length<2||options.length>4)){alert('أدخل خيارين على الأقل.');return;}
+  if((stickerType==='poll'||stickerType==='quiz')&&firstEmptyOption!==-1&&optionValues.slice(firstEmptyOption+1).some(Boolean)){alert('املأ الخيارات بالترتيب دون ترك فراغ بينها.');return;}
+  if(stickerType==='quiz'&&correctOption>=options.length){alert('اختر الإجابة الصحيحة.');return;}
  }
- if(file){
-  const allowed=['image/jpeg','image/png','image/webp'];
-  if(!allowed.includes(file.type)){alert('نوع الصورة غير مدعوم. اختر JPG أو PNG أو WEBP.');return}
-  if(file.size>5*1024*1024){alert('حجم الصورة أكبر من 5 MB.');return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){alert('اختر صورة JPG أو PNG أو WEBP.');return;}
+ if(file.size>5*1024*1024){alert('حجم الصورة أكبر من 5 MB.');return;}
+ if(musicFile){
+  const allowedAudio=['audio/mpeg','audio/mp4','audio/aac','audio/wav','audio/ogg','audio/webm','audio/x-m4a'];
+  if(!allowedAudio.includes(musicFile.type)){alert('صيغة الموسيقى غير مدعومة. اختر MP3 أو M4A أو WAV أو OGG.');return;}
+  if(musicFile.size>10*1024*1024){alert('حجم ملف الموسيقى أكبر من 10 MB.');return;}
  }
  button.disabled=true;
  const publishLabel=button.querySelector('span');
  if(publishLabel)publishLabel.textContent='جارٍ النشر...';
- let imagePath=null,createdStoryId=null;
+ let imagePath=null,musicPath=null,createdStoryId=null;
  try{
-  if(storyType==='image'){
-   const uploadFile=await buildStoryUploadFile(file);
-   const extension=uploadFile.type==='image/png'?'png':uploadFile.type==='image/webp'?'webp':'jpg';
-   const fileName=currentUserId+'/'+crypto.randomUUID()+'.'+extension;
-   const {error:uploadError}=await supabase.storage.from('campus-stories').upload(fileName,uploadFile,{contentType:uploadFile.type,upsert:false});
-   if(uploadError)throw uploadError;
-   imagePath=fileName;
+  const uploadFile=await buildStoryUploadFile(file);
+  const imageExtension=uploadFile.type==='image/png'?'png':uploadFile.type==='image/webp'?'webp':'jpg';
+  imagePath=currentUserId+'/'+crypto.randomUUID()+'.'+imageExtension;
+  const {error:uploadError}=await supabase.storage.from('campus-stories').upload(imagePath,uploadFile,{contentType:uploadFile.type,upsert:false});
+  if(uploadError)throw uploadError;
+
+  if(musicFile){
+   const audioExtension=(musicFile.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp3';
+   musicPath=currentUserId+'/'+crypto.randomUUID()+'.'+audioExtension;
+   const {error:musicError}=await supabase.storage.from('campus-story-audio').upload(musicPath,musicFile,{contentType:musicFile.type,upsert:false});
+   if(musicError)throw musicError;
   }
   const payload={
    user_id:currentUserId,
-   content:storyType==='text'?(text||stickerPrompt):(text||null),
+   content:text||null,
    image_path:imagePath,
+   music_path:musicPath,
+   music_title:musicFile?(musicFile.name.replace(/\.[^.]+$/,'').slice(0,90)||'موسيقى القصة'):null,
+   text_style:storyTextStyle,
+   decorations:storyDecorations,
    expires_at:new Date(Date.now()+24*60*60*1000).toISOString()
   };
   const {data:storyRow,error:insertError}=await supabase.from('stories').insert(payload).select('id').single();
@@ -1732,28 +1734,28 @@ async function publishStory(){
    const stickerPayload={
     story_id:createdStoryId,user_id:currentUserId,
     sticker_type:stickerType,prompt:stickerPrompt,
-    options:(stickerType==='poll'||stickerType==='quiz')?options:[],
-    correct_option:stickerType==='quiz'?correctOption:null
+    options:(stickerType==='poll'||stickerType==='quiz')?options:(stickerType==='slider'?[storySliderEmoji]:[]),
+    correct_option:stickerType==='quiz'?correctOption:null,
+    style:storyStickerStyle
    };
    const {error:stickerError}=await supabase.from('story_stickers').insert(stickerPayload);
    if(stickerError)throw stickerError;
   }
-
   closeStoryComposer();
   await loadStories();
   alert('تم نشر قصتك بنجاح ✓');
  }catch(error){
   console.error('Publish story error:',error);
-  if(createdStoryId){
-   await supabase.from('stories').delete().eq('id',createdStoryId).eq('user_id',currentUserId);
-  }
+  if(createdStoryId)await supabase.from('stories').delete().eq('id',createdStoryId).eq('user_id',currentUserId);
   if(imagePath)await supabase.storage.from('campus-stories').remove([imagePath]);
-  alert('تعذر نشر القصة: '+(error.message||'تحقق من صلاحيات القصص والتخزين ثم حاول مجددًا.'));
+  if(musicPath)await supabase.storage.from('campus-story-audio').remove([musicPath]);
+  alert('تعذر نشر القصة: '+(error.message||'تحقق من صلاحيات التخزين ثم حاول مجددًا.'));
  }finally{
   button.disabled=false;
   if(publishLabel)publishLabel.textContent='نشر';
  }
 }
+
 async function loadStories(){
  const container = document.getElementById('storiesList');
  if(!container)return;
