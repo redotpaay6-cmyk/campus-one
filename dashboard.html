@@ -868,6 +868,57 @@ header{
 
 .story-location-note{display:block!important;margin:8px 3px 2px!important;color:#8eafd5!important;font-size:9px!important;line-height:1.6!important;text-align:center!important}
 
+
+/* Premium glass controls + direct multi-touch story element editing */
+.story-glass-tools{
+ background:linear-gradient(145deg,rgba(215,235,255,.17),rgba(17,54,101,.36))!important;
+ border:1px solid rgba(224,241,255,.36)!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 16px 38px rgba(0,0,0,.4),0 0 22px rgba(65,151,255,.13)!important;
+}
+.story-glass-tools .story-tool{
+ position:relative!important;overflow:hidden!important;
+ border:1px solid rgba(238,247,255,.36)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(151,198,255,.075))!important;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -1px rgba(4,23,52,.16),0 7px 18px rgba(0,0,0,.24)!important;
+}
+.story-glass-tools .story-tool::before{
+ content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+ background:linear-gradient(125deg,rgba(255,255,255,.2),transparent 42%,rgba(104,174,255,.08))!important;
+}
+.story-glass-tools .story-tool-icon{
+ width:32px!important;height:32px!important;border-radius:11px!important;
+ border:1px solid rgba(255,255,255,.42)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(255,255,255,.075))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.18)!important;
+}
+.story-glass-tools .story-tool-icon svg{filter:drop-shadow(0 1px 3px rgba(0,0,0,.3))!important}
+.story-preview-text,.story-preview-sticker,.story-decor-chip{
+ touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;
+ cursor:grab!important;will-change:transform,left,top!important;
+}
+.story-preview-text:active,.story-preview-sticker:active,.story-decor-chip:active{cursor:grabbing!important}
+.story-preview-text{min-width:36px!important;min-height:34px!important;padding:5px 9px!important;border:1px dashed rgba(255,255,255,.35)!important;border-radius:10px!important}
+.story-preview-sticker{touch-action:none!important;transform-origin:center center!important}
+.story-decor-chip{transform-origin:center center!important}
+.story-text-format-row select,.story-text-format-row input,.story-size-control input{
+ accent-color:#4ca0ff!important;
+}
+.story-music-picker{
+ border:1px solid rgba(195,225,255,.36)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.055))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.2),0 7px 18px rgba(0,0,0,.16)!important;
+}
+.story-sticker-tile,.story-interactive-tile,.story-slider-emoji-options button{
+ border-color:rgba(222,239,255,.34)!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.28),0 7px 16px rgba(0,0,0,.2)!important;
+ backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important;
+}
+.story-sticker-tile-icon{
+ border:1px solid rgba(255,255,255,.24)!important;border-radius:10px!important;
+ background:rgba(255,255,255,.09)!important;
+}
+
 </style>
  <link rel="stylesheet" href="./campus-ui.css">
 </head>
@@ -1150,8 +1201,8 @@ let storyDrawColor = '#ffffff';
 let storyDrawWidth = 5;
 let storyHasDrawing = false;
 let storyDecorations = [];
-let storyTextStyle = {x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
-let storyStickerStyle = {x:50,y:76,scale:1};
+let storyTextStyle = {x:50,y:42,scale:1,rotation:0,fontFamily:'Arial',fontSize:28};
+let storyStickerStyle = {x:50,y:76,scale:1,rotation:0};
 let storySliderEmoji = '😍';
 let storyMusicObjectUrl = null;
 let storyMentionSearchTimer = null;
@@ -1295,8 +1346,8 @@ function openStoryComposer(selectedFile){
  document.getElementById('storyMentionInput').value='';
  document.getElementById('storyMentionSuggestions').hidden=true;
  document.getElementById('storyMentionToolSuggestions').hidden=true;
- storyTextStyle={x:50,y:42,scale:1,fontFamily:'Arial',fontSize:28};
- storyStickerStyle={x:50,y:76,scale:1};
+ storyTextStyle={x:50,y:42,scale:1,rotation:0,fontFamily:'Arial',fontSize:28};
+ storyStickerStyle={x:50,y:76,scale:1,rotation:0};
  storySliderEmoji='😍';
  storyDecorations=[];
  selectedStoryDecorationId=null;
@@ -1481,7 +1532,7 @@ function applyStoryElementTransform(element,state){
  if(!element||!state)return;
  element.style.setProperty('left',(Number(state.x)||50)+'%','important');
  element.style.setProperty('top',(Number(state.y)||50)+'%','important');
- element.style.setProperty('transform','translate(-50%,-50%) scale('+(Number(state.scale)||1)+')','important');
+ element.style.setProperty('transform','translate(-50%,-50%) rotate('+(Number(state.rotation)||0)+'deg) scale('+(Number(state.scale)||1)+')','important');
 }
 function storyElementState(kind,id){
  if(kind==='text')return storyTextStyle;
@@ -1491,28 +1542,63 @@ function storyElementState(kind,id){
 function bindStoryMovable(element,kind,id){
  if(!element||element.dataset.movableBound==='true')return;
  element.dataset.movableBound='true';
+ element.style.touchAction='none';
+ const pointers=new Map();
+ let dragOrigin=null,gestureOrigin=null;
+ const point=(event)=>({x:event.clientX,y:event.clientY});
+ const distance=(a,b)=>Math.hypot(b.x-a.x,b.y-a.y);
+ const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI;
+ const midpoint=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+ const beginGesture=()=>{
+  const values=[...pointers.values()];
+  if(values.length>=2){
+   const a=values[0],b=values[1],mid=midpoint(a,b);
+   gestureOrigin={distance:Math.max(1,distance(a,b)),angle:angle(a,b),scale:Number(state.scale)||1,rotation:Number(state.rotation)||0};
+   dragOrigin={x:mid.x,y:mid.y,stateX:Number(state.x)||50,stateY:Number(state.y)||50};
+  }else if(values.length===1){
+   const p=values[0];
+   dragOrigin={x:p.x,y:p.y,stateX:Number(state.x)||50,stateY:Number(state.y)||50};
+   gestureOrigin=null;
+  }
+ };
+ const state=storyElementState(kind,id);
+ if(!state)return;
  element.addEventListener('pointerdown',event=>{
   if(event.target.closest('input,button,textarea,select'))return;
-  const state=storyElementState(kind,id);
-  if(!state)return;
-  const canvas=document.getElementById('storyLivePreview');
-  const rect=canvas.getBoundingClientRect();
-  const move=moveEvent=>{
-   state.x=Math.min(94,Math.max(6,(moveEvent.clientX-rect.left)/rect.width*100));
-   state.y=Math.min(94,Math.max(6,(moveEvent.clientY-rect.top)/rect.height*100));
-   applyStoryElementTransform(element,state);
-  };
-  const finish=()=>{
-   window.removeEventListener('pointermove',move);
-   window.removeEventListener('pointerup',finish);
-   window.removeEventListener('pointercancel',finish);
-  };
-  window.addEventListener('pointermove',move);
-  window.addEventListener('pointerup',finish,{once:true});
-  window.addEventListener('pointercancel',finish,{once:true});
   if(kind==='decoration')selectedStoryDecorationId=id;
+  pointers.set(event.pointerId,point(event));
+  beginGesture();
+  try{element.setPointerCapture(event.pointerId);}catch(_){}
   event.preventDefault();
  });
+ element.addEventListener('pointermove',event=>{
+  if(!pointers.has(event.pointerId))return;
+  pointers.set(event.pointerId,point(event));
+  const values=[...pointers.values()];
+  const canvas=document.getElementById('storyLivePreview');
+  const rect=canvas.getBoundingClientRect();
+  if(values.length>=2&&gestureOrigin){
+   const a=values[0],b=values[1],mid=midpoint(a,b);
+   const ratio=distance(a,b)/gestureOrigin.distance;
+   state.scale=Math.max(.45,Math.min(2.6,gestureOrigin.scale*ratio));
+   state.rotation=gestureOrigin.rotation+(angle(a,b)-gestureOrigin.angle);
+   state.x=Math.min(94,Math.max(6,(mid.x-rect.left)/rect.width*100));
+   state.y=Math.min(94,Math.max(6,(mid.y-rect.top)/rect.height*100));
+  }else if(values.length===1&&dragOrigin){
+   const p=values[0];
+   state.x=Math.min(94,Math.max(6,dragOrigin.stateX+(p.x-dragOrigin.x)/rect.width*100));
+   state.y=Math.min(94,Math.max(6,dragOrigin.stateY+(p.y-dragOrigin.y)/rect.height*100));
+  }
+  applyStoryElementTransform(element,state);
+ });
+ const finish=event=>{
+  if(!pointers.has(event.pointerId))return;
+  pointers.delete(event.pointerId);
+  beginGesture();
+ };
+ element.addEventListener('pointerup',finish);
+ element.addEventListener('pointercancel',finish);
+ element.addEventListener('lostpointercapture',finish);
 }
 function renderStoryDecorations(){
  const layer=document.getElementById('storyDecorationsLayer');
@@ -1530,7 +1616,7 @@ function renderStoryDecorations(){
  });
 }
 function addStoryDecoration(kind,text){
- const item={id:crypto.randomUUID(),kind,text,x:50,y:55,scale:1};
+ const item={id:crypto.randomUUID(),kind,text,x:50,y:55,scale:1,rotation:0};
  storyDecorations.push(item);
  selectedStoryDecorationId=item.id;
  renderStoryDecorations();
