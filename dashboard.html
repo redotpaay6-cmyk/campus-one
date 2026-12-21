@@ -1196,7 +1196,6 @@ function openStoryComposer(selectedFile){
  document.getElementById('storyComposeModal').classList.add('show');
  document.body.classList.add('modal-open');
  document.getElementById('storyTextInput').value='';
- document.getElementById('storyFileName')?.textContent;
  document.getElementById('storyStickerType').value='none';
  document.getElementById('storyStickerPrompt').value='';
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
@@ -2777,12 +2776,12 @@ document.querySelectorAll('[data-story-action]').forEach(button=>{
    button.classList.add('active');
    document.getElementById('storyMentionInput').focus();
   }else if(action==='draw'){
+   closeStoryPanels();
    storyDrawEnabled=!storyDrawEnabled;
    const canvas=document.getElementById('storyDrawCanvas');
    canvas.classList.toggle('drawing',storyDrawEnabled);
    button.classList.toggle('active',storyDrawEnabled);
    button.setAttribute('aria-pressed',String(storyDrawEnabled));
-   closeStoryPanels();
    if(storyDrawEnabled)document.getElementById('storyDrawPanel').hidden=false;
   }else if(action==='save'){
    saveStoryDraftImage();
@@ -2852,15 +2851,6 @@ document.getElementById('storyRemoveStickerBtn').addEventListener('click',()=>{
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
  syncStoryStickerControls();
 });
-document.getElementById('storyImageInput').addEventListener('change',event=>{
- const file=event.target.files?.[0];
- if(!file)return;
- if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
- storyPreviewObjectUrl=URL.createObjectURL(file);
- document.getElementById('storyFileName')?.textContent=file.name;
- updateStoryPreview();
-});
-
 document.getElementById('storyTextInput').addEventListener('input',event=>{
  document.getElementById('storyTextCounter').textContent=event.target.value.length+' / 500';
  updateStoryPreview();
