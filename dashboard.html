@@ -3119,7 +3119,7 @@ async function loadDashboard(){
       <div class="dash-account-meta">
        <span class="dash-role">${escapeHTML(role)}</span>
        ${verified ? '<span class="dash-verified"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> حساب موثّق</span>' : ''}
-       ${profile.university ? '<span class="dash-university">${escapeHTML(profile.university)}</span>' : ''}
+       ${profile.university ? `<span class="dash-university">${escapeHTML(profile.university)}</span>` : ''}
       </div>
      </div>
      <div class="dash-hero-art" aria-hidden="true">
