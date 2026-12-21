@@ -672,3 +672,34 @@ html{scroll-behavior:smooth}
  .story-create-canvas{border-radius:13px!important}
  .story-sticker-options-modern{grid-template-columns:1fr!important}
 }
+
+
+/* Story row to match the approved CAMPUS ONE visual */
+.stories-section{
+ background:linear-gradient(145deg,#0c2a50,#071b36)!important;
+ border:1px solid rgba(111,174,246,.28)!important;
+ border-radius:20px!important;
+ box-shadow:0 12px 30px rgba(7,27,54,.12)!important;
+}
+.stories-heading h2{color:#f3f8ff!important;font-weight:900!important}
+.stories-heading>span{color:#93b1d6!important}
+.stories-list{gap:14px!important;padding-top:7px!important;padding-bottom:10px!important}
+.story-item{color:#e8f2ff!important}
+.story-name{color:#cfdef2!important;font-weight:700!important}
+.story-ring{background:conic-gradient(from 18deg,#1c83ff,#8e62ff,#ed73bf,#ffae5b,#1c83ff)!important}
+.story-ring.seen{background:#50647e!important}
+.story-avatar{border-color:#0b2446!important;background:#17416f!important;color:#fff!important}
+.story-add-modern{
+ border:2px solid #267af0!important;
+ background:linear-gradient(145deg,#146de7,#0642b5)!important;
+ box-shadow:0 6px 20px rgba(13,104,228,.32)!important;
+ color:#fff!important;
+}
+.story-add-modern svg{width:28px!important;height:28px!important;fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;stroke-linecap:round!important}
+.story-add-modern .story-add-plus{display:none!important}
+
+/* Keep the full-screen creator clean on narrow screens */
+.story-create-workspace{scrollbar-width:thin!important;scrollbar-color:#2b5b90 transparent!important}
+.story-setting-panel[hidden],#storyImagePanel[hidden],#storyStickerEditorBody[hidden],#storyEmojiPanel[hidden]{display:none!important}
+.story-create-canvas .story-preview-image[hidden]{display:none!important}
+.story-tool:focus-visible,.story-publish-rail:focus-visible,.story-emoji-grid button:focus-visible{outline:2px solid #67c5ff!important;outline-offset:2px!important}
