@@ -670,64 +670,102 @@ header{
  </section>
 </div>
 
-<!-- نافذة إنشاء قصة -->
+<!-- نافذة إنشاء قصة — واجهة حديثة -->
 <div class="story-modal" id="storyComposeModal">
  <div class="story-modal-backdrop" data-close-compose></div>
- <section class="story-compose">
-  <div class="story-compose-head">
-   <h3>إضافة قصة جديدة</h3>
-   <button class="story-close" type="button" data-close-compose>×</button>
-  </div>
-  <div class="story-type-tabs">
-   <button class="story-type-btn active" type="button" data-story-type="text">قصة نصية</button>
-   <button class="story-type-btn" type="button" data-story-type="image">قصة بصورة</button>
-  </div>
-  <div id="storyTextPanel">
-   <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="ماذا تريد أن تشارك مع الطلبة؟"></textarea>
-  </div>
-
-  <div class="story-sticker-settings">
-   <strong>إضافة ملصق تفاعلي مثل Instagram (اختياري)</strong>
-   <label for="storyStickerType">نوع التفاعل</label>
-   <select id="storyStickerType">
-    <option value="none">بدون تفاعل</option>
-    <option value="poll">استفتاء وتصويت</option>
-    <option value="question">صندوق الأسئلة</option>
-    <option value="quiz">اختبار بإجابة صحيحة</option>
-    <option value="slider">مقياس التفاعل</option>
-   </select>
-   <label for="storyStickerPrompt">السؤال أو العبارة</label>
-   <textarea id="storyStickerPrompt" maxlength="140" placeholder="اكتب السؤال الذي سيظهر فوق الصورة أو القصة"></textarea>
-   <div id="storyStickerOptionsPanel" class="story-sticker-options" hidden>
-    <input id="storyStickerOption1" maxlength="60" placeholder="الخيار الأول">
-    <input id="storyStickerOption2" maxlength="60" placeholder="الخيار الثاني">
-    <input id="storyStickerOption3" maxlength="60" placeholder="الخيار الثالث (اختياري)">
-    <input id="storyStickerOption4" maxlength="60" placeholder="الخيار الرابع (اختياري)">
+ <section class="story-compose story-compose-modern" role="dialog" aria-modal="true" aria-labelledby="storyComposerTitle">
+  <header class="story-modern-head">
+   <div>
+    <span class="story-modern-kicker">CAMPUS ONE · STORIES</span>
+    <h3 id="storyComposerTitle">إنشاء قصة</h3>
+    <p>شارك لحظة أو فكرة مع مجتمعك الجامعي</p>
    </div>
-   <label id="storyStickerCorrectWrap" class="story-sticker-correct" hidden>
-    الإجابة الصحيحة
-    <select id="storyStickerCorrectOption">
-     <option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option>
-     <option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option>
-    </select>
-   </label>
-   <p class="story-sticker-help">يمكن إضافة ملصق واحد لكل قصة. صاحب القصة يشاهد النتائج والإجابات، وكل طالب يرسل إجابة واحدة قابلة للتحديث.</p>
-  </div>
+   <button class="story-close story-modern-close" type="button" data-close-compose aria-label="إغلاق">×</button>
+  </header>
 
-  <div id="storyImagePanel" hidden>
-   <label class="story-file-label" for="storyImageInput">
-    <span>
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>
-     </svg>
-     <div>اضغط لاختيار صورة للقصة</div>
-    </span>
-   </label>
-   <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
-   <div class="story-file-name" id="storyFileName">لم يتم اختيار صورة</div>
+  <div class="story-modern-grid">
+   <aside class="story-preview-column">
+    <div class="story-live-preview" id="storyLivePreview" data-mode="text">
+     <div class="story-preview-image" id="storyPreviewImage" hidden></div>
+     <div class="story-preview-glow"></div>
+     <div class="story-preview-top"><span class="story-preview-logo">C</span><span>CAMPUS ONE</span><span class="story-preview-live">قصتك</span></div>
+     <div class="story-preview-text" id="storyPreviewText">اكتب شيئاً تريد مشاركته...</div>
+     <div class="story-preview-sticker" id="storyPreviewSticker" hidden></div>
+     <div class="story-preview-bottom"><span></span> متاحة لمدة 24 ساعة</div>
+    </div>
+    <p class="story-preview-caption"><span class="story-preview-dot"></span> معاينة مباشرة للقصة</p>
+   </aside>
+
+   <div class="story-editor-column">
+    <div class="story-editor-section">
+     <div class="story-editor-title"><span class="story-editor-number">01</span><div><strong>محتوى القصة</strong><small>اختر طريقة المشاركة</small></div></div>
+     <div class="story-type-tabs story-modern-tabs">
+      <button class="story-type-btn active" type="button" data-story-type="text" aria-pressed="true">
+       <svg viewBox="0 0 24 24"><path d="M4 6h16M12 6v13M8 19h8"/></svg><span>نص</span>
+      </button>
+      <button class="story-type-btn" type="button" data-story-type="image" aria-pressed="false">
+       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg><span>صورة</span>
+      </button>
+     </div>
+     <div id="storyTextPanel" class="story-text-panel-modern">
+      <textarea id="storyTextInput" class="story-text-input" maxlength="500" placeholder="ماذا تريد أن تشارك مع الطلبة؟"></textarea>
+      <div class="story-field-meta"><span>اكتب بأسلوبك، وخلي قصتك تعبّر عليك.</span><span id="storyTextCounter">0 / 500</span></div>
+     </div>
+     <div id="storyImagePanel" hidden>
+      <label class="story-image-drop" for="storyImageInput">
+       <span class="story-image-drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
+       <strong>أضف صورة للقصة</strong>
+       <span>JPG أو PNG أو WEBP · حتى 5 MB</span>
+       <em id="storyFileName">اختيار صورة من جهازك</em>
+      </label>
+      <input id="storyImageInput" class="story-file-input" type="file" accept="image/jpeg,image/png,image/webp">
+     </div>
+    </div>
+
+    <div class="story-editor-section story-sticker-editor">
+     <div class="story-editor-title"><span class="story-editor-number">02</span><div><strong>أضف تفاعلاً</strong><small>خلّي الطلبة يشاركونك الرأي</small></div></div>
+     <div class="story-sticker-picker" role="group" aria-label="نوع الملصق التفاعلي">
+      <button type="button" class="story-sticker-choice active" data-story-sticker="none" aria-pressed="true"><span class="story-sticker-choice-icon">×</span><span>بدون</span></button>
+      <button type="button" class="story-sticker-choice" data-story-sticker="poll" aria-pressed="false"><span class="story-sticker-choice-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5M8 16h7"/></svg></span><span>تصويت</span></button>
+      <button type="button" class="story-sticker-choice" data-story-sticker="question" aria-pressed="false"><span class="story-sticker-choice-icon"><svg viewBox="0 0 24 24"><path d="M9.5 9a2.7 2.7 0 1 1 4.6 1.9c-1.2 1.1-2.1 1.4-2.1 3.1M12 18h.01"/><circle cx="12" cy="12" r="9"/></svg></span><span>سؤال</span></button>
+      <button type="button" class="story-sticker-choice" data-story-sticker="quiz" aria-pressed="false"><span class="story-sticker-choice-icon"><svg viewBox="0 0 24 24"><path d="m7 12 3 3 7-7"/><circle cx="12" cy="12" r="9"/></svg></span><span>اختبار</span></button>
+      <button type="button" class="story-sticker-choice" data-story-sticker="slider" aria-pressed="false"><span class="story-sticker-choice-icon"><svg viewBox="0 0 24 24"><path d="M4 12h16M7 8v8m10-8v8"/><circle cx="12" cy="12" r="2.5"/></svg></span><span>مقياس</span></button>
+     </div>
+
+     <select id="storyStickerType" class="story-native-select" aria-hidden="true" tabindex="-1">
+      <option value="none">بدون تفاعل</option>
+      <option value="poll">استفتاء وتصويت</option>
+      <option value="question">صندوق الأسئلة</option>
+      <option value="quiz">اختبار بإجابة صحيحة</option>
+      <option value="slider">مقياس التفاعل</option>
+     </select>
+
+     <div class="story-sticker-settings story-sticker-settings-modern" id="storyStickerEditorBody" hidden>
+      <label class="story-modern-label" for="storyStickerPrompt" id="storyStickerPromptLabel">اكتب السؤال</label>
+      <textarea id="storyStickerPrompt" maxlength="140" placeholder="اكتب السؤال الذي سيظهر في قصتك"></textarea>
+      <div id="storyStickerOptionsPanel" class="story-sticker-options story-sticker-options-modern" hidden>
+       <input id="storyStickerOption1" maxlength="60" placeholder="الخيار الأول">
+       <input id="storyStickerOption2" maxlength="60" placeholder="الخيار الثاني">
+       <input id="storyStickerOption3" maxlength="60" placeholder="الخيار الثالث · اختياري">
+       <input id="storyStickerOption4" maxlength="60" placeholder="الخيار الرابع · اختياري">
+      </div>
+      <label id="storyStickerCorrectWrap" class="story-sticker-correct story-sticker-correct-modern" hidden>
+       <span>الإجابة الصحيحة</span>
+       <select id="storyStickerCorrectOption">
+        <option value="0">الخيار الأول</option><option value="1">الخيار الثاني</option>
+        <option value="2">الخيار الثالث</option><option value="3">الخيار الرابع</option>
+       </select>
+      </label>
+      <p class="story-sticker-help">يمكنك إضافة ملصق واحد للقصة. ستظهر لك نتائج تفاعل الطلبة بعد النشر.</p>
+     </div>
+    </div>
+
+    <div class="story-modern-actions">
+     <button class="story-submit story-submit-modern" id="publishStoryBtn" type="button"><span>نشر القصة</span><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+     <p class="story-hint">ستختفي القصة تلقائياً بعد 24 ساعة، ويمكنك حذفها في أي وقت.</p>
+    </div>
+   </div>
   </div>
-  <button class="story-submit" id="publishStoryBtn" type="button">نشر القصة</button>
-  <p class="story-hint">ستبقى القصة متاحة لمدة 24 ساعة، ويمكنك حذفها في أي وقت.</p>
  </section>
 </div>
 
@@ -805,6 +843,7 @@ let storiesGroups = [];
 let storyFlatList = [];
 let currentStoryIndex = 0;
 let storyType = 'text';
+let storyPreviewObjectUrl = null;
 let storyImageSignedUrls = new Map();
 let storyViewsInProgress = new Set();
 let storyAdvanceTimer = null;
@@ -913,15 +952,17 @@ function subscribeToNotifications(){
 ========================= */
 
 function openStoryComposer(){
+ if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
  document.getElementById('storyComposeModal').classList.add('show');
  document.body.classList.add('modal-open');
  document.getElementById('storyTextInput').value='';
  document.getElementById('storyImageInput').value='';
- document.getElementById('storyFileName').textContent='لم يتم اختيار صورة';
+ document.getElementById('storyFileName').textContent='اختيار صورة من جهازك';
  document.getElementById('storyStickerType').value='none';
  document.getElementById('storyStickerPrompt').value='';
  ['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4'].forEach(id=>document.getElementById(id).value='');
  document.getElementById('storyStickerCorrectOption').value='0';
+ document.getElementById('storyTextCounter').textContent='0 / 500';
  syncStoryStickerControls();
  setStoryType('text');
 }
@@ -929,31 +970,98 @@ function openStoryComposer(){
 function closeStoryComposer(){
  document.getElementById('storyComposeModal').classList.remove('show');
  document.body.classList.remove('modal-open');
+ if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
+ document.getElementById('storyPreviewImage').hidden=true;
 }
 
+function setStorySticker(type){
+ const select=document.getElementById('storyStickerType');
+ if(!select)return;
+ select.value=type;
+ syncStoryStickerControls();
+}
 
 function syncStoryStickerControls(){
  const type=document.getElementById('storyStickerType').value;
  const choices=document.getElementById('storyStickerOptionsPanel');
  const correct=document.getElementById('storyStickerCorrectWrap');
- choices.hidden=!(type==='poll'||type==='quiz');
- correct.hidden=type!=='quiz';
- document.getElementById('storyStickerPrompt').placeholder=
-  type==='question'?'اطرح سؤالاً ودع الطلبة يجيبون...':
-  type==='slider'?'مثلاً: إلى أي درجة أعجبتك الفكرة؟':
-  type==='quiz'?'اكتب سؤال الاختبار...':
-  type==='poll'?'اكتب سؤال الاستفتاء...':'اكتب عبارة أو سؤالاً للتفاعل';
+ const editor=document.getElementById('storyStickerEditorBody');
+ if(choices)choices.hidden=!(type==='poll'||type==='quiz');
+ if(correct)correct.hidden=type!=='quiz';
+ if(editor)editor.hidden=type==='none';
+ document.querySelectorAll('[data-story-sticker]').forEach(button=>{
+  const active=button.dataset.storySticker===type;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ });
+ const prompt=document.getElementById('storyStickerPrompt');
+ if(prompt){
+  prompt.placeholder=
+   type==='question'?'اطرح سؤالاً ودع الطلبة يجيبون...':
+   type==='slider'?'مثلاً: إلى أي درجة أعجبتك الفكرة؟':
+   type==='quiz'?'اكتب سؤال الاختبار...':
+   type==='poll'?'اكتب سؤال التصويت...':'اكتب عبارة أو سؤالاً للتفاعل';
+  document.getElementById('storyStickerPromptLabel').textContent=
+   type==='question'?'ما السؤال الذي تريد طرحه؟':
+   type==='slider'?'ما العبارة التي ترافق المقياس؟':
+   type==='quiz'?'اكتب سؤال الاختبار':
+   'اكتب سؤال التصويت';
+ }
+ updateStoryPreview();
 }
 
 function setStoryType(type){
- storyType = type;
+ storyType=type;
  document.querySelectorAll('[data-story-type]').forEach(button=>{
-  button.classList.toggle('active',button.dataset.storyType===type);
+  const active=button.dataset.storyType===type;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
  });
- document.getElementById('storyTextPanel').hidden = type!=='text';
- document.getElementById('storyImagePanel').hidden = type!=='image';
+ document.getElementById('storyTextPanel').hidden=type!=='text';
+ document.getElementById('storyImagePanel').hidden=type!=='image';
+ updateStoryPreview();
 }
 
+function updateStoryPreview(){
+ const preview=document.getElementById('storyLivePreview');
+ if(!preview)return;
+ const previewText=document.getElementById('storyPreviewText');
+ const previewImage=document.getElementById('storyPreviewImage');
+ const previewSticker=document.getElementById('storyPreviewSticker');
+ const text=document.getElementById('storyTextInput').value.trim();
+ const type=document.getElementById('storyStickerType').value;
+ const prompt=document.getElementById('storyStickerPrompt').value.trim();
+ const options=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
+  .map(id=>document.getElementById(id).value.trim()).filter(Boolean);
+ preview.dataset.mode=storyType;
+ if(storyType==='image'&&storyPreviewObjectUrl){
+  previewImage.hidden=false;
+  previewImage.style.backgroundImage='url("'+storyPreviewObjectUrl+'")';
+  previewText.hidden=true;
+ }else{
+  previewImage.hidden=true;
+  previewText.hidden=false;
+  previewText.textContent=text||'اكتب شيئاً تريد مشاركته...';
+ }
+ previewSticker.hidden=type==='none';
+ if(type==='none'){previewSticker.innerHTML='';return;}
+ const safePrompt=escapeHTML(prompt||(
+  type==='poll'?'ما رأيكم؟':
+  type==='question'?'اسألني أي شيء':
+  type==='quiz'?'اختبر معلوماتك':
+  'قيّم التجربة'
+ ));
+ let body='';
+ if(type==='poll'||type==='quiz'){
+  const items=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
+  body=items.map((item,index)=>'<div class="story-preview-option">'+(type==='quiz'&&index===0?'<b>✓</b>':'<i></i>')+'<span>'+escapeHTML(item)+'</span></div>').join('');
+ }else if(type==='question'){
+  body='<div class="story-preview-answer">اكتب إجابتك...</div>';
+ }else if(type==='slider'){
+  body='<div class="story-preview-slider"><span>😎</span><div><i></i></div><span>💙</span></div>';
+ }
+ previewSticker.innerHTML='<strong>'+safePrompt+'</strong>'+body;
+}
 async function publishStory(){
  const button=document.getElementById('publishStoryBtn');
  const text=document.getElementById('storyTextInput').value.trim();
@@ -2271,10 +2379,25 @@ document.querySelectorAll('[data-story-type]').forEach(button=>{
  button.addEventListener('click',()=>setStoryType(button.dataset.storyType));
 });
 
+document.querySelectorAll('[data-story-sticker]').forEach(button=>{
+ button.addEventListener('click',()=>setStorySticker(button.dataset.storySticker));
+});
+
 document.getElementById('storyImageInput').addEventListener('change',event=>{
  const file=event.target.files[0];
- document.getElementById('storyFileName').textContent=file?file.name:'لم يتم اختيار صورة';
+ document.getElementById('storyFileName').textContent=file?file.name:'اختيار صورة من جهازك';
+ if(storyPreviewObjectUrl){URL.revokeObjectURL(storyPreviewObjectUrl);storyPreviewObjectUrl=null;}
+ if(file)storyPreviewObjectUrl=URL.createObjectURL(file);
+ updateStoryPreview();
 });
+
+document.getElementById('storyTextInput').addEventListener('input',event=>{
+ document.getElementById('storyTextCounter').textContent=event.target.value.length+' / 500';
+ updateStoryPreview();
+});
+
+['storyStickerPrompt','storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
+ .forEach(id=>document.getElementById(id).addEventListener('input',updateStoryPreview));
 
 document.getElementById('publishStoryBtn').addEventListener('click',publishStory);
 document.getElementById('storyStickerType').addEventListener('change',syncStoryStickerControls);
