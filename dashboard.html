@@ -899,7 +899,7 @@ header{
 .home-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .home-shortcut{position:relative;min-width:0;min-height:82px;padding:12px 11px;display:flex;align-items:center;gap:10px;text-decoration:none;color:#eef6ff;border-radius:18px;background:linear-gradient(145deg,#153c67,#0c2848);border:1px solid rgba(88,145,206,.26);box-shadow:0 7px 18px rgba(16,43,70,.095);transition:transform .2s,border-color .2s,box-shadow .2s}
 .home-shortcut:active{transform:scale(.975)}
-.home-shortcut>span:nth-of-type(2){min-width:0;display:grid;gap:4px}
+.home-shortcut>span:not(.home-shortcut-icon):not(.home-shortcut-count):not(.home-shortcut-arrow){min-width:0;display:grid;gap:4px}
 .home-shortcut strong{font-size:12px;color:#fff}
 .home-shortcut small{font-size:9px;color:#b5cbe5;white-space:nowrap}
 .home-shortcut-icon{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.19),rgba(255,255,255,.055));border:1px solid rgba(214,233,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 10px rgba(0,0,0,.1);backdrop-filter:blur(12px);color:#d9edff}
