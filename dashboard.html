@@ -1285,18 +1285,19 @@ async function buildStoryUploadFile(file){
   image.src=tempUrl;
   await image.decode();
   const canvas=document.createElement('canvas');
-  canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+  canvas.width=1080;canvas.height=1920;
   const ctx=canvas.getContext('2d');
-  ctx.drawImage(image,0,0,canvas.width,canvas.height);
+  const scale=Math.max(canvas.width/image.naturalWidth,canvas.height/image.naturalHeight);
+  const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
+  ctx.drawImage(image,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
   ctx.drawImage(document.getElementById('storyDrawCanvas'),0,0,canvas.width,canvas.height);
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,file.type||'image/jpeg',.94));
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.9));
   if(!blob)throw new Error('تعذر تجهيز الصورة المرسومة.');
-  const extension=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-  return new File([blob],'campus-story-drawing.'+extension,{type:file.type||'image/jpeg'});
+  if(blob.size>5*1024*1024)throw new Error('الصورة بعد الرسم أكبر من 5 MB. جرّب رسماً أبسط أو صورة أصغر.');
+  return new File([blob],'campus-story-drawing.jpg',{type:'image/jpeg'});
  }finally{
   URL.revokeObjectURL(tempUrl);
- }
-}
+ }}
 
 async function saveStoryDraftImage(){
  const file=document.getElementById('storyImageInput').files?.[0];
@@ -2758,6 +2759,13 @@ document.getElementById('storyImageInput').addEventListener('change',event=>{
 document.querySelectorAll('[data-story-action]').forEach(button=>{
  button.addEventListener('click',()=>{
   const action=button.dataset.storyAction;
+  if(action!=='draw'&&storyDrawEnabled){
+   storyDrawEnabled=false;
+   document.getElementById('storyDrawCanvas').classList.remove('drawing');
+   const drawButton=document.querySelector('[data-story-action="draw"]');
+   drawButton.classList.remove('active');
+   drawButton.setAttribute('aria-pressed','false');
+  }
   if(action==='text'){
    closeStoryPanels();
    document.getElementById('storyTextPanel').hidden=false;
