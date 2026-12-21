@@ -1380,26 +1380,95 @@ async function saveStoryDraftImage(){
   const width=image.naturalWidth*scale,height=image.naturalHeight*scale;
   ctx.drawImage(image,(canvas.width-width)/2,(canvas.height-height)/2,width,height);
   if(storyHasDrawing)ctx.drawImage(document.getElementById('storyDrawCanvas'),0,0,canvas.width,canvas.height);
+
   const text=document.getElementById('storyTextInput').value.trim();
   if(text){
-   ctx.save();ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
-   ctx.font='bold 64px Arial';ctx.shadowColor='#00152dcc';ctx.shadowBlur=14;
+   ctx.save();
+   const fontSize=(Number(storyTextStyle.fontSize)||28)*2;
+   ctx.font='bold '+fontSize+'px '+(storyTextStyle.fontFamily||'Arial');
+   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';
+   ctx.shadowColor='#00152dcc';ctx.shadowBlur=14;
+   const maxWidth=930*(Number(storyTextStyle.scale)||1);
    const words=text.split(/\s+/);const lines=[];let line='';
    words.forEach(word=>{
     const next=line?line+' '+word:word;
-    if(ctx.measureText(next).width>900&&line){lines.push(line);line=word;}else line=next;
+    if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=word;}else line=next;
    });
    if(line)lines.push(line);
-   const lineHeight=88;const startY=canvas.height*.48-(lines.length-1)*lineHeight/2;
-   lines.forEach((item,index)=>ctx.fillText(item,canvas.width/2,startY+index*lineHeight,930));
+   const lineHeight=fontSize*1.28;
+   const x=canvas.width*(Number(storyTextStyle.x)||50)/100;
+   const y=canvas.height*(Number(storyTextStyle.y)||42)/100;
+   const totalHeight=lines.length*lineHeight;
+   lines.forEach((item,index)=>ctx.fillText(item,x,y-totalHeight/2+lineHeight*(index+.5),maxWidth));
    ctx.restore();
   }
+
+  storyDecorations.forEach(item=>{
+   const label=String(item.text||'');
+   if(!label)return;
+   ctx.save();
+   const fontSize=30*(Number(item.scale)||1);
+   ctx.font='bold '+fontSize+'px Arial';
+   const paddingX=25*(Number(item.scale)||1),paddingY=15*(Number(item.scale)||1);
+   const w=Math.min(900,ctx.measureText(label).width+paddingX*2),h=fontSize+paddingY*2;
+   const x=canvas.width*(Number(item.x)||50)/100;
+   const y=canvas.height*(Number(item.y)||55)/100;
+   const left=x-w/2,top=y-h/2,radius=h/2;
+   ctx.fillStyle='rgba(8,28,60,.82)';
+   ctx.beginPath();ctx.roundRect(left,top,w,h,radius);ctx.fill();
+   ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=2;ctx.stroke();
+   ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.shadowColor='#00152dcc';ctx.shadowBlur=5;ctx.fillText(label,x,y,w-18);
+   ctx.restore();
+  });
+
+  const stickerType=document.getElementById('storyStickerType').value;
+  if(stickerType!=='none'){
+   const prompt=document.getElementById('storyStickerPrompt').value.trim()||(
+    stickerType==='poll'?'ما رأيكم؟':stickerType==='question'?'اسألني أي شيء':
+    stickerType==='quiz'?'اختبر معلوماتك':'قيّم التجربة'
+   );
+   const options=['storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
+    .map(id=>document.getElementById(id).value.trim()).filter(Boolean);
+   ctx.save();
+   const stickerScale=Number(storyStickerStyle.scale)||1;
+   const cardWidth=850*stickerScale,cardLeft=canvas.width*(Number(storyStickerStyle.x)||50)/100-cardWidth/2;
+   const x=canvas.width*(Number(storyStickerStyle.x)||50)/100;
+   const y=canvas.height*(Number(storyStickerStyle.y)||76)/100;
+   const optionCount=stickerType==='poll'||stickerType==='quiz'?Math.max(2,options.length):1;
+   const cardHeight=(92+optionCount*76)*stickerScale;
+   const top=y-cardHeight/2;
+   ctx.fillStyle='rgba(255,255,255,.97)';
+   ctx.beginPath();ctx.roundRect(cardLeft,top,cardWidth,cardHeight,34*stickerScale);ctx.fill();
+   ctx.fillStyle='#142c4a';ctx.textAlign='center';ctx.textBaseline='middle';
+   ctx.font='bold '+(34*stickerScale)+'px Arial';
+   ctx.fillText(prompt,x,top+48*stickerScale,cardWidth-42);
+   if(stickerType==='poll'||stickerType==='quiz'){
+    const list=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
+    list.forEach((option,index)=>{
+     const oy=top+(105+index*76)*stickerScale;
+     ctx.fillStyle='#eaf1fb';ctx.beginPath();ctx.roundRect(cardLeft+24*stickerScale,oy-25*stickerScale,cardWidth-48*stickerScale,52*stickerScale,22*stickerScale);ctx.fill();
+     ctx.fillStyle='#142c4a';ctx.font='bold '+(27*stickerScale)+'px Arial';ctx.fillText(option,x,oy,cardWidth-80);
+    });
+   }else if(stickerType==='question'){
+    ctx.fillStyle='#eaf1fb';ctx.beginPath();ctx.roundRect(cardLeft+24*stickerScale,top+105*stickerScale,cardWidth-48*stickerScale,56*stickerScale,22*stickerScale);ctx.fill();
+    ctx.fillStyle='#56708f';ctx.font='24px Arial';ctx.fillText('اكتب إجابتك...',x,top+133*stickerScale,cardWidth-80);
+   }else{
+    ctx.font='45px Arial';ctx.fillText(storySliderEmoji,x,top+120*stickerScale);
+    ctx.fillStyle='#dbeafe';ctx.beginPath();ctx.roundRect(cardLeft+90*stickerScale,top+160*stickerScale,cardWidth-180*stickerScale,13*stickerScale,12);ctx.fill();
+   }
+   ctx.restore();
+  }
+
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   if(!blob)throw new Error('تعذر حفظ الصورة.');
   const url=URL.createObjectURL(blob);const link=document.createElement('a');
   link.href=url;link.download='campus-one-story.png';document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
- }catch(error){console.error('Story save error:',error);alert('تعذر حفظ الصورة على الجهاز.');}
+ }catch(error){
+  console.error('Story save error:',error);
+  alert('تعذر حفظ الصورة على الجهاز: '+(error.message||''));
+ }
 }
 
 
