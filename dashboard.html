@@ -1054,7 +1054,8 @@ function updateStoryPreview(){
  let body='';
  if(type==='poll'||type==='quiz'){
   const items=options.length?options.slice(0,4):['الخيار الأول','الخيار الثاني'];
-  body=items.map((item,index)=>'<div class="story-preview-option">'+(type==='quiz'&&index===0?'<b>✓</b>':'<i></i>')+'<span>'+escapeHTML(item)+'</span></div>').join('');
+  const correctChoice=Number(document.getElementById('storyStickerCorrectOption').value||0);
+  body=items.map((item,index)=>'<div class="story-preview-option">'+(type==='quiz'&&index===correctChoice?'<b>✓</b>':'<i></i>')+'<span>'+escapeHTML(item)+'</span></div>').join('');
  }else if(type==='question'){
   body='<div class="story-preview-answer">اكتب إجابتك...</div>';
  }else if(type==='slider'){
@@ -2398,6 +2399,7 @@ document.getElementById('storyTextInput').addEventListener('input',event=>{
 
 ['storyStickerPrompt','storyStickerOption1','storyStickerOption2','storyStickerOption3','storyStickerOption4']
  .forEach(id=>document.getElementById(id).addEventListener('input',updateStoryPreview));
+document.getElementById('storyStickerCorrectOption').addEventListener('change',updateStoryPreview);
 
 document.getElementById('publishStoryBtn').addEventListener('click',publishStory);
 document.getElementById('storyStickerType').addEventListener('change',syncStoryStickerControls);
